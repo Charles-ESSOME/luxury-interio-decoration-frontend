@@ -1,0 +1,28 @@
+import { HttpInterceptorFn, HttpResponse } from '@angular/common/http';
+import { of, tap } from 'rxjs';
+
+const cache = new Map<string, { response: HttpResponse<any>; expiry: number }>();
+const TTL_MS = 60_000; // 1 minute cache
+
+export const httpCacheInterceptor: HttpInterceptorFn = (req, next) => {
+    // Only cache GET requests to the API
+    if (req.method !== 'GET' || !req.url.includes('/api/')) {
+        return next(req);
+    }
+
+    const cached = cache.get(req.urlWithParams);
+    if (cached && Date.now() < cached.expiry) {
+        return of(cached.response.clone());
+    }
+
+    return next(req).pipe(
+        tap(event => {
+            if (event instanceof HttpResponse) {
+                cache.set(req.urlWithParams, {
+                    response: event.clone(),
+                    expiry: Date.now() + TTL_MS,
+                });
+            }
+        })
+    );
+};

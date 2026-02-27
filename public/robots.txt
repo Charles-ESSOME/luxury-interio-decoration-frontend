@@ -1,0 +1,8 @@
+# Dread-Locks by CM2 — Robots.txt
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /checkout/
+
+Sitemap: https://dreadlocks-by-cm2.com/sitemap.xml
