@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
+import { provideRouter, withPreloading, PreloadAllModules, withViewTransitions } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideClientHydration } from '@angular/platform-browser';
@@ -10,12 +10,13 @@ import { provideNgxStripe } from 'ngx-stripe';
 import { routes } from './app.routes';
 import { cartReducer } from './core/store/cart/cart.reducer';
 import { httpCacheInterceptor } from './core/interceptors/http-cache.interceptor';
+import { authInterceptor } from './core/interceptors/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes, withPreloading(PreloadAllModules)),
-    provideHttpClient(withInterceptors([httpCacheInterceptor])),
+    provideRouter(routes, withPreloading(PreloadAllModules), withViewTransitions()),
+    provideHttpClient(withInterceptors([authInterceptor, httpCacheInterceptor])),
     provideClientHydration(),
     provideAnimationsAsync(),
     provideStore({ cart: cartReducer }),

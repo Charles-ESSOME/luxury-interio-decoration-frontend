@@ -6,9 +6,13 @@ import { BookingComponent } from './pages/services/booking/booking.component';
 
 export const routes: Routes = [
     { path: '', component: HomeComponent },
+    { path: 'about', loadComponent: () => import('./pages/about/about.component').then(m => m.AboutComponent) },
+    { path: 'blog', loadComponent: () => import('./pages/blog/blog.component').then(m => m.BlogComponent) },
+    { path: 'contact', loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent) },
     { path: 'products', loadChildren: () => import('./pages/products/products.routes').then(m => m.productRoutes) },
     { path: 'services', component: BookingComponent },
     { path: 'auth', loadChildren: () => import('./pages/auth/auth.routes').then(m => m.authRoutes) },
     { path: 'cart', component: CartComponent },
-    { path: 'checkout', component: CheckoutComponent }
+    { path: 'checkout', component: CheckoutComponent },
+    { path: 'gallery', loadComponent: () => import('./pages/gallery/gallery.component').then(m => m.GalleryComponent) }
 ];

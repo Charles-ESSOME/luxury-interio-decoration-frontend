@@ -1,0 +1,412 @@
+<!-- product-detail.component.html -->
+
+<!-- Loading State -->
+<div *ngIf="isLoading" class="max-w-6xl mx-auto px-4 py-16 text-center">
+  <div class="animate-pulse flex flex-col items-center gap-6">
+    <div class="w-full max-w-md h-96 bg-gray-200 rounded-2xl"></div>
+    <div class="h-8 bg-gray-200 rounded w-64"></div>
+    <div class="h-4 bg-gray-200 rounded w-48"></div>
+  </div>
+</div>
+
+<!-- Error State -->
+<div *ngIf="!isLoading && hasError" class="max-w-6xl mx-auto px-4 py-24 text-center">
+  <div class="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-6">
+    <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+  </div>
+  <h2 class="text-2xl font-black text-black mb-4 uppercase tracking-tight">Produit introuvable</h2>
+  <p class="text-gray-500 mb-8 max-w-md mx-auto">Le produit que vous recherchez n'existe pas ou a été retiré de notre catalogue.</p>
+  <a routerLink="/products" class="inline-flex items-center space-x-2 bg-black text-[#E1B20F] px-8 py-3.5 rounded-full font-bold uppercase tracking-widest hover:bg-gray-900 transition-all shadow-md hover:shadow-lg">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+    <span>Retour au catalogue</span>
+  </a>
+</div>
+
+<!-- Product Content -->
+<div *ngIf="!isLoading && !hasError && product" class="max-w-7xl mx-auto px-4 lg:px-8 py-8 md:py-16">
+
+    <!-- Breadcrumbs -->
+    <nav class="flex text-xs text-gray-400 font-semibold mb-8 uppercase tracking-wider">
+      <a routerLink="/" class="hover:text-black transition-colors">Accueil</a>
+      <span class="mx-2">/</span>
+      <a routerLink="/products" class="hover:text-black transition-colors">Catalogue</a>
+      <span class="mx-2">/</span>
+      <span class="text-black truncate max-w-[200px]">{{product.name}}</span>
+    </nav>
+
+    <!-- Main Product Section -->
+    <div class="flex flex-col lg:flex-row gap-8 xl:gap-16">
+
+        <!-- Left: Images -->
+        <div class="w-full lg:w-[40%]">
+            <!-- Main Image Wrapper -->
+            <div class="relative w-full aspect-[4/5] bg-gray-50 rounded-2xl overflow-hidden border border-gray-100 group shadow-sm mb-4">
+                <img [src]="getDisplayImage()" [alt]="product.name" 
+                     class="w-full h-full object-cover transition-all duration-300"
+                     [ngClass]="{'opacity-0 scale-95': isImageTransitioning, 'opacity-100 scale-100': !isImageTransitioning}">
+                     
+                <!-- Badge Vedette -->
+                <span *ngIf="product.isFeatured" class="absolute top-4 left-4 bg-[#E1B20F] text-black text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md z-10">
+                  Coup de Cœur
+                </span>
+                
+                <!-- Stock Badge (Mobile only, on image) -->
+                <span *ngIf="currentStock < 10 && currentStock > 0" class="lg:hidden absolute top-4 right-4 bg-orange-100 text-orange-800 text-[10px] font-bold uppercase px-2 py-1 rounded-full shadow-md z-10">
+                  Plus que {{currentStock}}
+                </span>
+                <span *ngIf="currentStock === 0" class="lg:hidden absolute top-4 right-4 bg-red-100 text-red-800 text-[10px] font-bold uppercase px-2 py-1 rounded-full shadow-md z-10">
+                  Rupture de Stock
+                </span>
+            </div>
+
+            <!-- Mobile Title -->
+            <div class="lg:hidden mb-6">
+                <p class="text-xs font-bold text-[#E1B20F] uppercase tracking-widest mb-1.5">Dreadlocks by CM²</p>
+                <h1 class="text-2xl font-black text-black leading-tight mb-2 tracking-tight">
+                    {{product.name}}
+                </h1>
+                <div class="flex items-center space-x-2 mb-2">
+                    <div class="flex text-[#E1B20F] text-sm">
+                        <ng-container *ngFor="let s of [1,2,3,4,5]">
+                            <span [class.text-gray-200]="s > (product.averageRating || 0)">★</span>
+                        </ng-container>
+                    </div>
+                    <span class="text-xs font-medium text-gray-500">({{product.reviewsCount}} avis)</span>
+                </div>
+                <p class="text-2xl font-black text-black mt-3">{{ currentPrice }}</p>
+            </div>
+
+            <!-- Miniatures (Slider) -->
+            <div *ngIf="product.images.length > 1" class="flex space-x-3 overflow-x-auto pb-2 scrollbar-hide">
+                <button *ngFor="let img of product.images; let i = index" 
+                    (click)="changeImage(i)"
+                    class="relative w-24 aspect-[4/5] rounded-xl overflow-hidden flex-shrink-0 transition-all duration-300 ring-offset-2 ring-offset-white focus:outline-none"
+                    [ngClass]="i === selectedImageIndex ? 'ring-2 ring-black shadow-md' : 'opacity-60 hover:opacity-100 border border-gray-100'">
+                    <img [src]="img.url" [alt]="img.alt || product.name" class="w-full h-full object-cover">
+                </button>
+            </div>
+            
+            <!-- Mobile Delivery Info -->
+            <div class="lg:hidden mt-8 grid grid-cols-2 gap-3">
+              <div class="bg-gray-50 p-3 rounded-xl flex items-start space-x-3">
+                <svg class="w-5 h-5 text-gray-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                <div class="text-[11px] leading-tight text-gray-600 font-medium">Expédition sous<br><span class="text-black font-bold">24-48h</span></div>
+              </div>
+              <div class="bg-gray-50 p-3 rounded-xl flex items-start space-x-3">
+                <svg class="w-5 h-5 text-gray-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <div class="text-[11px] leading-tight text-gray-600 font-medium">Paiement<br><span class="text-black font-bold">100% Sécurisé</span></div>
+              </div>
+            </div>
+        </div>
+
+        <!-- Right: Title, Options, Checkout (Desktop) -->
+        <div class="w-full lg:w-[60%] flex flex-col pt-2 lg:pt-6 pl-0 lg:pl-10">
+            <!-- Desktop Title -->
+            <div class="hidden lg:block mb-8">
+                <p class="text-sm font-bold text-[#E1B20F] uppercase tracking-widest mb-2">Dreadlocks by CM²</p>
+                <h1 class="text-3xl xl:text-4xl font-black text-black leading-[1.1] mb-4 tracking-tight">
+                    {{product.name}}
+                </h1>
+                
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="flex text-[#E1B20F] text-lg">
+                        <ng-container *ngFor="let s of [1,2,3,4,5]">
+                            <span [class.text-gray-200]="s > (product.averageRating || 0)">★</span>
+                        </ng-container>
+                    </div>
+                    <span class="text-sm font-medium text-gray-500 underline cursor-pointer hover:text-black transition-colors" onclick="document.getElementById('reviews').scrollIntoView({behavior: 'smooth'})">
+                      Voir les {{product.reviewsCount}} avis
+                    </span>
+                    
+                    <!-- Stock Indicators -->
+                    <span class="mx-2 text-gray-300">|</span>
+                    <span *ngIf="currentStock > 10" class="text-sm font-bold text-green-600 flex items-center gap-1">
+                      <div class="w-2 h-2 rounded-full bg-green-500"></div> En stock
+                    </span>
+                    <span *ngIf="currentStock <= 10 && currentStock > 0" class="text-sm font-bold text-orange-500 flex items-center gap-1">
+                      <div class="w-2 h-2 rounded-full bg-orange-400"></div> Plus que {{currentStock}} !
+                    </span>
+                    <span *ngIf="currentStock === 0" class="text-sm font-bold text-red-500 flex items-center gap-1">
+                      <div class="w-2 h-2 rounded-full bg-red-500"></div> Rupture
+                    </span>
+                </div>
+                
+                <p class="text-3xl font-black text-black mt-6 transition-all duration-300" [ngClass]="currentStock === 0 ? 'opacity-50 line-through' : ''">
+                  {{ currentPrice }}
+                </p>
+                <p *ngIf="product.variants.length > 0" class="text-xs text-gray-400 mt-1 uppercase font-semibold tracking-wider">
+                  Le prix s'ajuste selon la sélection
+                </p>
+            </div>
+
+            <div class="bg-gray-50 h-px w-full my-6 hidden lg:block"></div>
+
+            <!-- Selectors Area -->
+            <div class="flex flex-col space-y-8 mb-10">
+
+                <!-- Couleurs (Pills) -->
+                <div *ngIf="uniqueColors.length > 0">
+                    <div class="flex items-center justify-between mb-3">
+                      <h3 class="text-sm font-black text-black uppercase tracking-wider">Couleur</h3>
+                      <span class="text-sm font-medium text-gray-600">{{selectedColor}}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button *ngFor="let color of uniqueColors"
+                                (click)="selectedColor = color; quantity = 1"
+                                class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 border-2"
+                                [ngClass]="selectedColor === color 
+                                    ? 'border-black bg-black text-white shadow-md' 
+                                    : 'border-gray-200 bg-white text-gray-600 hover:border-black hover:text-black'">
+                            {{color}}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tailles (Pills) -->
+                <div *ngIf="uniqueSizes.length > 0">
+                    <div class="flex items-center justify-between mb-3">
+                      <h3 class="text-sm font-black text-black uppercase tracking-wider">Taille</h3>
+                      <span class="text-sm font-medium text-gray-600">{{selectedSize}}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button *ngFor="let size of uniqueSizes"
+                                (click)="selectedSize = size; quantity = 1"
+                                class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 border-2"
+                                [ngClass]="selectedSize === size 
+                                    ? 'border-black bg-black text-white shadow-md' 
+                                    : 'border-gray-200 bg-white text-gray-600 hover:border-black hover:text-black'">
+                            {{size}}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quantité -->
+                <div>
+                    <h3 class="text-sm font-black text-black uppercase tracking-wider mb-3">Quantité</h3>
+                    <div class="flex items-center w-36 bg-gray-100 rounded-full p-1 border border-gray-200">
+                        <button class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-gray-600 hover:bg-white hover:text-black hover:shadow-sm transition-all disabled:opacity-30 disabled:hover:bg-transparent" 
+                                (click)="setQuantity(-1)" [disabled]="quantity <= 1 || currentStock === 0">-</button>
+                        <span class="flex-1 text-center font-bold text-black">{{quantity}}</span>
+                        <button class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-gray-600 hover:bg-white hover:text-black hover:shadow-sm transition-all disabled:opacity-30 disabled:hover:bg-transparent" 
+                                (click)="setQuantity(1)" [disabled]="quantity >= currentStock || currentStock === 0">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkout Section -->
+            <div class="flex flex-col space-y-4 max-w-lg mt-auto pb-4">
+                
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <!-- Ajouter au panier -->
+                    <button (click)="addToCart()" [disabled]="currentStock === 0"
+                            class="flex-1 flex items-center justify-center py-4 px-4 rounded-xl font-bold text-black border-2 border-black hover:bg-gray-50 transition-all shadow-sm disabled:hidden">
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+                        Panier
+                    </button>
+                    <!-- Commander -->
+                    <button (click)="buyNow()" [disabled]="currentStock === 0"
+                            class="flex-[2] flex items-center justify-center py-4 px-6 rounded-xl font-bold bg-black text-[#E1B20F] hover:bg-gray-900 transition-all shadow-md disabled:hidden">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        Commander
+                    </button>
+                </div>
+                
+                <!-- OOS Button -->
+                 <button *ngIf="currentStock === 0" disabled
+                    class="w-full bg-gray-100 border border-gray-200 text-gray-400 font-bold py-4 rounded-xl text-lg cursor-not-allowed flex items-center justify-center">
+                    Rupture de stock
+                </button>
+                
+                <!-- Desktop Payment Flags -->
+                <div class="hidden lg:flex flex-col items-center pt-2">
+                    <div class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-2.5">Paiement Sécurisé</div>
+                    <div class="flex gap-3">
+                         <div class="px-3 py-1.5 border border-gray-200 rounded text-xs font-black text-orange-500 italic">O<span class="text-[9px] text-gray-700 not-italic ml-0.5">Money</span></div>
+                         <div class="px-3 py-1.5 border border-gray-200 rounded text-[10px] font-black text-black bg-yellow-400">MTN MoMo</div>
+                         <div class="px-3 py-1.5 border border-gray-200 rounded text-xs font-black text-blue-700 italic">VISA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Details Tab Area -->
+    <div class="mt-16 lg:mt-24 pt-12 border-t border-gray-100">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+            <!-- Left: Description (takes 2 cols) -->
+            <div class="lg:col-span-2 space-y-8">
+                <div>
+                   <h2 class="text-2xl font-black text-black uppercase tracking-tight mb-6 flex items-center">
+                     <svg class="w-6 h-6 mr-2 text-[#E1B20F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                     À propos du produit
+                   </h2>
+                   <div class="prose prose-sm max-w-none text-gray-600 leading-loose">
+                       <p>{{product.description}}</p>
+                       <p class="mt-4">Tous nos produits sont sélectionnés et testés avec le plus grand soin par l'équipe CM² pour garantir la meilleure expérience à vos locks.</p>
+                   </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 mt-6 border-t border-gray-100 border-dashed">
+                  <div class="flex items-start">
+                    <div class="bg-gray-50 flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                      <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-sm text-black">Qualité Supérieure</h4>
+                      <p class="text-xs text-gray-500 mt-1">Conception et matériaux de premier choix.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="bg-gray-50 flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                      <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-sm text-black">Longue Durée</h4>
+                      <p class="text-xs text-gray-500 mt-1">Investissez dans des produits qui durent.</p>
+                    </div>
+                  </div>
+                </div>
+            </div>
+
+            <!-- Right: Tags / Infos -->
+            <div class="bg-gray-50 rounded-2xl p-6 lg:p-8 h-fit">
+                <h3 class="text-sm font-black text-black uppercase tracking-widest mb-6">Spécifications</h3>
+                
+                <dl class="space-y-4 text-sm">
+                  <div class="flex justify-between pb-4 border-b border-gray-200">
+                    <dt class="text-gray-500">Catégorie</dt>
+                    <dd class="font-semibold text-black capitalize">{{ $any(product.categoryId)?.name || product.categoryId }}</dd>
+                  </div>
+                  <div class="flex justify-between pb-4 border-b border-gray-200">
+                    <dt class="text-gray-500">Disponibilité</dt>
+                    <dd class="font-semibold text-green-600" *ngIf="currentStock > 0">En stock ({{currentStock}})</dd>
+                    <dd class="font-semibold text-red-500" *ngIf="currentStock === 0">Rupture</dd>
+                  </div>
+                  <div class="flex justify-between pb-4 border-b border-gray-200">
+                    <dt class="text-gray-500">Livraison</dt>
+                    <dd class="font-semibold text-black">Cameroun</dd>
+                  </div>
+                </dl>
+
+                <div class="mt-6" *ngIf="product.tags && product.tags.length > 0">
+                    <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Mots Clés</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span *ngFor="let tag of product.tags" class="text-[10px] bg-white border border-gray-200 text-gray-600 px-2.5 py-1 rounded-full uppercase font-bold tracking-wider">
+                            {{tag}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Reviews Area -->
+    <div id="reviews" class="mt-16 lg:mt-24 pt-16 border-t border-gray-100">
+        <h2 class="text-2xl font-black text-black uppercase tracking-tight mb-2 text-center lg:text-left">Avis Clients</h2>
+        <p class="text-gray-500 text-sm text-center lg:text-left mb-10">Découvrez ce que les autres acheteurs pensent de {{product.name}}</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+
+            <!-- Score Summary & Form -->
+            <div class="lg:col-span-1 space-y-8">
+                <!-- Score global -->
+                <div class="bg-black text-white rounded-2xl p-8 flex flex-col items-center justify-center shadow-lg relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#E1B20F] opacity-20 rounded-full blur-2xl"></div>
+                    <span class="text-6xl font-black leading-none tracking-tighter">{{product.averageRating | number:'1.1-1'}}</span>
+                    <div class="flex text-[#E1B20F] text-lg mt-3 mb-1">
+                        <ng-container *ngFor="let s of [1,2,3,4,5]">
+                            <span [class.text-white]="s > (product.averageRating || 0)" [class.opacity-30]="s > (product.averageRating || 0)">★</span>
+                        </ng-container>
+                    </div>
+                    <span class="text-xs text-gray-400 font-medium font-mono tracking-widest uppercase mt-2">Basé sur {{product.reviewsCount}} avis</span>
+                </div>
+
+                <!-- Formulaire Soumission Avis -->
+                <div class="bg-gray-50 rounded-2xl p-6 lg:p-8">
+                    <h3 class="text-sm font-black text-black uppercase tracking-widest mb-4">Laisser un avis</h3>
+
+                    <div *ngIf="!isLoggedIn" class="text-xs text-gray-600 bg-white border border-gray-200 p-4 rounded-xl text-center">
+                        Veuillez <a routerLink="/auth/login" class="text-black font-bold border-b border-black pb-0.5 hover:text-[#E1B20F] transition-colors">vous connecter</a> pour donner votre avis.
+                    </div>
+
+                    <form *ngIf="isLoggedIn" (ngSubmit)="submitReview()" #form="ngForm">
+                        <!-- Rating Select -->
+                        <div class="mb-5 flex flex-col items-center">
+                            <span class="text-[10px] uppercase font-bold text-gray-400 mb-2">Votre note</span>
+                            <div class="flex space-x-1 lg:space-x-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
+                                <button type="button" *ngFor="let star of [1,2,3,4,5]" (click)="setRating(star)"
+                                    [class.text-[#E1B20F]]="star <= reviewForm.rating"
+                                    [class.text-gray-200]="star > reviewForm.rating"
+                                    class="text-2xl transition-all duration-300 hover:scale-110 focus:outline-none">★</button>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <textarea [(ngModel)]="reviewForm.comment" name="comment" rows="3" required placeholder="Partagez votre expérience avec ce produit..."
+                                class="w-full bg-white border-none rounded-xl py-3 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-black shadow-sm resize-none"></textarea>
+                        </div>
+                        
+                         <!-- Review success message -->
+                        <div *ngIf="reviewSuccess" class="bg-green-100 text-green-800 p-3 rounded-lg text-xs font-bold mb-4 flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Merci ! Votre avis est soumis.
+                        </div>
+
+                        <button type="submit" [disabled]="!form.valid || isSubmittingReview || reviewForm.rating === 0"
+                                class="w-full bg-black text-[#E1B20F] font-bold py-3.5 rounded-xl text-sm uppercase tracking-widest hover:bg-gray-900 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+                            {{ isSubmittingReview ? 'Envoi...' : 'Publier' }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Reviews List -->
+            <div class="lg:col-span-2">
+                <div *ngIf="isLoadingReviews" class="flex flex-col space-y-4">
+                  <div class="h-24 bg-gray-50 animate-pulse rounded-2xl w-full"></div>
+                  <div class="h-24 bg-gray-50 animate-pulse rounded-2xl w-full"></div>
+                </div>
+                
+                <div *ngIf="!isLoadingReviews && reviews.length === 0" class="h-full flex flex-col items-center justify-center p-8 text-center bg-gray-50 border border-gray-100 border-dashed rounded-3xl">
+                    <svg class="w-12 h-12 text-gray-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    <p class="text-sm font-bold text-gray-500 mb-1">Soyez le premier à donner votre avis</p>
+                    <p class="text-xs text-gray-400">Votre opinion aide les autres acheteurs.</p>
+                </div>
+
+                <div *ngIf="!isLoadingReviews && reviews.length > 0" class="space-y-6">
+                    <div *ngFor="let rev of reviews" class="bg-white border border-gray-100 shadow-sm p-6 rounded-2xl transition-all hover:shadow-md">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-full bg-black text-[#E1B20F] flex items-center justify-center font-bold text-sm shadow-inner uppercase">
+                                    {{rev?.userId?.profile?.firstName?.charAt(0) || '?'}}
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-black">{{rev?.userId?.profile?.firstName || 'Utilisateur'}}</h4>
+                                    <span class="text-[10px] text-gray-400 font-medium uppercase tracking-widest">Achat Vérifié</span>
+                                </div>
+                            </div>
+                            <!-- Stars -->
+                            <div class="flex text-[#E1B20F] text-sm bg-[#E1B20F]/10 px-2 py-1 rounded-lg">
+                                <ng-container *ngFor="let s of [1,2,3,4,5]">
+                                    <span [class.text-gray-300]="s > rev.rating">★</span>
+                                </ng-container>
+                            </div>
+                        </div>
+                        <p class="text-[13px] text-gray-700 leading-relaxed font-medium">
+                            {{rev.comment}}
+                        </p>
+                    </div>
+                    
+                    <!-- Pagination mock -->
+                    <div *ngIf="reviewsTotal > reviews.length" class="text-center pt-4 border-t border-gray-100">
+                      <button class="text-sm font-bold text-black hover:text-[#E1B20F] underline transition-colors">Voir plus d'avis</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

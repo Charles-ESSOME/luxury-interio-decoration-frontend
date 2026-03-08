@@ -1,16 +1,17 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
     providedIn: 'root'
 })
 export class PaymentsService {
-    private apiUrl = 'http://localhost:3000/api/payments'; // Adjust based on environment
+    private apiUrl = `${environment.apiUrl}/payments`;
 
     constructor(private http: HttpClient) { }
 
-    createPaymentIntent(amount: number, currency: string = 'eur'): Observable<{ clientSecret: string; id: string }> {
+    createPaymentIntent(amount: number, currency: string = 'xaf'): Observable<{ clientSecret: string; id: string }> {
         return this.http.post<{ clientSecret: string; id: string }>(`${this.apiUrl}/create-intent`, { amount, currency });
     }
 

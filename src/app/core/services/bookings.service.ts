@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 export interface CreateBookingDto {
     serviceId: string;
@@ -16,7 +17,7 @@ export interface CreateBookingDto {
     providedIn: 'root'
 })
 export class BookingsService {
-    private apiUrl = 'http://localhost:3000/api/bookings';
+    private apiUrl = `${environment.apiUrl}/bookings`;
 
     constructor(private http: HttpClient) { }
 
@@ -29,4 +30,9 @@ export class BookingsService {
     createBooking(booking: CreateBookingDto): Observable<any> {
         return this.http.post<any>(this.apiUrl, booking);
     }
+
+    getMyBookings(): Observable<any[]> {
+        return this.http.get<any[]>(`${this.apiUrl}/me`);
+    }
 }
+

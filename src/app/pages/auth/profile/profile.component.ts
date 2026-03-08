@@ -1,123 +1,271 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatTabsModule } from '@angular/material/tabs';
+import { RouterModule, Router } from '@angular/router';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService, UserProfile } from '../../../core/services/auth.service';
+import { OrdersService, Order } from '../../../core/services/orders.service';
+import { BookingsService } from '../../../core/services/bookings.service';
 
 @Component({
-    selector: 'app-profile',
-    standalone: true,
-    imports: [CommonModule, RouterModule, MatButtonModule, MatIconModule, MatTabsModule],
-    template: `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex items-center justify-between mb-8">
-        <div>
-          <h1 class="text-3xl font-heading font-bold text-gray-900">Mon Espace Client</h1>
-          <p class="mt-2 text-sm text-gray-500">Bienvenue, Jane Doe</p>
-        </div>
-        <button mat-stroked-button color="warn">
-          <mat-icon class="mr-2">logout</mat-icon>
-          Déconnexion
-        </button>
-      </div>
-
-      <div class="bg-white shadow rounded-lg overflow-hidden">
-        <mat-tab-group class="min-h-[500px]">
-          
-          <!-- Commandes -->
-          <mat-tab label="Mes Commandes">
-            <div class="p-6">
-              <h2 class="text-xl font-medium text-gray-900 mb-4">Historique de vos commandes</h2>
-              
-              <div class="border border-gray-200 rounded-md">
-                <!-- En-tête commande -->
-                <div class="bg-gray-50 border-b border-gray-200 px-4 py-4 sm:flex sm:items-center sm:justify-between sm:px-6">
-                  <dl class="flex-1 grid grid-cols-2 gap-x-6 text-sm sm:grid-cols-4">
-                    <div>
-                      <dt class="font-medium text-gray-900">Numéro</dt>
-                      <dd class="mt-1 text-gray-500">#ORD-9821</dd>
-                    </div>
-                    <div class="hidden sm:block">
-                      <dt class="font-medium text-gray-900">Date</dt>
-                      <dd class="mt-1 text-gray-500">24 Fév 2026</dd>
-                    </div>
-                    <div>
-                      <dt class="font-medium text-gray-900">Total</dt>
-                      <dd class="mt-1 font-medium text-gray-900">52.49 €</dd>
-                    </div>
-                    <div>
-                       <dt class="font-medium text-gray-900">Statut</dt>
-                       <dd class="mt-1 text-primary-600 font-medium whitespace-nowrap">En Cours de Livraison</dd>
-                    </div>
-                  </dl>
-                  <div class="mt-4 sm:mt-0 sm:flex-shrink-0 flex items-center space-x-4">
-                    <button mat-button color="primary" class="hidden sm:block">Détails</button>
-                    <button mat-flat-button color="primary">Suivre</button>
-                  </div>
-                </div>
-                
-                <!-- Articles commande -->
-                <ul role="list" class="divide-y divide-gray-200">
-                  <li class="p-4 sm:p-6 flex items-center space-x-4">
-                    <img src="https://placehold.co/100x100/fbe4e6/e11d48?text=Shampoing" alt="" class="w-16 h-16 rounded-md object-center object-cover">
-                    <div class="flex-1">
-                      <h4 class="text-sm font-medium text-gray-900">Shampoing Clarifiant</h4>
-                      <p class="mt-1 text-sm text-gray-500">Qté: 2</p>
-                    </div>
-                    <div class="text-right text-sm font-medium">18.99 €</div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </mat-tab>
-
-          <!-- RDV -->
-          <mat-tab label="Mes Rendez-vous">
-            <div class="p-6 text-center text-gray-500 space-y-4 py-16">
-              <mat-icon class="scale-[2] text-gray-400">calendar_today</mat-icon>
-              <p>Vous n'avez aucun rendez-vous à venir.</p>
-              <button mat-flat-button color="primary" routerLink="/services">Prendre RDV</button>
-            </div>
-          </mat-tab>
-
-          <!-- Profil -->
-          <mat-tab label="Informations personnelles">
-            <div class="p-6 max-w-2xl">
-              <dl class="divide-y divide-gray-200">
-                <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                  <dt class="text-sm font-medium text-gray-500">Nom Complet</dt>
-                  <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                    <span class="flex-grow">Jane Doe</span>
-                    <button mat-button color="primary">Modifier</button>
-                  </dd>
-                </div>
-                <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                  <dt class="text-sm font-medium text-gray-500">Email</dt>
-                  <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                    <span class="flex-grow">jane.doe&#64;example.com</span>
-                    <button mat-button color="primary">Modifier</button>
-                  </dd>
-                </div>
-                <div class="py-4 sm:grid sm:py-5 sm:grid-cols-3 sm:gap-4">
-                  <dt class="text-sm font-medium text-gray-500">Adresse</dt>
-                  <dd class="mt-1 flex text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                    <span class="flex-grow">123 Rue de la Nature<br>75001 Paris</span>
-                    <button mat-button color="primary">Modifier</button>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </mat-tab>
-
-        </mat-tab-group>
-      </div>
-    </div>
-  `,
-    styles: [`
-    ::ng-deep .mat-mdc-tab-labels {
-      font-family: 'Outfit', sans-serif;
-    }
-  `]
+  selector: 'app-profile',
+  standalone: true,
+  imports: [CommonModule, RouterModule, ReactiveFormsModule],
+  templateUrl: './profile.component.html',
+  styleUrls: ['./profile.component.scss']
 })
-export class ProfileComponent { }
+export class ProfileComponent implements OnInit {
+  
+  currentTab: string = 'commandes';
+
+  // State
+  profile: UserProfile | null = null;
+  orders: Order[] = [];
+  bookings: any[] = [];
+  isLoadingProfile = true;
+  isLoadingOrders = true;
+  isLoadingBookings = true;
+  isSavingProfile = false;
+  saveSuccess = false;
+  saveError = '';
+
+  isEditingProfile = false;
+
+  countries = [
+    { code: '+237', flag: '🇨🇲', name: 'Cameroun' },
+    { code: '+33', flag: '🇫🇷', name: 'France' },
+    { code: '+1', flag: '🇺🇸', name: 'USA/CAN' },
+    { code: '+44', flag: '🇬🇧', name: 'Royaume-Uni' },
+    { code: '+49', flag: '🇩🇪', name: 'Allemagne' },
+  ];
+
+  // Profile form
+  profileForm = this.fb.group({
+    firstName: ['', Validators.required],
+    lastName: ['', Validators.required],
+    countryCode: ['+237', Validators.required],
+    phone: ['', Validators.required],
+    avatar: [''],
+    address_street: [''],
+    address_city: [''],
+    address_country: ['Cameroun'],
+    address_zip: ['']
+  });
+
+  constructor(
+    private authService: AuthService,
+    private ordersService: OrdersService,
+    private bookingsService: BookingsService,
+    private fb: FormBuilder,
+    private router: Router
+  ) {}
+
+  toggleEditProfile() {
+    this.isEditingProfile = !this.isEditingProfile;
+    this.saveError = '';
+    this.saveSuccess = false;
+    
+    // reset form with latest profile data on cancel
+    if (!this.isEditingProfile && this.profile) {
+      const defaultAddress = this.profile.addresses?.find(a => a.isDefault) || this.profile.addresses?.[0];
+      const { code, num } = this.splitPhone(this.profile.profile?.phone);
+
+      this.profileForm.patchValue({
+        firstName: this.profile.profile?.firstName ?? '',
+        lastName: this.profile.profile?.lastName ?? '',
+        countryCode: code,
+        phone: num,
+        avatar: this.profile.profile?.avatar ?? '',
+        address_street: defaultAddress?.street ?? '',
+        address_city: defaultAddress?.city ?? '',
+        address_country: defaultAddress?.country ?? 'Cameroun',
+        address_zip: defaultAddress?.zip ?? ''
+      });
+    }
+  }
+
+  saveProfile() {
+    if (this.profileForm.valid) {
+      this.isSavingProfile = true;
+      this.saveError = '';
+      this.saveSuccess = false;
+
+      const formValues = this.profileForm.value;
+      const addresses = (formValues.address_street || formValues.address_city) ? [{
+        label: 'Domicile',
+        street: formValues.address_street || '',
+        city: formValues.address_city || '',
+        country: formValues.address_country || 'Cameroun',
+        zip: formValues.address_zip || '',
+        isDefault: true
+      }] : [];
+      const updatedPhone = formValues.phone ? `${formValues.countryCode}${formValues.phone}` : undefined;
+
+      this.authService.updateProfile({
+        firstName: formValues.firstName || undefined,
+        lastName: formValues.lastName || undefined,
+        phone: updatedPhone,
+        avatar: formValues.avatar || undefined,
+        addresses: addresses.length > 0 ? addresses : undefined
+      }).subscribe({
+        next: (updatedProfile) => {
+          this.profile = updatedProfile;
+          this.isSavingProfile = false;
+          this.saveSuccess = true;
+          this.isEditingProfile = false;
+        },
+        error: (err) => {
+          this.isSavingProfile = false;
+          this.saveError = err.error?.message || 'Erreur lors de la mise à jour.';
+        }
+      });
+    }
+  }
+
+  ngOnInit() {
+    window.scrollTo(0, 0);
+
+    // Redirect if not logged in
+    if (!this.authService.isLoggedIn) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    this.loadProfile();
+    this.loadOrders();
+    this.loadBookings();
+  }
+
+  setTab(tabName: string) {
+    this.currentTab = tabName;
+  }
+
+  loadProfile() {
+    this.isLoadingProfile = true;
+    this.authService.getProfile().subscribe({
+      next: (user) => {
+        this.profile = user;
+        const defaultAddress = user.addresses?.find(a => a.isDefault) || user.addresses?.[0];
+        const { code, num } = this.splitPhone(user.profile?.phone);
+
+        this.profileForm.patchValue({
+          firstName: user.profile?.firstName ?? '',
+          lastName: user.profile?.lastName ?? '',
+          countryCode: code,
+          phone: num,
+          avatar: user.profile?.avatar ?? '',
+          address_street: defaultAddress?.street ?? '',
+          address_city: defaultAddress?.city ?? '',
+          address_country: defaultAddress?.country ?? 'Cameroun',
+          address_zip: defaultAddress?.zip ?? ''
+        });
+        this.isLoadingProfile = false;
+      },
+      error: () => { this.isLoadingProfile = false; }
+    });
+  }
+
+  loadOrders() {
+    this.isLoadingOrders = true;
+    this.ordersService.getMyOrders().subscribe({
+      next: (orders) => {
+        this.orders = orders;
+        this.isLoadingOrders = false;
+      },
+      error: () => { this.isLoadingOrders = false; }
+    });
+  }
+
+  loadBookings() {
+    this.isLoadingBookings = true;
+    this.bookingsService.getMyBookings().subscribe({
+      next: (bookings: any[]) => {
+        this.bookings = bookings;
+        this.isLoadingBookings = false;
+      },
+      error: () => { this.isLoadingBookings = false; }
+    });
+  }
+
+  /** Formatted status label */
+  getStatusLabel(status: string): string {
+    const labels: Record<string, string> = {
+      pending: 'En attente',
+      confirmed: 'Confirmée',
+      shipped: 'Expédiée',
+      delivered: 'Livrée',
+      cancelled: 'Annulée',
+      refunded: 'Remboursée'
+    };
+    return labels[status] ?? status;
+  }
+
+  getStatusColor(status: string): string {
+    const colors: Record<string, string> = {
+      pending: 'bg-yellow-100 text-yellow-700',
+      confirmed: 'bg-blue-100 text-blue-700',
+      shipped: 'bg-purple-100 text-purple-700',
+      delivered: 'bg-green-100 text-green-700',
+      cancelled: 'bg-red-100 text-red-700',
+      refunded: 'bg-gray-100 text-gray-700'
+    };
+    return colors[status] ?? 'bg-gray-100 text-gray-700';
+  }
+
+  formatPrice(amount: number): string {
+    return `${amount.toLocaleString('fr-FR')} FCFA`;
+  }
+
+  formatDate(dateStr: string): string {
+    return new Date(dateStr).toLocaleDateString('fr-FR', {
+      year: 'numeric', month: 'long', day: 'numeric'
+    });
+  }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/']);
+  }
+
+  get currentUser() {
+    return this.authService.currentUser;
+  }
+
+  private splitPhone(fullPhone?: string): { code: string, num: string } {
+    if (!fullPhone) return { code: '+237', num: '' };
+    // match one of our known prefixes
+    for (const country of this.countries) {
+      if (fullPhone.startsWith(country.code)) {
+        return { code: country.code, num: fullPhone.slice(country.code.length) };
+      }
+    }
+    // Handle fallback if it doesn't match a known country code
+    if (fullPhone.startsWith('+')) {
+       // very naive split: first 2-4 chars might be a code
+       const firstSpace = fullPhone.indexOf(' ');
+       if(firstSpace > 0) return { code: fullPhone.substring(0, firstSpace), num: fullPhone.substring(firstSpace + 1) };
+    }
+    return { code: '+237', num: fullPhone };
+  }
+
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      
+      this.isSavingProfile = true;
+      this.saveError = '';
+      
+      this.authService.uploadAvatar(file).subscribe({
+        next: (updatedProfile) => {
+          this.profile = updatedProfile;
+          this.profileForm.patchValue({ avatar: updatedProfile.profile.avatar });
+          this.isSavingProfile = false;
+        },
+        error: (err) => {
+          this.isSavingProfile = false;
+          this.saveError = err.error?.message || 'Erreur lors du téléchargement de l\'image.';
+        }
+      });
+    }
+  }
+}

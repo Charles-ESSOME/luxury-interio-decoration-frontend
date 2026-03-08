@@ -1,0 +1,61 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { GalleryService, GalleryItem } from '../../core/services/gallery.service';
+
+interface DisplayGalleryItem extends GalleryItem {
+  safeUrl?: SafeResourceUrl;
+}
+
+@Component({
+  selector: 'app-gallery',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './gallery.component.html',
+  styleUrls: ['./gallery.component.scss']
+})
+export class GalleryComponent implements OnInit {
+
+  activeFilter: 'all' | 'locks' | 'tresses' | 'education' = 'all';
+  allGalleryItems: DisplayGalleryItem[] = [];
+  filteredItems: DisplayGalleryItem[] = [];
+  isLoading = true;
+
+  constructor(
+    private sanitizer: DomSanitizer,
+    private galleryService: GalleryService
+  ) {}
+
+  ngOnInit(): void {
+    window.scrollTo(0, 0);
+    this.loadGallery();
+  }
+
+  loadGallery() {
+    this.isLoading = true;
+    this.galleryService.getGalleryItems().subscribe({
+      next: (items) => {
+        this.allGalleryItems = items.map(item => ({
+          ...item,
+          safeUrl: item.type === 'iframe' ? this.sanitizer.bypassSecurityTrustResourceUrl(item.url) : undefined
+        }));
+        this.applyFilter(this.activeFilter);
+        this.isLoading = false;
+      },
+      error: (err) => {
+        console.error('Failed to load gallery', err);
+        this.isLoading = false;
+      }
+    });
+  }
+
+  applyFilter(filter: 'all' | 'locks' | 'tresses' | 'education') {
+    this.activeFilter = filter;
+    if (filter === 'all') {
+      this.filteredItems = this.allGalleryItems;
+    } else {
+      this.filteredItems = this.allGalleryItems.filter(item => item.category === filter);
+    }
+  }
+
+}

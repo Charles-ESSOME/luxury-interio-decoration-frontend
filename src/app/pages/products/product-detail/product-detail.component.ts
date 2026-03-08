@@ -1,123 +1,236 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, ActivatedRoute } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatTabsModule } from '@angular/material/tabs';
+import { RouterModule, ActivatedRoute, Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { addToCart } from '../../../core/store/cart/cart.actions';
+import { ProductsService, Product } from '../../../core/services/products.service';
+import { ReviewsService, Review } from '../../../core/services/reviews.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatButtonModule, MatIconModule, MatTabsModule],
-  template: `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <!-- Fil d'ariane / Bouton retour -->
-      <div class="mb-8">
-        <a routerLink="/products" class="inline-flex items-center text-sm font-medium text-gray-500 hover:text-primary-600 transition-colors">
-          <mat-icon class="mr-1 text-sm h-5 w-5 leading-5">arrow_back</mat-icon>
-          Retour à la boutique
-        </a>
-      </div>
-
-      <div class="lg:grid lg:grid-cols-2 lg:gap-x-8 xl:gap-x-12">
-        <!-- Image Produit -->
-        <div class="flex flex-col">
-          <div class="aspect-w-1 aspect-h-1 rounded-2xl overflow-hidden bg-gray-100">
-            <img [src]="dummyProduct.image" [alt]="dummyProduct.name" class="w-full h-full object-center object-cover">
-          </div>
-          <!-- Miniature (Placeholder) -->
-          <div class="mt-4 grid grid-cols-4 gap-4">
-            <div class="aspect-w-1 aspect-h-1 rounded-lg overflow-hidden bg-gray-100 ring-2 ring-primary-500">
-               <img [src]="dummyProduct.image" alt="" class="w-full h-full object-center object-cover cursor-pointer">
-            </div>
-          </div>
-        </div>
-
-        <!-- Infos Produit -->
-        <div class="mt-10 px-4 sm:px-0 lg:mt-0">
-          <h1 class="text-3xl font-heading font-extrabold tracking-tight text-gray-900">{{ dummyProduct.name }}</h1>
-          
-          <div class="mt-3 flex items-end">
-            <p class="text-3xl font-bold text-gray-900">{{ dummyProduct.price }} €</p>
-          </div>
-
-          <!-- Avis -->
-          <div class="mt-3 flex items-center">
-            <div class="flex items-center text-accent">
-              <mat-icon>star</mat-icon>
-              <mat-icon>star</mat-icon>
-              <mat-icon>star</mat-icon>
-              <mat-icon>star</mat-icon>
-              <mat-icon>star_half</mat-icon>
-            </div>
-            <p class="ml-2 text-sm text-gray-500">4.8 sur 5 étoiles (24 avis)</p>
-          </div>
-
-          <div class="mt-6">
-            <p class="text-base text-gray-700 leading-relaxed">{{ dummyProduct.shortDescription }}</p>
-          </div>
-
-          <!-- Actions -->
-          <div class="mt-8 flex items-center">
-            <button mat-flat-button color="primary" class="!px-8 !py-6 w-full sm:w-auto text-lg" (click)="addToCart()">
-              <mat-icon class="mr-2">shopping_cart</mat-icon>
-              Ajouter au panier
-            </button>
-            <button mat-icon-button color="warn" class="ml-4 w-12 h-12 flex-shrink-0 border border-gray-300 rounded-md">
-              <mat-icon>favorite_border</mat-icon>
-            </button>
-          </div>
-          
-          <div class="mt-4 text-sm text-green-600 flex items-center">
-            <mat-icon class="mr-2 text-sm h-5 w-5 leading-5">check_circle</mat-icon>
-            En stock et prêt à être expédié
-          </div>
-
-          <!-- Tabs Description/Conseils -->
-          <div class="mt-12">
-             <mat-tab-group>
-              <mat-tab label="Description Complète">
-                <div class="py-4 text-gray-700 leading-loose prose max-w-none" [innerHTML]="dummyProduct.description"></div>
-              </mat-tab>
-              <mat-tab label="Conseils d'utilisation">
-                <div class="py-4 text-gray-700 leading-loose prose max-w-none" [innerHTML]="dummyProduct.usage"></div>
-              </mat-tab>
-            </mat-tab-group>
-          </div>
-        </div>
-      </div>
-    </div>
-  `,
-  styles: [`
-    ::ng-deep .mat-mdc-tab-labels {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 500;
-    }
-  `]
+  imports: [CommonModule, RouterModule, FormsModule],
+  templateUrl: './product-detail.component.html',
+  styleUrl: './product-detail.component.scss'
 })
-export class ProductDetailComponent {
+export class ProductDetailComponent implements OnInit {
   slug: string | null = null;
 
-  // Fake data
-  dummyProduct = {
-    name: 'Shampoing Clarifiant',
-    price: 18.99,
-    image: 'https://placehold.co/800x800/fbe4e6/e11d48?text=Shampoing+Clarifiant',
-    shortDescription: 'Un shampoing naturel spécialement formulé pour nettoyer en profondeur vos dreadlocks sans laisser de résidus. Essentiel pour maintenir des dreads saines et propres.',
-    description: '<p>Notre Shampoing Clarifiant est conçu pour éliminer l\'accumulation de produits, la pollution et les impuretés du quotidien. Contrairement aux shampoings classiques, il ne contient pas d\'agents adoucissants ou démêlants qui risqueraient de ramollir vos dreadlocks.</p><ul><li>100% Naturel</li><li>Sans résidus garantis</li><li>Parfum frais de menthe poivrée et d\'arbre à thé</li></ul>',
-    usage: '<p>1. Mouillez abondamment vos dreadlocks avec de l\'eau tiède.<br>2. Appliquez une petite quantité de shampoing directement sur le cuir chevelu.<br>3. Massez doucement pour faire mousser.<br>4. Laissez la mousse couler le long des dreads sans trop les frotter ensemble.<br>5. <strong>Rincez abondamment</strong> jusqu\'à ce que l\'eau soit claire.</p>'
-  };
+  // Product data
+  product: Product | null = null;
+  isLoading = true;
+  hasError = false;
 
-  constructor(private route: ActivatedRoute, private store: Store) {
+  // Image gallery
+  selectedImageIndex = 0;
+  isImageTransitioning = false;
+
+  // Variants
+  selectedColor = '';
+  selectedSize = '';
+  quantity = 1;
+
+  // Reviews
+  reviews: Review[] = [];
+  reviewsTotal = 0;
+  reviewsPage = 1;
+  isLoadingReviews = false;
+
+  // Review form
+  reviewForm = { email: '', comment: '', rating: 0 };
+  isSubmittingReview = false;
+  reviewSuccess = false;
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private store: Store,
+    private productsService: ProductsService,
+    private reviewsService: ReviewsService,
+    private authService: AuthService
+  ) {}
+
+  ngOnInit() {
     this.route.paramMap.subscribe(params => {
       this.slug = params.get('slug');
-      // Plus tard on fera this.store.dispatch(loadProduct({slug: this.slug}))
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (this.slug) {
+        this.loadProduct();
+      }
     });
   }
 
-  addToCart() {
-    this.store.dispatch(addToCart({ product: this.dummyProduct, quantity: 1 }));
+  loadProduct() {
+    this.isLoading = true;
+    this.hasError = false;
+    this.productsService.getBySlug(this.slug!).subscribe({
+      next: (product) => {
+        this.product = product;
+        this.isLoading = false;
+        
+        // Auto-select first available variant's attributes
+        if (product.variants && product.variants.length > 0) {
+          const first = product.variants[0];
+          this.selectedColor = first.attributes?.color ?? '';
+          this.selectedSize = first.attributes?.size ?? '';
+        }
+        this.loadReviews();
+      },
+      error: () => {
+        this.isLoading = false;
+        this.hasError = true;
+      }
+    });
+  }
+
+  loadReviews() {
+    if (!this.product) return;
+    this.isLoadingReviews = true;
+    this.reviewsService.getByProduct(this.product._id, this.reviewsPage).subscribe({
+      next: (res) => {
+        this.reviews = res.data;
+        this.reviewsTotal = res.total;
+        this.isLoadingReviews = false;
+      },
+      error: () => { this.isLoadingReviews = false; }
+    });
+  }
+
+  getPrimaryImage(): string {
+    if (!this.product) return 'assets/design/placeholder.png';
+    const primary = this.product.images.find(img => img.isPrimary);
+    return primary?.url ?? this.product.images[0]?.url ?? 'assets/design/placeholder.png';
+  }
+
+  getDisplayImage(): string {
+    if (!this.product || this.product.images.length === 0) return 'assets/design/placeholder.png';
+    return this.product.images[this.selectedImageIndex]?.url ?? this.getPrimaryImage();
+  }
+
+  changeImage(index: number) {
+    if (this.selectedImageIndex === index) return;
+    this.isImageTransitioning = true;
+    setTimeout(() => {
+      this.selectedImageIndex = index;
+      this.isImageTransitioning = false;
+    }, 150); // wait for fade out
+  }
+
+  get currentPrice(): string {
+    if (!this.product) return '';
+    
+    // S'il y a des variantes, essayer de trouver la correspondance exacte
+    if (this.product.variants && this.product.variants.length > 0) {
+      const match = this.product.variants.find(v => 
+        (this.uniqueColors.length === 0 || v.attributes?.color === this.selectedColor) &&
+        (this.uniqueSizes.length === 0 || v.attributes?.size === this.selectedSize)
+      );
+      
+      if (match) {
+        return `${match.price.toLocaleString('fr-FR')} FCFA`;
+      }
+      
+      // Sinon, afficher la fourchette de prix
+      const MathMin = Math.min(...this.product.variants.map(v => v.price));
+      const MathMax = Math.max(...this.product.variants.map(v => v.price));
+      
+      if (MathMin === MathMax) {
+        return `${MathMin.toLocaleString('fr-FR')} FCFA`;
+      }
+      return `${MathMin.toLocaleString('fr-FR')} - ${MathMax.toLocaleString('fr-FR')} FCFA`;
+    }
+    
+    // Pas de variantes
+    return `${(this.product.price ?? 0).toLocaleString('fr-FR')} FCFA`;
+  }
+
+  get currentStock(): number {
+    if (!this.product) return 0;
+    if (!this.product.variants || this.product.variants.length === 0) return this.product.stock || 0;
+    
+    const match = this.product.variants.find(v => 
+        (this.uniqueColors.length === 0 || v.attributes?.color === this.selectedColor) &&
+        (this.uniqueSizes.length === 0 || v.attributes?.size === this.selectedSize)
+    );
+    return match ? (match.stock || 0) : 0;
+  }
+
+  setQuantity(diff: number) {
+    const max = this.currentStock > 0 ? this.currentStock : 99;
+    this.quantity = Math.max(1, Math.min(max, this.quantity + diff));
+  }
+
+  setRating(stars: number) {
+    this.reviewForm.rating = stars;
+  }
+
+  addToCart(event?: Event) {
+    if (event) event.stopPropagation();
+    if (!this.product) return;
+    
+    let price = this.product.price ?? 0;
+    let variantDetails = '';
+    
+    if (this.product.variants && this.product.variants.length > 0) {
+      const match = this.product.variants.find(v => 
+        (this.uniqueColors.length === 0 || v.attributes?.color === this.selectedColor) &&
+        (this.uniqueSizes.length === 0 || v.attributes?.size === this.selectedSize)
+      );
+      
+      if (match) {
+        price = match.price;
+        variantDetails = `${this.selectedColor}${this.selectedSize ? ' - ' + this.selectedSize : ''}`;
+      } else {
+        price = this.product.variants[0].price; // fallback
+      }
+    }
+
+    const cartProduct = {
+      id: this.product._id,
+      name: this.product.name,
+      price: price,
+      image: this.getPrimaryImage(),
+      variant: variantDetails || undefined
+    };
+    this.store.dispatch(addToCart({ product: cartProduct, quantity: this.quantity }));
+  }
+
+  buyNow(event?: Event) {
+    if (event) event.stopPropagation();
+    this.addToCart(event);
+    this.router.navigate(['/cart']);
+  }
+
+  submitReview() {
+    if (!this.product || !this.authService.isLoggedIn) return;
+    if (this.reviewForm.rating === 0) return;
+    
+    this.isSubmittingReview = true;
+    this.reviewsService.create(this.product._id, this.reviewForm.rating, this.reviewForm.comment).subscribe({
+      next: () => {
+        this.isSubmittingReview = false;
+        this.reviewSuccess = true;
+        this.reviewForm = { email: '', comment: '', rating: 0 };
+        this.loadReviews();
+        setTimeout(() => this.reviewSuccess = false, 5000);
+      },
+      error: () => { this.isSubmittingReview = false; }
+    });
+  }
+
+  get uniqueColors(): string[] {
+    if (!this.product || !this.product.variants) return [];
+    return [...new Set(this.product.variants.map(v => v.attributes?.color).filter(Boolean) as string[])];
+  }
+
+  get uniqueSizes(): string[] {
+    if (!this.product || !this.product.variants) return [];
+    return [...new Set(this.product.variants.map(v => v.attributes?.size).filter(Boolean) as string[])];
+  }
+
+  get isLoggedIn(): boolean {
+    return this.authService.isLoggedIn;
   }
 }

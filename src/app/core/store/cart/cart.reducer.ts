@@ -11,7 +11,32 @@ export interface CartState {
     total: number;
 }
 
-export const initialState: CartState = {
+// Persistance Helper Functions
+const CART_STORAGE_KEY = 'dreadlocks_cart';
+
+const loadSavedState = (): CartState | undefined => {
+    try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+            const savedState = localStorage.getItem(CART_STORAGE_KEY);
+            return savedState ? JSON.parse(savedState) : undefined;
+        }
+    } catch (e) {
+        console.error('Error loading cart from storage', e);
+    }
+    return undefined;
+};
+
+const saveStateToStorage = (state: CartState) => {
+    try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state));
+        }
+    } catch (e) {
+        console.error('Error saving cart to storage', e);
+    }
+};
+
+export const initialState: CartState = loadSavedState() || {
     items: [],
     total: 0
 };
@@ -37,20 +62,24 @@ export const cartReducer = createReducer(
             newItems = [...state.items, { product, quantity }];
         }
 
-        return {
+        const newState = {
             ...state,
             items: newItems,
             total: calculateTotal(newItems)
         };
+        saveStateToStorage(newState);
+        return newState;
     }),
 
     on(CartActions.removeFromCart, (state, { productId }) => {
         const newItems = state.items.filter(item => item.product.id !== productId);
-        return {
+        const newState = {
             ...state,
             items: newItems,
             total: calculateTotal(newItems)
         };
+        saveStateToStorage(newState);
+        return newState;
     }),
 
     on(CartActions.updateQuantity, (state, { productId, quantity }) => {
@@ -59,12 +88,18 @@ export const cartReducer = createReducer(
                 ? { ...item, quantity }
                 : item
         );
-        return {
+        const newState = {
             ...state,
             items: newItems,
             total: calculateTotal(newItems)
         };
+        saveStateToStorage(newState);
+        return newState;
     }),
 
-    on(CartActions.clearCart, () => initialState)
+    on(CartActions.clearCart, () => {
+        const newState = { items: [], total: 0 };
+        saveStateToStorage(newState);
+        return newState;
+    })
 );
