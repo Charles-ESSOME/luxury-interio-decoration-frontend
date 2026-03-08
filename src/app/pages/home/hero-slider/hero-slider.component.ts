@@ -3,18 +3,18 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 @Component({
-    selector: 'app-hero-slider',
-    standalone: true,
-    imports: [CommonModule, RouterModule],
-    template: `
+  selector: 'app-hero-slider',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  template: `
     <section class="relative w-full overflow-hidden" style="height: 420px;">
       <!-- Slides -->
       <div *ngFor="let slide of slides; let i = index"
            class="absolute inset-0 transition-opacity duration-700 ease-in-out"
            [class.opacity-100]="currentSlide === i"
            [class.opacity-0]="currentSlide !== i">
-        <div [ngClass]="{ 'bg-contain': true, 'bg-center': true, 'bg-no-repeat': true,  }" [style.background-image]="'url(' + slide.image + ')'" class="w-full h-full"></div>
-        <!-- Dark overlay on the right for text readability -->
+        <img [src]="slide?.image" [alt]="slide?.alt" class="w-full h-full object-cover">
+           <!-- Dark overlay on the right for text readability -->
         <div class="absolute inset-0 bg-gradient-to-l from-black/70 via-black/40 to-transparent"></div>
       </div>
 
@@ -41,42 +41,42 @@ import { RouterModule } from '@angular/router';
       </div>
     </section>
   `,
-    styles: [`
+  styles: [`
     :host { display: block; }
   `]
 })
 export class HeroSliderComponent implements OnInit, OnDestroy {
-    currentSlide = 0;
-    private timer: any;
+  currentSlide = 0;
+  private timer: any;
 
-    slides = [
-        { image: 'assets/design/banner_1.png', alt: 'Bannière Dreadlocks 1' },
-        { image: 'assets/design/banner_2.png', alt: 'Bannière Dreadlocks 2' },
-        { image: 'assets/design/banner_3.png', alt: 'Bannière Dreadlocks 3' },
-        { image: 'assets/design/banner_4.png', alt: 'Bannière Dreadlocks 4' },
-    ];
+  slides = [
+    { image: 'assets/design/banner_1.png', alt: 'Bannière Dreadlocks 1' },
+    { image: 'assets/design/banner_2.png', alt: 'Bannière Dreadlocks 2' },
+    { image: 'assets/design/banner_3.png', alt: 'Bannière Dreadlocks 3' },
+    { image: 'assets/design/banner_4.png', alt: 'Bannière Dreadlocks 4' },
+  ];
 
-    ngOnInit() {
-        this.startAutoPlay();
-    }
+  ngOnInit() {
+    this.startAutoPlay();
+  }
 
-    ngOnDestroy() {
-        clearInterval(this.timer);
-    }
+  ngOnDestroy() {
+    clearInterval(this.timer);
+  }
 
-    goToSlide(index: number) {
-        this.currentSlide = index;
-        this.restartTimer();
-    }
+  goToSlide(index: number) {
+    this.currentSlide = index;
+    this.restartTimer();
+  }
 
-    private startAutoPlay() {
-        this.timer = setInterval(() => {
-            this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-        }, 50000);
-    }
+  private startAutoPlay() {
+    this.timer = setInterval(() => {
+      this.currentSlide = (this.currentSlide + 1) % this.slides.length;
+    }, 50000);
+  }
 
-    private restartTimer() {
-        clearInterval(this.timer);
-        this.startAutoPlay();
-    }
+  private restartTimer() {
+    clearInterval(this.timer);
+    this.startAutoPlay();
+  }
 }
