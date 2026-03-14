@@ -81,6 +81,25 @@ export class AuthService {
         );
     }
 
+    setSessionFromTokens(accessToken: string, refreshToken: string): Observable<UserProfile> {
+        localStorage.setItem('accessToken', accessToken);
+        localStorage.setItem('refreshToken', refreshToken);
+        
+        return this.getProfile().pipe(
+            tap(userProfile => {
+                const user = {
+                    id: userProfile._id,
+                    email: userProfile.email,
+                    role: userProfile.role,
+                    profile: userProfile.profile
+                };
+                localStorage.setItem('user', JSON.stringify(user));
+                this.currentUser$.next(user);
+                this.isAuthenticated$.next(true);
+            })
+        );
+    }
+
     getProfile(): Observable<UserProfile> {
         return this.http.get<UserProfile>(`${this.apiUrl}/me`);
     }

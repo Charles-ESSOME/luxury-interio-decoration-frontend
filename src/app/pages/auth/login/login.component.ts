@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -62,9 +63,7 @@ export class LoginComponent implements OnInit {
   }
 
   loginWithGoogle() {
-    // URL relative au backend pour initier le flux OAuth2 Google
-    // Par exemple: window.location.href = 'http://localhost:3000/auth/google';
-    this.errorMessage = "La connexion via Google en cours d'intégration côté serveur.";
-    console.log("Redirecting to Google OAuth flow...");
+    // Redirection vers le flux OAuth2 Google du backend
+    window.location.href = `${environment.apiUrl}/auth/google`;
   }
 }

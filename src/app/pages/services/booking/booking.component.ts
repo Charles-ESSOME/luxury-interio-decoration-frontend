@@ -195,6 +195,7 @@ export class BookingComponent implements OnInit {
 
   selectService(service: ServiceItem) {
     this.selectedService = service;
+    this.goToStep(2);
   }
 
   selectDate(date: Date) {
