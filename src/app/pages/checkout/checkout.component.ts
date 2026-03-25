@@ -8,7 +8,11 @@ import { CartItem } from '../../core/store/cart/cart.reducer';
 import { selectCartItems, selectCartTotalPrice } from '../../core/store/cart/cart.selectors';
 import { clearCart } from '../../core/store/cart/cart.actions';
 import { OrdersService, CreateOrderDto } from '../../core/services/orders.service';
+import { PaymentsService } from '../../core/services/payments.service';
 import { AuthService } from '../../core/services/auth.service';
+import { environment } from '../../../environments/environment';
+
+declare var FlutterwaveCheckout: any;
 
 @Component({
   selector: 'app-checkout',
@@ -44,13 +48,14 @@ export class CheckoutComponent implements OnInit {
     notes: ['']
   });
 
-  paymentMethod = 'om_momo'; // 'om_momo' or 'card'
-  momoProvider = 'orange'; // 'orange' or 'mtn'
+  paymentMethod = 'om_momo'; // 'om_momo' | 'card' | 'paypal'
+  momoProvider = 'orange'; // 'orange' | 'mtn'
 
   constructor(
     private store: Store,
     private fb: FormBuilder,
     private ordersService: OrdersService,
+    private paymentsService: PaymentsService,
     private authService: AuthService,
     private router: Router
   ) {
@@ -130,12 +135,47 @@ export class CheckoutComponent implements OnInit {
           notes: this.shippingForm.value.notes || undefined
         };
 
+        // Step 1: Create the order in our backend
         this.ordersService.create(orderData).subscribe({
           next: (order) => {
-            this.isLoading = false;
-            this.currentStep = 3;
-            this.store.dispatch(clearCart());
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Step 2: Open Flutterwave Inline Modal
+            const paymentOptions = this.paymentMethod === 'om_momo' ? 'mobilemoneyfranco' : this.paymentMethod === 'paypal' ? 'paypal' : 'card';
+            
+            FlutterwaveCheckout({
+              public_key: environment?.flutterwavePublicKey,
+              tx_ref: `DL-${order._id}-${Date.now()}`,
+              amount: total,
+              currency: 'XAF',
+              payment_options: paymentOptions,
+              customer: {
+                email: this.shippingForm.value.email!,
+                phone_number: this.shippingForm.value.phone!,
+                name: `${this.shippingForm.value.firstName} ${this.shippingForm.value.lastName}`,
+              },
+              customizations: {
+                title: 'Dread Locks by CM²',
+                description: `Paiement - Commande #${order._id.slice(-6)}`,
+                logo: 'https://dreadlocks-by-cm2.com/assets/logo.png',
+              },
+              callback: (response: any) => {
+                // Verify transaction after successful payment
+                const txId = response.transaction_id || response.id;
+                this.paymentsService.verifyFlutterwavePayment(txId).subscribe({
+                  next: (res) => {
+                    this.store.dispatch(clearCart());
+                    this.router.navigate(['/checkout/verify'], { queryParams: { transaction_id: txId, status: res.status } });
+                  },
+                  error: () => {
+                    this.isLoading = false;
+                    this.orderError = "Erreur lors de la vérification du paiement. Contactez le support avec votre ID de commande.";
+                  }
+                });
+              },
+              onclose: () => {
+                this.isLoading = false;
+                // Just close the modal, allow the user to try again
+              }
+            });
           },
           error: (err) => {
             this.isLoading = false;

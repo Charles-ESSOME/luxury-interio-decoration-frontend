@@ -23,7 +23,7 @@ export class CategoriesService {
     constructor(private http: HttpClient) { }
 
     getAll(): Observable<Category[]> {
-        return this.http.get<Category[]>(this.apiUrl);
+        return this.http.get<Category[]>(this.apiUrl, {params: { isActive: true }});
     }
 
     getBySlug(slug: string): Observable<Category> {

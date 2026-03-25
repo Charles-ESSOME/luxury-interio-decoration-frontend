@@ -28,17 +28,17 @@ import { addToCart } from '../../../core/store/cart/cart.actions';
       <!-- Product Card -->
       <div *ngIf="!isLoading && product"
            class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow duration-300">
-        <a [routerLink]="['/products', product.slug]">
            <div class="flex flex-col md:flex-row">
           <!-- Product Images -->
           <div class="md:w-1/2 relative">
-            
+            <a [routerLink]="['/products', product.slug]">
               <img [src]="mainImage" [alt]="product.name"
                    class="w-full h-72 md:h-96 object-cover transition-opacity duration-300">
             <!-- Badge Vedette -->
             <span class="absolute top-4 left-4 bg-[#E1B20F] text-black text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full shadow">
               Coup de cœur
             </span>
+            </a>
             <!-- Thumbnails -->
             <div class="flex space-x-2 p-3 overflow-x-auto">
               <button *ngFor="let img of product.images; let i = index"
@@ -99,7 +99,6 @@ import { addToCart } from '../../../core/store/cart/cart.actions';
             </div>
           </div>
            </div>
-         </a>
       </div>
     </section>
   `

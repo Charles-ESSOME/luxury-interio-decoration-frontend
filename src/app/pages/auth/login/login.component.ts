@@ -36,7 +36,10 @@ export class LoginComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/profile';
+    console.log(this.route.snapshot.queryParams['returnUrl']);
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/auth/profile';
+    console.log(this.returnUrl);
+    
   }
 
   onSubmit() {

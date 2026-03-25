@@ -60,6 +60,7 @@ export class ProductListComponent implements OnInit {
       category: this.selectedCategory || undefined,
       search: this.searchQuery || undefined,
       sort: this.selectedSort,
+      isActive: true,
       order: 'desc'
     }).subscribe({
       next: (res: PaginatedProducts) => {

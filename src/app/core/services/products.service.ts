@@ -46,6 +46,7 @@ export interface ProductQuery {
     sort?: string;
     order?: 'asc' | 'desc';
     featured?: boolean;
+    isActive?: boolean;
 }
 
 @Injectable({
