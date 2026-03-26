@@ -14,21 +14,26 @@
 
   <div class="max-w-6xl mx-auto px-4 -mt-8 relative z-20">
     <!-- Stepper Navigation -->
-    <div class="bg-white p-4 sm:p-6 rounded-[20px] shadow-sm mb-8 flex justify-between items-center overflow-x-auto no-scrollbar">
-      <div class="flex items-center space-x-4 md:space-x-12 mx-auto">
+    <div *ngIf="currentStep < 5" class="bg-white p-4 sm:p-6 rounded-[20px] shadow-sm mb-8 flex justify-between items-center overflow-x-auto no-scrollbar">
+      <div class="flex items-center space-x-3 md:space-x-8 mx-auto">
         <div class="flex items-center space-x-2" [ngClass]="{'opacity-100': currentStep >= 1, 'opacity-40': currentStep < 1}">
           <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shadow-sm" [ngClass]="currentStep >= 1 ? 'bg-[#E1B20F] text-black' : 'bg-gray-100 text-gray-400'">1</span>
           <span class="text-xs font-bold uppercase tracking-widest whitespace-nowrap" [ngClass]="currentStep >= 1 ? 'text-black' : 'text-gray-400'">Prestation</span>
         </div>
-        <div class="w-8 h-px bg-gray-200 hidden md:block"></div>
+        <div class="w-6 h-px bg-gray-200 hidden md:block"></div>
         <div class="flex items-center space-x-2" [ngClass]="{'opacity-100': currentStep >= 2, 'opacity-40': currentStep < 2}">
           <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shadow-sm" [ngClass]="currentStep >= 2 ? 'bg-[#E1B20F] text-black' : 'bg-gray-100 text-gray-400'">2</span>
           <span class="text-xs font-bold uppercase tracking-widest whitespace-nowrap" [ngClass]="currentStep >= 2 ? 'text-black' : 'text-gray-400'">Date & Heure</span>
         </div>
-        <div class="w-8 h-px bg-gray-200 hidden md:block"></div>
+        <div class="w-6 h-px bg-gray-200 hidden md:block"></div>
         <div class="flex items-center space-x-2" [ngClass]="{'opacity-100': currentStep >= 3, 'opacity-40': currentStep < 3}">
           <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shadow-sm" [ngClass]="currentStep >= 3 ? 'bg-[#E1B20F] text-black' : 'bg-gray-100 text-gray-400'">3</span>
-          <span class="text-xs font-bold uppercase tracking-widest whitespace-nowrap" [ngClass]="currentStep >= 3 ? 'text-black' : 'text-gray-400'">Informations</span>
+          <span class="text-xs font-bold uppercase tracking-widest whitespace-nowrap" [ngClass]="currentStep >= 3 ? 'text-black' : 'text-gray-400'">Infos</span>
+        </div>
+        <div class="w-6 h-px bg-gray-200 hidden md:block"></div>
+        <div class="flex items-center space-x-2" [ngClass]="{'opacity-100': currentStep >= 4, 'opacity-40': currentStep < 4}">
+          <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shadow-sm" [ngClass]="currentStep >= 4 ? 'bg-[#E1B20F] text-black' : 'bg-gray-100 text-gray-400'">4</span>
+          <span class="text-xs font-bold uppercase tracking-widest whitespace-nowrap" [ngClass]="currentStep >= 4 ? 'text-black' : 'text-gray-400'">Paiement</span>
         </div>
       </div>
     </div>
@@ -50,17 +55,10 @@
           <p class="text-sm text-gray-500 font-medium mb-6 flex-grow leading-relaxed">{{s.description}}</p>
           <div class="flex justify-between items-center pt-4 border-t border-gray-100">
             <div class="text-[10px] uppercase font-black text-gray-400 tracking-widest">{{s.duration}}</div>
-            <div class="text-lg font-black text-black">{{s.price}}</div>
+            <div class="text-lg font-black text-black">{{s.priceLabel}}</div>
           </div>
         </div>
       </div>
-      <!-- <div class="mt-12 flex justify-center md:justify-end">
-        <button [disabled]="!selectedService" 
-                (click)="goToStep(2)"
-                class="bg-black text-[#E1B20F] px-12 py-4 rounded-[15px] font-bold text-xs uppercase tracking-[0.2em] shadow-xl hover:bg-gray-800 transition-all disabled:opacity-30">
-          Continuer
-        </button>
-      </div> -->
     </div>
 
     <!-- Step 2: Date & Time -->
@@ -68,7 +66,6 @@
       <h2 class="text-2xl font-heading font-black text-black mb-10 uppercase tracking-tight">Sélectionnez le <span class="text-[#E1B20F]">Créneau</span></h2>
       
       <div class="flex flex-col lg:flex-row gap-12">
-        <!-- Custom Calendar (Placeholder logic) -->
         <div class="lg:w-1/2">
           <div class="flex items-center justify-between mb-6 px-4">
             <button (click)="changeMonth(-1)" class="p-2 hover:bg-gray-100 rounded-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
@@ -96,7 +93,6 @@
           </div>
         </div>
 
-        <!-- Time Slots -->
         <div class="lg:w-1/2 lg:pl-12 lg:border-l border-gray-100">
            <h3 class="text-sm font-black uppercase text-gray-500 mb-6 tracking-widest">Heures disponibles</h3>
            
@@ -114,7 +110,7 @@
              </button>
            </div>
            
-           <div *ngIf="selectedDate && availableSlots.length === 0" class="py-12 text-center text-gray-400">
+           <div *ngIf="selectedDate && availableSlots.length === 0 && !isLoading" class="py-12 text-center text-gray-400">
              <p class="text-sm font-medium italic">Aucun créneau disponible pour cette date.</p>
            </div>
         </div>
@@ -130,7 +126,7 @@
       </div>
     </div>
 
-    <!-- Step 3: Information -->
+    <!-- Step 3: Information + Summary -->
     <div *ngIf="currentStep === 3" class="animate-fade-in bg-white p-6 md:p-10 rounded-[30px] shadow-sm">
       <h2 class="text-2xl font-heading font-black text-black mb-10 uppercase tracking-tight text-center md:text-left">Vos <span class="text-[#E1B20F]">Coordonnées</span></h2>
       
@@ -155,7 +151,32 @@
 
               <div>
                 <label class="block text-xs font-black text-gray-500 uppercase mb-2 tracking-widest pl-1">Précisions</label>
-                <textarea formControlName="notes" rows="4" class="w-full bg-[#F7F7F7] border border-gray-200 rounded-[15px] px-5 py-4 text-sm font-bold text-black focus:border-[#E1B20F] outline-none transition-all resize-none placeholder:text-gray-300" placeholder="Ex: Longueur des cheveux, état actuel des locks..."></textarea>
+                <textarea formControlName="notes" rows="3" class="w-full bg-[#F7F7F7] border border-gray-200 rounded-[15px] px-5 py-4 text-sm font-bold text-black focus:border-[#E1B20F] outline-none transition-all resize-none placeholder:text-gray-300" placeholder="Ex: Longueur des cheveux, état actuel des locks..."></textarea>
+              </div>
+
+              <!-- Payment Type Choice -->
+              <div class="pt-6 border-t border-gray-100">
+                <h3 class="text-xs font-black text-gray-500 uppercase mb-4 tracking-widest pl-1">Mode de confirmation</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <button type="button" (click)="paymentType = 'deposit'"
+                          class="p-5 rounded-2xl border-2 text-left transition-all"
+                          [ngClass]="paymentType === 'deposit' ? 'border-[#E1B20F] bg-[#E1B20F]/5 ring-2 ring-[#E1B20F]/20' : 'border-gray-200 hover:border-gray-300'">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs font-black uppercase tracking-widest text-gray-500">Avance 25%</span>
+                      <span class="text-lg font-black text-black">{{ depositAmount.toLocaleString('fr-FR') }} FCFA</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400 font-medium">Payez un acompte pour réserver, le reste le jour du rendez-vous.</p>
+                  </button>
+                  <button type="button" (click)="paymentType = 'full'"
+                          class="p-5 rounded-2xl border-2 text-left transition-all"
+                          [ngClass]="paymentType === 'full' ? 'border-[#E1B20F] bg-[#E1B20F]/5 ring-2 ring-[#E1B20F]/20' : 'border-gray-200 hover:border-gray-300'">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs font-black uppercase tracking-widest text-gray-500">Paiement total</span>
+                      <span class="text-lg font-black text-black">{{ fullAmount.toLocaleString('fr-FR') }} FCFA</span>
+                    </div>
+                    <p class="text-[10px] text-gray-400 font-medium">Réglez la totalité maintenant et venez l'esprit tranquille.</p>
+                  </button>
+                </div>
               </div>
            </form>
         </div>
@@ -174,15 +195,35 @@
                   <p class="text-sm font-bold">{{selectedDate | date:'fullDate'}}</p>
                   <p class="text-lg font-black text-[#E1B20F] mt-1">{{selectedTime}}</p>
                 </div>
-                <div class="pt-6 border-t border-white/10 flex justify-between items-center text-[#E1B20F]">
-                   <span class="text-[10px] font-black uppercase tracking-widest">Total estimé</span>
-                   <span class="text-xl font-black">{{selectedService?.price}}</span>
+                <div class="pt-4 border-t border-white/10 space-y-2">
+                  <div class="flex justify-between items-center text-sm">
+                     <span class="text-gray-400">Prix du service</span>
+                     <span class="font-bold">{{ fullAmount.toLocaleString('fr-FR') }} FCFA</span>
+                  </div>
+                  <div class="flex justify-between items-center text-[#E1B20F]">
+                     <span class="text-xs font-black uppercase tracking-widest">{{ paymentType === 'deposit' ? 'Avance (25%)' : 'Total' }}</span>
+                     <span class="text-xl font-black">{{ amountToPay.toLocaleString('fr-FR') }} FCFA</span>
+                  </div>
                 </div>
               </div>
+
+              <!-- Cancellation Policy -->
+              <div class="mt-6 p-4 bg-white/10 rounded-xl">
+                <p class="text-[10px] text-red-400 font-black uppercase tracking-widest mb-2">Politique d'annulation</p>
+                <p class="text-[10px] text-gray-400 leading-relaxed">
+                  En cas d'annulation, <span class="text-white font-bold">les 25% d'avance ne sont pas remboursés</span>. 
+                  Si vous avez payé la totalité, seuls 75% vous seront restitués. Vous pouvez modifier la date/heure gratuitement.
+                </p>
+              </div>
+
+              <div *ngIf="bookingError" class="mt-4 p-3 bg-red-500/20 border border-red-500/30 rounded-xl text-xs text-red-300 font-bold">
+                {{bookingError}}
+              </div>
+
               <button [disabled]="clientForm.invalid || isLoading" 
                       (click)="submitBooking()"
-                      class="w-full mt-10 bg-[#E1B20F] text-black py-4 rounded-[15px] font-bold text-xs uppercase tracking-[0.2em] hover:bg-yellow-500 transition-all shadow-lg disabled:opacity-30">
-                {{ isLoading ? 'Envoi...' : 'Confirmer' }}
+                      class="w-full mt-8 bg-[#E1B20F] text-black py-4 rounded-[15px] font-bold text-xs uppercase tracking-[0.2em] hover:bg-yellow-500 transition-all shadow-lg disabled:opacity-30">
+                {{ isLoading ? 'Création...' : 'Continuer vers le paiement' }}
               </button>
            </div>
         </div>
@@ -193,16 +234,118 @@
       </div>
     </div>
 
-    <!-- Step 4: Success -->
-    <div *ngIf="currentStep === 4" class="animate-fade-in py-16 text-center">
+    <!-- Step 4: Payment -->
+    <div *ngIf="currentStep === 4" class="animate-fade-in bg-white p-6 md:p-10 rounded-[30px] shadow-sm">
+      <h2 class="text-2xl font-heading font-black text-black mb-3 uppercase tracking-tight text-center md:text-left">Paiement <span class="text-[#E1B20F]">Sécurisé</span></h2>
+      <p class="text-gray-500 font-medium mb-8 text-center md:text-left">
+        Montant à régler : <span class="text-black font-black text-xl">{{ amountToPay.toLocaleString('fr-FR') }} FCFA</span>
+        <span class="text-gray-400 text-sm ml-2">({{ paymentType === 'deposit' ? 'Avance 25%' : 'Total 100%' }})</span>
+      </p>
+
+      <!-- Payment Method Selector -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        <!-- Mobile Money -->
+        <label class="relative flex flex-col items-center p-6 border-2 rounded-3xl cursor-pointer transition-all hover:bg-gray-50 text-center"
+               [ngClass]="paymentMethod === 'om_momo' ? 'border-[#E1B20F] bg-[#E1B20F]/5 ring-4 ring-[#E1B20F]/10' : 'border-gray-200'">
+          <input type="radio" name="payment" [(ngModel)]="paymentMethod" value="om_momo" class="sr-only">
+          <div class="flex gap-2 mb-4 h-12 items-center justify-center">
+            <img src="assets/design/om_logo.png" alt="Orange Money" class="h-10 object-contain rounded-lg">
+            <img src="assets/design/momo_logo.png" alt="MTN MoMo" class="h-10 object-contain rounded-lg">
+          </div>
+          <p class="font-black text-black uppercase tracking-tight text-sm">Mobile Money</p>
+          <p class="text-[10px] text-gray-500 font-medium mt-2">Orange Money & MTN MoMo</p>
+          <div class="mt-4 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all"
+               [ngClass]="paymentMethod === 'om_momo' ? 'border-[#E1B20F] bg-[#E1B20F]' : 'border-gray-300'">
+            <svg *ngIf="paymentMethod === 'om_momo'" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+          </div>
+        </label>
+
+        <!-- Carte Bancaire -->
+        <label class="relative flex flex-col items-center p-6 border-2 rounded-3xl cursor-pointer transition-all hover:bg-gray-50 text-center"
+               [ngClass]="paymentMethod === 'card' ? 'border-[#E1B20F] bg-[#E1B20F]/5 ring-4 ring-[#E1B20F]/10' : 'border-gray-200'">
+          <input type="radio" name="payment" [(ngModel)]="paymentMethod" value="card" class="sr-only">
+          <div class="flex gap-2 mb-4 h-12 items-center justify-center">
+            <img src="assets/design/visa-master_logo.png" alt="Carte Bancaire" class="h-12 object-contain">
+          </div>
+          <p class="font-black text-black uppercase tracking-tight text-sm">Carte Bancaire</p>
+          <p class="text-[10px] text-gray-500 font-medium mt-2">Visa, Mastercard sécurisé</p>
+          <div class="mt-4 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all"
+               [ngClass]="paymentMethod === 'card' ? 'border-[#E1B20F] bg-[#E1B20F]' : 'border-gray-300'">
+            <svg *ngIf="paymentMethod === 'card'" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+          </div>
+        </label>
+      </div>
+
+      <!-- OM/MTN Sub-selector -->
+      <div *ngIf="paymentMethod === 'om_momo'" class="mb-8 p-6 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl border border-gray-200 animate-in fade-in slide-in-from-top-4 duration-300">
+        <div class="text-center mb-4">
+          <h3 class="text-sm font-black uppercase tracking-tight text-black">Sélectionnez votre opérateur</h3>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <button (click)="momoProvider = 'orange'" class="relative flex flex-col items-center p-5 rounded-2xl border-2 transition-all"
+                  [ngClass]="momoProvider === 'orange' ? 'border-[#FF6600] bg-[#FF6600]/5 ring-2 ring-[#FF6600]/20' : 'bg-white border-gray-200 hover:border-[#FF6600]/50'">
+            <div *ngIf="momoProvider === 'orange'" class="absolute top-2 right-2 w-4 h-4 bg-[#FF6600] rounded-full flex items-center justify-center text-white">
+              <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <img src="assets/design/om_logo.png" alt="Orange Money" class="h-12 object-contain mb-3">
+            <span class="text-xs font-black text-black uppercase tracking-tight">Orange Money</span>
+          </button>
+          <button (click)="momoProvider = 'mtn'" class="relative flex flex-col items-center p-5 rounded-2xl border-2 transition-all"
+                  [ngClass]="momoProvider === 'mtn' ? 'border-[#FFCC00] bg-[#FFCC00]/5 ring-2 ring-[#FFCC00]/20' : 'bg-white border-gray-200 hover:border-[#FFCC00]/50'">
+            <div *ngIf="momoProvider === 'mtn'" class="absolute top-2 right-2 w-4 h-4 bg-[#FFCC00] rounded-full flex items-center justify-center text-black">
+              <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <img src="assets/design/momo_logo.png" alt="MTN MoMo" class="h-12 object-contain mb-3">
+            <span class="text-xs font-black text-black uppercase tracking-tight">MTN MoMo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cancellation Policy Reminder -->
+      <div class="mb-8 p-5 bg-red-50 rounded-2xl border border-red-100 flex items-start gap-4">
+        <svg class="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        <div>
+          <p class="text-xs font-black text-red-700 uppercase tracking-widest mb-1">Politique d'annulation</p>
+          <p class="text-xs text-red-600 leading-relaxed">
+            En cas d'annulation, <strong>les 25% d'avance ne sont pas remboursés</strong>. 
+            En cas de paiement total, seuls 75% seront restitués. 
+            <strong>La modification de date/heure est gratuite</strong> dans les créneaux disponibles.
+          </p>
+        </div>
+      </div>
+
+      <div *ngIf="bookingError" class="mb-6 p-4 bg-red-50 text-red-600 rounded-xl text-sm font-bold flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        {{bookingError}}
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 pt-8 border-t border-gray-100">
+        <button (click)="goToStep(3)" class="flex-1 sm:flex-none px-10 py-5 bg-white text-black border-2 border-black font-black rounded-2xl uppercase tracking-widest hover:bg-gray-50 transition-all">
+          Retour
+        </button>
+        <button (click)="processPayment()" [disabled]="isLoading"
+                class="flex-1 px-12 py-5 bg-black text-[#E1B20F] font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl disabled:bg-gray-300">
+          {{ isLoading ? 'Traitement...' : paymentMethod === 'card' ? 'Payer ' + amountToPay.toLocaleString('fr-FR') + ' FCFA par Carte' : 'Payer ' + amountToPay.toLocaleString('fr-FR') + ' FCFA avec ' + (momoProvider === 'orange' ? 'OM' : 'MoMo') }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 5: Success -->
+    <div *ngIf="currentStep === 5" class="animate-fade-in py-16 text-center">
        <div class="w-24 h-24 bg-black rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl">
          <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 text-[#E1B20F]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
          </svg>
        </div>
-       <h2 class="text-4xl md:text-5xl font-heading font-black text-black mb-6 uppercase tracking-tighter italic">Réservation Confirmée !</h2>
-       <p class="text-gray-500 font-medium mb-12 max-w-xl mx-auto leading-relaxed">
-         Merci <span class="text-black font-black uppercase">{{clientForm.get('clientName')?.value}}</span>. Votre demande de rendez-vous pour le <span class="text-black font-black underline decoration-[#E1B20F] decoration-4">{{selectedDate | date:'longDate'}}</span> à <span class="text-black font-black">{{selectedTime}}</span> a bien été enregistrée.
+       <h2 class="text-4xl md:text-5xl font-heading font-black text-black mb-4 uppercase tracking-tighter italic">Réservation Confirmée !</h2>
+       <p class="text-gray-500 font-medium mb-4 max-w-xl mx-auto leading-relaxed">
+         Merci <span class="text-black font-black uppercase">{{clientForm.get('clientName')?.value}}</span>. Votre rendez-vous pour 
+         <span class="text-black font-black underline decoration-[#E1B20F] decoration-4">{{selectedService?.name}}</span> le 
+         <span class="text-black font-black">{{selectedDate | date:'longDate'}}</span> à 
+         <span class="text-black font-black">{{selectedTime}}</span> a été confirmé.
+       </p>
+       <p class="text-sm text-[#E1B20F] font-black mb-12">
+         Paiement de {{ amountToPay.toLocaleString('fr-FR') }} FCFA reçu ✓
        </p>
        <div class="flex flex-col md:flex-row gap-4 justify-center">
           <button routerLink="/" class="bg-black text-[#E1B20F] px-10 py-4 rounded-[15px] font-bold text-xs uppercase tracking-[0.2em] shadow-xl hover:bg-gray-800 transition-all">Retour Accueil</button>

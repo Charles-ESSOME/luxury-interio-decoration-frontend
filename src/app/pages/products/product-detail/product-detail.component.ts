@@ -7,6 +7,7 @@ import { addToCart } from '../../../core/store/cart/cart.actions';
 import { ProductsService, Product } from '../../../core/services/products.service';
 import { ReviewsService, Review } from '../../../core/services/reviews.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-product-detail',
@@ -49,7 +50,8 @@ export class ProductDetailComponent implements OnInit {
     private store: Store,
     private productsService: ProductsService,
     private reviewsService: ReviewsService,
-    private authService: AuthService
+    private authService: AuthService,
+    private toast: ToastService
   ) {}
 
   ngOnInit() {
@@ -195,6 +197,7 @@ export class ProductDetailComponent implements OnInit {
       variant: variantDetails || undefined
     };
     this.store.dispatch(addToCart({ product: cartProduct, quantity: this.quantity }));
+    this.toast.success('Ajouté au panier', `${this.quantity}x ${this.product.name}`);
   }
 
   buyNow(event?: Event) {
@@ -213,6 +216,7 @@ export class ProductDetailComponent implements OnInit {
         this.isSubmittingReview = false;
         this.reviewSuccess = true;
         this.reviewForm = { email: '', comment: '', rating: 0 };
+        this.toast.success('Avis publié !', 'Merci pour votre retour.');
         this.loadReviews();
         setTimeout(() => this.reviewSuccess = false, 5000);
       },

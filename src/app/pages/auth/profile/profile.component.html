@@ -165,6 +165,19 @@
                       <span class="font-bold text-xs uppercase tracking-widest text-gray-400 block mb-1">Précisions :</span>
                       {{ booking.notes }}
                    </p>
+
+                   <p *ngIf="booking.status === 'cancel_requested'" class="mt-4 text-xs italic text-orange-600 bg-orange-50 p-2 rounded border border-orange-200">
+                      Votre demande d'annulation est en cours de traitement par nos équipes. Motif : "{{ booking.cancelReason }}"
+                   </p>
+                </div>
+
+                <!-- Action Button for cancellation -->
+                <div class="w-full md:w-auto mt-4 md:mt-0" *ngIf="booking.status === 'confirmed'">
+                  <button (click)="requestCancellation(booking)" 
+                          class="whitespace-nowrap bg-white border border-red-200 text-red-500 text-[10px] font-bold px-3 py-2 rounded-[8px] hover:bg-red-50 transition-colors uppercase tracking-wider flex items-center gap-1 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                    Annuler
+                  </button>
                 </div>
 
               </div>

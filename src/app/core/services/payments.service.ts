@@ -31,6 +31,11 @@ export interface FlutterwaveVerifyResponse {
     customerEmail: string;
 }
 
+export interface FlutterwaveConfirmResponse {
+    verification: FlutterwaveVerifyResponse;
+    order: any;
+}
+
 @Injectable({
     providedIn: 'root'
 })
@@ -47,6 +52,10 @@ export class PaymentsService {
 
     verifyFlutterwavePayment(transactionId: string): Observable<FlutterwaveVerifyResponse> {
         return this.http.get<FlutterwaveVerifyResponse>(`${this.apiUrl}/flutterwave/verify/${transactionId}`);
+    }
+
+    confirmFlutterwavePayment(orderId: string, transactionId: string): Observable<FlutterwaveConfirmResponse> {
+        return this.http.post<FlutterwaveConfirmResponse>(`${this.apiUrl}/flutterwave/confirm`, { orderId, transactionId });
     }
 
     // ── Legacy (kept for compatibility) ─────────────────────────────────────────

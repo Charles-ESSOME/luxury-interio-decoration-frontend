@@ -11,6 +11,14 @@ export interface CreateBookingDto {
     clientPhone: string;
     clientEmail?: string;
     notes?: string;
+    paymentType: 'deposit' | 'full';
+}
+
+export interface BookingResponse {
+    booking: any;
+    amountToPay: number;
+    servicePrice: number;
+    paymentType: string;
 }
 
 @Injectable({
@@ -27,12 +35,23 @@ export class BookingsService {
         });
     }
 
-    createBooking(booking: CreateBookingDto): Observable<any> {
-        return this.http.post<any>(this.apiUrl, booking);
+    createBooking(booking: CreateBookingDto): Observable<BookingResponse> {
+        return this.http.post<BookingResponse>(this.apiUrl, booking);
+    }
+
+    confirmBookingPayment(bookingId: string, transactionId: string): Observable<any> {
+        return this.http.post<any>(`${this.apiUrl}/${bookingId}/confirm-payment`, { transactionId });
+    }
+
+    rescheduleBooking(bookingId: string, slotDate: string, slotTime: string): Observable<any> {
+        return this.http.patch<any>(`${this.apiUrl}/${bookingId}/reschedule`, { slotDate, slotTime });
     }
 
     getMyBookings(): Observable<any[]> {
         return this.http.get<any[]>(`${this.apiUrl}/me`);
     }
-}
 
+    requestCancel(bookingId: string, reason: string): Observable<any> {
+        return this.http.patch<any>(`${this.apiUrl}/${bookingId}/request-cancel`, { reason });
+    }
+}

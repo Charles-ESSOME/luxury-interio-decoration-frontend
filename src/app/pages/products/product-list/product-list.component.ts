@@ -6,6 +6,7 @@ import { Store } from '@ngrx/store';
 import { addToCart } from '../../../core/store/cart/cart.actions';
 import { ProductsService, Product, PaginatedProducts } from '../../../core/services/products.service';
 import { CategoriesService, Category } from '../../../core/services/categories.service';
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-product-list',
@@ -36,7 +37,8 @@ export class ProductListComponent implements OnInit {
   constructor(
     private store: Store,
     private productsService: ProductsService,
-    private categoriesService: CategoriesService
+    private categoriesService: CategoriesService,
+    private toast: ToastService
   ) {}
 
   ngOnInit() {
@@ -123,6 +125,7 @@ export class ProductListComponent implements OnInit {
       image: this.getPrimaryImage(product)
     };
     this.store.dispatch(addToCart({ product: cartProduct, quantity: 1 }));
+    this.toast.success('Ajouté au panier', product.name);
   }
 
   get pages(): number[] {

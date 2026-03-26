@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { ProductsService, Product } from '../../../core/services/products.service';
 import { addToCart } from '../../../core/store/cart/cart.actions';
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-featured-product',
@@ -111,7 +112,8 @@ export class FeaturedProductComponent implements OnInit {
 
   constructor(
     private productsService: ProductsService,
-    private store: Store
+    private store: Store,
+    private toast: ToastService
   ) { }
 
   ngOnInit() {
@@ -152,5 +154,6 @@ export class FeaturedProductComponent implements OnInit {
       image: this.mainImage
     };
     this.store.dispatch(addToCart({ product: cartProduct, quantity: 1 }));
+    this.toast.success('Ajouté au panier', this.product.name);
   }
 }

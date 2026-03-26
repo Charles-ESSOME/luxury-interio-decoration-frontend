@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ContactService } from '../../core/services/contact.service';
+import { ToastService } from '../../core/services/toast.service';
 
 @Component({
   selector: 'app-contact',
@@ -136,7 +137,8 @@ export class ContactComponent {
 
   constructor(
     private fb: FormBuilder,
-    private contactService: ContactService
+    private contactService: ContactService,
+    private toast: ToastService
   ) {}
 
   onSubmit() {
@@ -154,6 +156,7 @@ export class ContactComponent {
         next: () => {
           this.isSubmitting = false;
           this.showSuccess = true;
+          this.toast.success('Message envoyé !', 'Nous vous répondrons très bientôt.');
           this.contactForm.reset({ subject: 'Prestation' });
           setTimeout(() => this.showSuccess = false, 6000);
         },

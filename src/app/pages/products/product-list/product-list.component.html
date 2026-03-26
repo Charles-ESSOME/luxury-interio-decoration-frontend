@@ -22,6 +22,18 @@
                     </svg>
                 </button>
             </div>
+            
+            <!-- Filter Button (Mobile only) - moved here -->
+            <button (click)="mobileFiltersOpen = !mobileFiltersOpen"
+                class="md:hidden flex items-center justify-center space-x-1 bg-black text-white px-3 py-1.5 rounded shadow-sm text-sm transition-colors ml-auto">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                    </path>
+                </svg>
+                <span>Filtre</span>
+            </button>
+            
             <span class="text-gray-500 hidden md:inline ml-4">{{totalProducts}} résultats</span>
         </div>
 
@@ -47,16 +59,6 @@
                     </svg>
                 </div>
             </div>
-
-            <button (click)="mobileFiltersOpen = !mobileFiltersOpen"
-                class="md:hidden flex items-center space-x-2 bg-black text-white px-4 py-2 rounded text-sm w-full justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
-                    </path>
-                </svg>
-                <span>Filtre</span>
-            </button>
         </div>
     </div>
 
@@ -97,7 +99,7 @@
         <div class="flex-1">
 
             <!-- Loading State -->
-            <div *ngIf="isLoading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div *ngIf="isLoading" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                 <div *ngFor="let i of [1,2,3,4,5,6]" class="animate-pulse">
                     <div class="h-48 bg-gray-200 rounded mb-3"></div>
                     <div class="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
@@ -122,7 +124,7 @@
 
                 <!-- GRID VIEW -->
                 <ng-container *ngIf="viewMode === 'grid'">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                         <div *ngFor="let product of products"
                             class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group cursor-pointer border border-gray-100"
                             [routerLink]="['/products', product.slug]">
@@ -144,14 +146,24 @@
                                 </div>
                                 <p class="font-extrabold text-secondary-900 mb-4">{{ formatPrice(product) }}</p>
                                 <!-- Action buttons -->
-                                <div class="flex space-x-2">
-                                    <button (click)="addToCart($event, product)"
-                                        class="flex-1 bg-black text-white text-xs font-semibold py-2 px-1 rounded hover:bg-gray-800 transition-colors">
-                                        Ajouter au panier
+                                <div class="flex items-center justify-between gap-2">
+                                    <button (click)="addToCart($event, product)" title="Ajouter au panier"
+                                        class="flex-1 flex justify-center items-center bg-black text-white py-2 px-2 rounded hover:bg-gray-800 transition-colors">
+                                        <!-- Shopping Cart Icon -->
+                                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                        </svg>
+                                        <span class="hidden sm:inline-block text-xs font-semibold ml-1">Ajouter</span>
                                     </button>
-                                    <button [routerLink]="['/products', product.slug]" (click)="$event.stopPropagation()"
-                                        class="flex-1 bg-primary-500 text-black text-xs font-semibold py-2 px-1 rounded hover:bg-primary-400 transition-colors">
-                                        Voir
+                                    
+                                    <button [routerLink]="['/products', product.slug]" (click)="$event.stopPropagation()" title="Voir le produit"
+                                        class="flex-1 flex justify-center items-center bg-primary-500 text-black py-2 px-2 rounded hover:bg-primary-400 transition-colors">
+                                        <!-- Eye Icon -->
+                                        <svg class="w-4 h-4 sm:w-5 sm:h-5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                        </svg>
+                                        <span class="hidden sm:inline-block text-xs font-semibold ml-1">Détails</span>
                                     </button>
                                 </div>
                             </div>

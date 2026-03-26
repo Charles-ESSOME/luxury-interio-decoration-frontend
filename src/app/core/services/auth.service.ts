@@ -161,6 +161,14 @@ export class AuthService {
         return localStorage.getItem('accessToken');
     }
 
+    forgotPassword(email: string): Observable<any> {
+        return this.http.post(`${this.apiUrl}/forgot-password`, { email });
+    }
+
+    resetPassword(password: string, token: string): Observable<any> {
+        return this.http.post(`${this.apiUrl}/reset-password`, { password, token });
+    }
+
     get currentUser(): AuthTokens['user'] | null {
         return this.currentUser$.value;
     }

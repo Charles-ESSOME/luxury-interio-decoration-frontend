@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { RouterModule, Router } from '@angular/router';
 import { FormsModule, ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
@@ -36,6 +37,13 @@ export class CheckoutComponent implements OnInit {
   cartItems$: Observable<CartItem[]>;
   totalPrice$: Observable<number>;
 
+  countries: any[] = [];
+  filteredCountries: any[] = [];
+  cities: string[] = [];
+  isCitiesLoading = false;
+  isCountryDropdownOpen = false;
+  countrySearch = '';
+
   shippingForm = this.fb.group({
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
@@ -43,17 +51,18 @@ export class CheckoutComponent implements OnInit {
     phone: ['', Validators.required],
     street: ['', Validators.required],
     city: ['', Validators.required],
-    country: ['Cameroun', Validators.required],
+    country: ['', Validators.required],
     zip: [''],
     notes: ['']
   });
 
-  paymentMethod = 'om_momo'; // 'om_momo' | 'card' | 'paypal'
+  paymentMethod = 'om_momo'; // 'om_momo' | 'card'
   momoProvider = 'orange'; // 'orange' | 'mtn'
 
   constructor(
     private store: Store,
     private fb: FormBuilder,
+    private http: HttpClient,
     private ordersService: OrdersService,
     private paymentsService: PaymentsService,
     private authService: AuthService,
@@ -85,6 +94,72 @@ export class CheckoutComponent implements OnInit {
         phone: this.currentUser.profile?.phone || ''
       });
     }
+
+    this.fetchCountries();
+  }
+
+  fetchCountries() {
+    this.http.get<any>('https://countriesnow.space/api/v0.1/countries/flag/images').subscribe({
+      next: (res: any) => {
+        this.countries = res.data.map((c: any) => ({
+          name: c.name,
+          flag: c.flag
+        })).sort((a: any, b: any) => a.name.localeCompare(b.name));
+        this.filteredCountries = [...this.countries];
+        
+        // If current country is empty, pre-select Cameroun if in list
+        if (!this.shippingForm.value.country) {
+           const cam = this.countries.find(c => c.name === 'Cameroon' || c.name === 'Cameroun');
+           if (cam) this.selectCountry(cam);
+        }
+      },
+      error: (err: any) => console.error('Error fetching countries:', err)
+    });
+  }
+
+  toggleCountryDropdown() {
+    this.isCountryDropdownOpen = !this.isCountryDropdownOpen;
+    if (this.isCountryDropdownOpen) {
+      this.countrySearch = '';
+      this.filteredCountries = [...this.countries];
+    }
+  }
+
+  filterCountries(event: any) {
+    const term = event.target.value.toLowerCase();
+    this.filteredCountries = this.countries.filter(c => 
+      c.name.toLowerCase().includes(term)
+    );
+  }
+
+  selectCountry(country: any) {
+    this.shippingForm.patchValue({ country: country.name });
+    this.isCountryDropdownOpen = false;
+    this.onCountryChange(country.name);
+  }
+
+  getSelectedCountryFlag(): string {
+    const countryName = this.shippingForm.value.country;
+    const country = this.countries.find(c => c.name === countryName);
+    return country ? country.flag : '';
+  }
+
+  onCountryChange(country: string | null) {
+    if (!country) return;
+    this.isCitiesLoading = true;
+    this.cities = [];
+    this.shippingForm.patchValue({ city: '' });
+    
+    this.http.post<any>('https://countriesnow.space/api/v0.1/countries/cities', { country }).subscribe({
+      next: (res: any) => {
+        this.cities = res.data.sort();
+        this.isCitiesLoading = false;
+      },
+      error: (err: any) => {
+        this.isCitiesLoading = false;
+        console.error('Error fetching cities:', err);
+      }
+    });
   }
 
   nextStep() {
@@ -139,14 +214,21 @@ export class CheckoutComponent implements OnInit {
         this.ordersService.create(orderData).subscribe({
           next: (order) => {
             // Step 2: Open Flutterwave Inline Modal
-            const paymentOptions = this.paymentMethod === 'om_momo' ? 'mobilemoneyfranco' : this.paymentMethod === 'paypal' ? 'paypal' : 'card';
+            // Map payment method to Flutterwave payment_options
+            const paymentOptions = this.paymentMethod === 'om_momo' ? 'mobilemoneyxaf' : 'card';
+            const orderId = order._id;
+            const txRef = `DL-${orderId}-${Date.now()}`;
             
             FlutterwaveCheckout({
               public_key: environment?.flutterwavePublicKey,
-              tx_ref: `DL-${order._id}-${Date.now()}`,
+              tx_ref: txRef,
               amount: total,
               currency: 'XAF',
               payment_options: paymentOptions,
+              meta: {
+                order_id: orderId,
+                momo_provider: this.paymentMethod === 'om_momo' ? this.momoProvider : null,
+              },
               customer: {
                 email: this.shippingForm.value.email!,
                 phone_number: this.shippingForm.value.phone!,
@@ -154,20 +236,35 @@ export class CheckoutComponent implements OnInit {
               },
               customizations: {
                 title: 'Dread Locks by CM²',
-                description: `Paiement - Commande #${order._id.slice(-6)}`,
+                description: `Paiement - Commande #${orderId.slice(-6)}`,
                 logo: 'https://dreadlocks-by-cm2.com/assets/logo.png',
               },
               callback: (response: any) => {
-                // Verify transaction after successful payment
-                const txId = response.transaction_id || response.id;
-                this.paymentsService.verifyFlutterwavePayment(txId).subscribe({
+                const txId = response?.transaction_id || response?.id;
+                if (!txId) {
+                  this.isLoading = false;
+                  this.orderError = "Transaction invalide. Veuillez réessayer.";
+                  return;
+                }
+
+                // Confirm server-side: verify transaction + mark order paid if successful.
+                this.paymentsService.confirmFlutterwavePayment(orderId, txId.toString()).subscribe({
                   next: (res) => {
-                    this.store.dispatch(clearCart());
-                    this.router.navigate(['/checkout/verify'], { queryParams: { transaction_id: txId, status: res.status } });
+                    if (res?.verification?.status === 'successful') {
+                      this.store.dispatch(clearCart());
+                    }
+                    this.router.navigate(['/checkout/verify'], {
+                      queryParams: {
+                        order_id: orderId,
+                        transaction_id: txId,
+                        status: res?.verification?.status,
+                        tx_ref: res?.verification?.txRef,
+                      }
+                    });
                   },
                   error: () => {
                     this.isLoading = false;
-                    this.orderError = "Erreur lors de la vérification du paiement. Contactez le support avec votre ID de commande.";
+                    this.orderError = "Erreur lors de la confirmation du paiement. Contactez le support avec votre ID de commande.";
                   }
                 });
               },

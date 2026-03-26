@@ -5,6 +5,8 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService, UserProfile } from '../../../core/services/auth.service';
 import { OrdersService, Order } from '../../../core/services/orders.service';
 import { BookingsService } from '../../../core/services/bookings.service';
+import { ToastService } from '../../../core/services/toast.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-profile',
@@ -55,6 +57,7 @@ export class ProfileComponent implements OnInit {
     private authService: AuthService,
     private ordersService: OrdersService,
     private bookingsService: BookingsService,
+    private toastService: ToastService,
     private fb: FormBuilder,
     private router: Router
   ) {}
@@ -194,7 +197,8 @@ export class ProfileComponent implements OnInit {
       shipped: 'Expédiée',
       delivered: 'Livrée',
       cancelled: 'Annulée',
-      refunded: 'Remboursée'
+      refunded: 'Remboursée',
+      cancel_requested: 'Annulation demandée'
     };
     return labels[status] ?? status;
   }
@@ -206,9 +210,63 @@ export class ProfileComponent implements OnInit {
       shipped: 'bg-purple-100 text-purple-700',
       delivered: 'bg-green-100 text-green-700',
       cancelled: 'bg-red-100 text-red-700',
-      refunded: 'bg-gray-100 text-gray-700'
+      refunded: 'bg-gray-100 text-gray-700',
+      cancel_requested: 'bg-orange-100 text-orange-700'
     };
     return colors[status] ?? 'bg-gray-100 text-gray-700';
+  }
+
+  /**
+   * Request booking cancellation with reason
+   */
+  async requestCancellation(booking: any) {
+    if (booking.status !== 'confirmed') return;
+
+    // Check 24h limit in frontend for better UX
+    const now = new Date();
+    const bookingDate = new Date(`${booking.slotDate}T${booking.slotTime}`);
+    const diffHours = (bookingDate.getTime() - now.getTime()) / (1000 * 60 * 60);
+
+    if (diffHours < 24) {
+      Swal.fire({
+        title: 'Annulation impossible',
+        text: 'Les annulations doivent être demandées au moins 24h à l\'avance via le site. Veuillez nous contacter directement par téléphone.',
+        icon: 'warning',
+        confirmButtonColor: '#E1B20F'
+      });
+      return;
+    }
+
+    const { value: reason } = await Swal.fire({
+      title: 'Demande d\'annulation',
+      input: 'textarea',
+      inputLabel: 'Pourquoi souhaitez-vous annuler ?',
+      inputPlaceholder: 'Entrez votre motif ici...',
+      inputAttributes: { 'aria-label': 'Motif d\'annulation' },
+      showCancelButton: true,
+      confirmButtonText: 'Envoyer la demande',
+      cancelButtonText: 'Retour',
+      confirmButtonColor: '#000',
+      cancelButtonColor: '#d33',
+      inputValidator: (value) => {
+        if (!value) return 'Vous devez fournir un motif pour l\'annulation.';
+        return null;
+      }
+    });
+
+    if (reason) {
+      this.isLoadingBookings = true;
+      this.bookingsService.requestCancel(booking._id, reason).subscribe({
+        next: () => {
+          this.toastService.success('Demande d\'annulation envoyée !');
+          this.loadBookings();
+        },
+        error: (err) => {
+          this.isLoadingBookings = false;
+          this.toastService.error('Erreur', err.error?.message || 'Une erreur est survenue.');
+        }
+      });
+    }
   }
 
   formatPrice(amount: number): string {

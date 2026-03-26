@@ -47,6 +47,18 @@ import { PaymentsService } from '../../../core/services/payments.service';
         </a>
       </div>
 
+      <!-- Pending -->
+      <div *ngIf="!isLoading && paymentStatus === 'pending'">
+        <div class="w-24 h-24 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner">
+          <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 6v6l4 2"/></svg>
+        </div>
+        <h1 class="text-3xl font-black text-black uppercase tracking-tight mb-4">Paiement en attente</h1>
+        <p class="text-gray-500 mb-10 font-medium">Votre paiement est en cours de traitement. Rafraîchissez cette page dans quelques instants.</p>
+        <a routerLink="/auth/profile" class="px-10 py-5 bg-black text-[#E1B20F] font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl">
+          Suivre ma commande
+        </a>
+      </div>
+
       <!-- Cancelled -->
       <div *ngIf="!isLoading && paymentStatus === 'cancelled'">
         <div class="w-24 h-24 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner">
@@ -63,7 +75,7 @@ import { PaymentsService } from '../../../core/services/payments.service';
 })
 export class CheckoutVerifyComponent implements OnInit {
   isLoading = true;
-  paymentStatus: 'successful' | 'failed' | 'cancelled' | '' = '';
+  paymentStatus: 'successful' | 'failed' | 'pending' | 'cancelled' | '' = '';
   txRef = '';
   amount = 0;
   currency = 'XAF';
@@ -76,6 +88,7 @@ export class CheckoutVerifyComponent implements OnInit {
 
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
+      const orderId = params['order_id'];
       const transactionId = params['transaction_id'];
       const status = params['status'];
       const txRef = params['tx_ref'];
@@ -86,9 +99,31 @@ export class CheckoutVerifyComponent implements OnInit {
         return;
       }
 
-      if (transactionId) {
+      if (transactionId && orderId) {
+        this.confirmPayment(orderId, transactionId);
+      } else if (transactionId) {
         this.verifyPayment(transactionId);
       } else {
+        this.isLoading = false;
+        this.paymentStatus = 'failed';
+      }
+    });
+  }
+
+  private confirmPayment(orderId: string, transactionId: string) {
+    this.paymentsService.confirmFlutterwavePayment(orderId, transactionId).subscribe({
+      next: (res) => {
+        const result = res?.verification;
+        this.isLoading = false;
+        this.txRef = result?.txRef || '';
+        this.amount = result?.amount || 0;
+        this.currency = result?.currency || 'XAF';
+        const st = (result?.status || '').toLowerCase();
+        if (st === 'successful') this.paymentStatus = 'successful';
+        else if (st === 'pending') this.paymentStatus = 'pending';
+        else this.paymentStatus = 'failed';
+      },
+      error: () => {
         this.isLoading = false;
         this.paymentStatus = 'failed';
       }
@@ -102,7 +137,10 @@ export class CheckoutVerifyComponent implements OnInit {
         this.txRef = result.txRef;
         this.amount = result.amount;
         this.currency = result.currency;
-        this.paymentStatus = result.status === 'successful' ? 'successful' : 'failed';
+        const st = (result.status || '').toLowerCase();
+        if (st === 'successful') this.paymentStatus = 'successful';
+        else if (st === 'pending') this.paymentStatus = 'pending';
+        else this.paymentStatus = 'failed';
       },
       error: () => {
         this.isLoading = false;
