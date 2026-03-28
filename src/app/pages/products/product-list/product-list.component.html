@@ -6,7 +6,7 @@
         <div class="flex items-center space-x-2 text-sm">
             <!-- Grid/List Toggle Icons -->
             <div class="flex items-center space-x-1 border rounded bg-white p-0.5 shadow-sm text-gray-400">
-                <button (click)="viewMode = 'grid'" [class.text-black]="viewMode === 'grid'"
+                <button (click)="viewMode = 'grid'" [class.text-primary-600]="viewMode === 'grid'"
                     class="p-1.5 hover:bg-gray-50 rounded transition-colors" aria-label="Vue grille">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -14,7 +14,7 @@
                         </path>
                     </svg>
                 </button>
-                <button (click)="viewMode = 'list'" [class.text-black]="viewMode === 'list'"
+                <button (click)="viewMode = 'list'" [class.text-primary-600]="viewMode === 'list'"
                     class="p-1.5 hover:bg-gray-50 rounded transition-colors" aria-label="Vue liste">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -23,9 +23,9 @@
                 </button>
             </div>
             
-            <!-- Filter Button (Mobile only) - moved here -->
+            <!-- Filter Button (Mobile only) -->
             <button (click)="mobileFiltersOpen = !mobileFiltersOpen"
-                class="md:hidden flex items-center justify-center space-x-1 bg-black text-white px-3 py-1.5 rounded shadow-sm text-sm transition-colors ml-auto">
+                class="md:hidden flex items-center justify-center space-x-1 bg-primary-500 text-white px-3 py-1.5 rounded shadow-sm text-sm transition-colors ml-auto">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
@@ -34,26 +34,26 @@
                 <span>Filtre</span>
             </button>
             
-            <span class="text-gray-500 hidden md:inline ml-4">{{totalProducts}} résultats</span>
+            <span class="text-secondary-500 hidden md:inline ml-4">{{totalProducts}} résultats</span>
         </div>
 
-        <!-- Sort & Mobile btn -->
+        <!-- Sort & Search -->
         <div class="flex items-center space-x-3">
             <!-- Search box -->
             <input type="text" placeholder="Rechercher..." #searchInput
                 (input)="onSearch(searchInput.value)"
-                class="hidden md:block border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-black w-48">
+                class="hidden md:block border border-gray-200 rounded px-3 py-2 text-sm focus:outline-none focus:border-primary-500 w-48">
 
             <!-- Sort Dropdown -->
             <div class="relative w-48 hidden md:block">
                 <select (change)="onSortChange($any($event.target).value)"
-                    class="w-full appearance-none bg-white border border-gray-200 text-gray-700 py-2 px-4 pr-8 rounded leading-tight focus:outline-none focus:border-primary-500 text-sm">
+                    class="w-full appearance-none bg-white border border-gray-200 text-secondary-700 py-2 px-4 pr-8 rounded leading-tight focus:outline-none focus:border-primary-500 text-sm">
                     <option value="createdAt">Nouveautés</option>
                     <option value="price">Prix croissant</option>
                     <option value="averageRating">Mieux notés</option>
                     <option value="salesCount">Popularité</option>
                 </select>
-                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-secondary-600">
                     <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                         <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                     </svg>
@@ -67,31 +67,76 @@
     <div class="flex flex-col md:flex-row gap-8">
 
         <!-- Sidebar (Desktop) / Collapsible (Mobile) -->
-        <aside class="w-full md:w-64 flex-shrink-0" [ngClass]="{'hidden md:block': !mobileFiltersOpen}">
-            <div class="bg-primary-100/50 p-4 border border-primary-500/20 shadow-sm rounded-sm">
-                <h3 class="font-bold text-black bg-primary-500 inline-block px-3 py-1 mb-4">Catégories</h3>
-
-                <!-- Loading skeleton -->
-                <div *ngIf="categories.length === 0" class="space-y-2">
-                    <div class="h-4 bg-gray-200 rounded animate-pulse w-3/4"></div>
-                    <div class="h-4 bg-gray-200 rounded animate-pulse w-1/2"></div>
-                    <div class="h-4 bg-gray-200 rounded animate-pulse w-2/3"></div>
+        <aside class="w-full md:w-72 flex-shrink-0" [ngClass]="{'hidden md:block': !mobileFiltersOpen}">
+            <div class="bg-white p-5 border border-gray-200 shadow-sm rounded-lg space-y-6">
+                
+                <!-- Catégories -->
+                <div>
+                    <h3 class="font-bold text-secondary-900 text-sm uppercase tracking-wider mb-3" style="font-family: 'Inter', sans-serif;">Catégories</h3>
+                    <div *ngIf="categories.length === 0" class="space-y-2">
+                        <div class="h-4 bg-gray-200 rounded animate-pulse w-3/4"></div>
+                        <div class="h-4 bg-gray-200 rounded animate-pulse w-1/2"></div>
+                    </div>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between items-center text-secondary-600 hover:text-primary-500 cursor-pointer font-semibold transition-colors"
+                            (click)="onCategoryChange('')"
+                            [class.text-primary-600]="selectedCategory === ''">
+                            Tout voir
+                        </li>
+                        <li *ngFor="let cat of categories"
+                            class="flex justify-between items-center text-secondary-600 hover:text-primary-500 cursor-pointer transition-colors"
+                            (click)="onCategoryChange(cat._id)"
+                            [class.font-bold]="selectedCategory === cat._id"
+                            [class.text-primary-600]="selectedCategory === cat._id">
+                            <span>{{cat.name}}</span>
+                        </li>
+                    </ul>
                 </div>
 
-                <ul class="space-y-2.5 text-sm">
-                    <li class="flex justify-between items-center text-gray-700 hover:text-black cursor-pointer font-semibold"
-                        (click)="onCategoryChange('')"
-                        [class.text-black]="selectedCategory === ''">
-                        Tout voir
-                    </li>
-                    <li *ngFor="let cat of categories"
-                        class="flex justify-between items-center text-gray-700 hover:text-black cursor-pointer transition-colors"
-                        (click)="onCategoryChange(cat._id)"
-                        [class.font-bold]="selectedCategory === cat._id"
-                        [class.text-black]="selectedCategory === cat._id">
-                        <span>{{cat.name}}</span>
-                    </li>
-                </ul>
+                <!-- Style Filter -->
+                <div>
+                    <h3 class="font-bold text-secondary-900 text-sm uppercase tracking-wider mb-3" style="font-family: 'Inter', sans-serif;">Style</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button *ngFor="let style of styles"
+                                (click)="toggleStyle(style)"
+                                class="text-xs px-3 py-1.5 rounded-full border transition-colors"
+                                [ngClass]="selectedStyle === style ? 'bg-primary-500 text-white border-primary-500' : 'border-gray-200 text-secondary-600 hover:border-primary-300'">
+                            {{style}}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Matière Filter -->
+                <div>
+                    <h3 class="font-bold text-secondary-900 text-sm uppercase tracking-wider mb-3" style="font-family: 'Inter', sans-serif;">Matière</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button *ngFor="let mat of materials"
+                                (click)="toggleMaterial(mat)"
+                                class="text-xs px-3 py-1.5 rounded-full border transition-colors"
+                                [ngClass]="selectedMaterial === mat ? 'bg-primary-500 text-white border-primary-500' : 'border-gray-200 text-secondary-600 hover:border-primary-300'">
+                            {{mat}}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Couleur Filter -->
+                <div>
+                    <h3 class="font-bold text-secondary-900 text-sm uppercase tracking-wider mb-3" style="font-family: 'Inter', sans-serif;">Couleur</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button *ngFor="let color of colors"
+                                (click)="toggleColor(color)"
+                                class="text-xs px-3 py-1.5 rounded-full border transition-colors"
+                                [ngClass]="selectedColor === color ? 'bg-primary-500 text-white border-primary-500' : 'border-gray-200 text-secondary-600 hover:border-primary-300'">
+                            {{color}}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reset Filters -->
+                <button (click)="resetFilters()" 
+                        class="w-full text-xs text-secondary-500 hover:text-primary-500 underline transition-colors mt-2">
+                    Réinitialiser les filtres
+                </button>
             </div>
         </aside>
 
@@ -108,16 +153,16 @@
             </div>
 
             <!-- Error State -->
-            <div *ngIf="!isLoading && hasError" class="text-center py-16 text-gray-500">
+            <div *ngIf="!isLoading && hasError" class="text-center py-16 text-secondary-500">
                 <svg class="w-12 h-12 mx-auto mb-4 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <p class="font-semibold mb-2">Impossible de charger les produits</p>
-                <button (click)="loadProducts()" class="text-sm underline hover:text-black">Réessayer</button>
+                <button (click)="loadProducts()" class="text-sm underline hover:text-primary-500">Réessayer</button>
             </div>
 
             <!-- Empty state -->
-            <div *ngIf="!isLoading && !hasError && products.length === 0" class="text-center py-16 text-gray-400">
+            <div *ngIf="!isLoading && !hasError && products.length === 0" class="text-center py-16 text-secondary-400">
                 <p class="font-semibold">Aucun produit trouvé</p>
-                <button (click)="onCategoryChange(''); onSearch('')" class="text-sm underline mt-2 hover:text-black">Réinitialiser les filtres</button>
+                <button (click)="resetFilters()" class="text-sm underline mt-2 hover:text-primary-500">Réinitialiser les filtres</button>
             </div>
 
             <ng-container *ngIf="!isLoading && !hasError && products.length > 0">
@@ -127,7 +172,7 @@
                     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                         <div *ngFor="let product of products"
                             class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group cursor-pointer border border-gray-100"
-                            [routerLink]="['/products', product.slug]">
+                            (click)="openProduct(product.slug, $event)" href="javascript:void(0)">
                             <!-- Image -->
                             <div class="aspect-[4/3] bg-gray-100 overflow-hidden">
                                 <img [src]="getPrimaryImage(product)" [alt]="product.name"
@@ -135,11 +180,11 @@
                             </div>
                             <!-- Card Body -->
                             <div class="p-4">
-                                <span class="text-[10px] uppercase text-gray-400 font-semibold tracking-wider">Article</span>
+                                <span class="text-[10px] uppercase text-secondary-400 font-semibold tracking-wider">Déco Intérieur</span>
                                 <h3 class="font-bold text-sm text-secondary-900 leading-snug mt-1 mb-1 line-clamp-2">
                                     {{product.name}}</h3>
                                 <!-- Stars -->
-                                <div class="flex text-primary-500 text-xs mb-2">
+                                <div class="flex text-amber-400 text-xs mb-2">
                                     <ng-container *ngFor="let s of [1,2,3,4,5]">
                                         <span [class.text-gray-300]="s > product.averageRating">★</span>
                                     </ng-container>
@@ -148,17 +193,15 @@
                                 <!-- Action buttons -->
                                 <div class="flex items-center justify-between gap-2">
                                     <button (click)="addToCart($event, product)" title="Ajouter au panier"
-                                        class="flex-1 flex justify-center items-center bg-black text-white py-2 px-2 rounded hover:bg-gray-800 transition-colors">
-                                        <!-- Shopping Cart Icon -->
+                                        class="flex-1 flex justify-center items-center bg-secondary-800 text-white py-2 px-2 rounded hover:bg-secondary-700 transition-colors">
                                         <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
                                         </svg>
                                         <span class="hidden sm:inline-block text-xs font-semibold ml-1">Ajouter</span>
                                     </button>
                                     
-                                    <button [routerLink]="['/products', product.slug]" (click)="$event.stopPropagation()" title="Voir le produit"
-                                        class="flex-1 flex justify-center items-center bg-primary-500 text-black py-2 px-2 rounded hover:bg-primary-400 transition-colors">
-                                        <!-- Eye Icon -->
+                                    <button (click)="openProduct(product.slug, $event)" title="Voir le produit"
+                                        class="flex-1 flex justify-center items-center bg-primary-500 text-white py-2 px-2 rounded hover:bg-primary-600 transition-colors">
                                         <svg class="w-4 h-4 sm:w-5 sm:h-5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
@@ -176,24 +219,24 @@
                     <div class="space-y-4">
                         <div *ngFor="let product of products"
                             class="flex flex-col sm:flex-row bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow group border border-gray-100"
-                            [routerLink]="['/products', product.slug]">
+                            (click)="openProduct(product.slug, $event)" href="javascript:void(0)">
                             <div class="sm:w-1/3 md:w-1/4 h-48 sm:h-auto overflow-hidden bg-gray-100">
                                 <img [src]="getPrimaryImage(product)" [alt]="product.name"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             </div>
                             <div class="flex-1 p-5 flex flex-col justify-center">
-                                <span class="text-[10px] uppercase text-gray-400 font-semibold tracking-wider">Article</span>
+                                <span class="text-[10px] uppercase text-secondary-400 font-semibold tracking-wider">Déco Intérieur</span>
                                 <h3 class="text-lg font-bold text-secondary-900 leading-snug mt-1 mb-1">{{product.name}}</h3>
-                                <div class="flex text-primary-500 text-xs mb-2">
+                                <div class="flex text-amber-400 text-xs mb-2">
                                     <ng-container *ngFor="let s of [1,2,3,4,5]">
                                         <span [class.text-gray-300]="s > product.averageRating">★</span>
                                     </ng-container>
                                 </div>
                                 <p class="font-extrabold text-secondary-900 mb-3">{{ formatPrice(product) }}</p>
-                                <p class="text-xs text-gray-500 line-clamp-2 mb-4 max-w-xl">{{product.description}}</p>
+                                <p class="text-xs text-secondary-500 line-clamp-2 mb-4 max-w-xl">{{product.description}}</p>
                                 <div class="flex space-x-3 w-max">
                                     <button (click)="addToCart($event, product)"
-                                        class="bg-black text-white text-xs font-semibold py-2 px-6 rounded hover:bg-gray-800 transition-colors">
+                                        class="bg-primary-500 text-white text-xs font-semibold py-2 px-6 rounded hover:bg-primary-600 transition-colors">
                                         Ajouter au panier
                                     </button>
                                 </div>
@@ -212,7 +255,7 @@
                 </button>
                 <button *ngFor="let p of pages" (click)="goToPage(p)"
                     class="px-3 py-2 rounded border text-sm font-semibold transition-colors"
-                    [ngClass]="p === currentPage ? 'bg-black text-white border-black' : 'hover:bg-gray-100'">
+                    [ngClass]="p === currentPage ? 'bg-primary-500 text-white border-primary-500' : 'hover:bg-gray-100'">
                     {{p}}
                 </button>
                 <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages"
@@ -225,3 +268,6 @@
 
     </div>
 </div>
+
+<!-- Product Detail Modal Overlay -->
+<app-product-detail *ngIf="selectedProductSlug" [slug]="selectedProductSlug" (closeModal)="closeProductModal()"></app-product-detail>

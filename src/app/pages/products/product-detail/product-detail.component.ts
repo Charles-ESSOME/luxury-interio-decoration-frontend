@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -17,8 +17,8 @@ import { ToastService } from '../../../core/services/toast.service';
   styleUrl: './product-detail.component.scss'
 })
 export class ProductDetailComponent implements OnInit {
-  slug: string | null = null;
-
+  @Input() slug: string | null = null;
+  @Output() closeModal = new EventEmitter<void>();
   // Product data
   product: Product | null = null;
   isLoading = true;
@@ -55,13 +55,27 @@ export class ProductDetailComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.route.paramMap.subscribe(params => {
-      this.slug = params.get('slug');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (this.slug) {
-        this.loadProduct();
-      }
-    });
+    if (this.slug) {
+      this.loadProduct();
+    } else {
+      this.route.paramMap.subscribe(params => {
+        const routeSlug = params.get('slug');
+        if (routeSlug) {
+          this.slug = routeSlug;
+          this.loadProduct();
+        }
+      });
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['slug'] && !changes['slug'].isFirstChange() && this.slug) {
+      this.loadProduct();
+    }
+  }
+
+  doClose() {
+    this.closeModal.emit();
   }
 
   loadProduct() {

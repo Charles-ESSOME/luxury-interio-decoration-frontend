@@ -16,10 +16,11 @@ interface DisplayGalleryItem extends GalleryItem {
 })
 export class GalleryComponent implements OnInit {
 
-  activeFilter: 'all' | 'locks' | 'tresses' | 'education' = 'all';
+  activeFilter: 'all' | 'salon' | 'chambre' | 'decoration' | 'conseils' = 'all';
   allGalleryItems: DisplayGalleryItem[] = [];
   filteredItems: DisplayGalleryItem[] = [];
   isLoading = true;
+  previewImage: string | null = null;
 
   constructor(
     private sanitizer: DomSanitizer,
@@ -49,13 +50,23 @@ export class GalleryComponent implements OnInit {
     });
   }
 
-  applyFilter(filter: 'all' | 'locks' | 'tresses' | 'education') {
+  applyFilter(filter: 'all' | 'salon' | 'chambre' | 'decoration' | 'conseils') {
     this.activeFilter = filter;
     if (filter === 'all') {
       this.filteredItems = this.allGalleryItems;
     } else {
       this.filteredItems = this.allGalleryItems.filter(item => item.category === filter);
     }
+  }
+
+  openPreview(imageUrl: string) {
+    this.previewImage = imageUrl;
+    document.body.style.overflow = 'hidden';
+  }
+
+  closePreview() {
+    this.previewImage = null;
+    document.body.style.overflow = '';
   }
 
 }

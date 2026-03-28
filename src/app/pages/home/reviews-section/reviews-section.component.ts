@@ -24,19 +24,19 @@ import { ProductsService } from '../../../core/services/products.service';
       <div *ngIf="!isLoading" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-10">
         <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
 
-          <!-- Left: Image + Count -->
+          <!-- Left: Icon + Count -->
           <div class="flex flex-col items-center text-center md:w-1/4">
-            <div class="w-20 h-20 rounded-full overflow-hidden mb-3 ring-2 ring-[#E1B20F] flex items-center justify-center bg-black text-[#E1B20F] font-bold text-2xl">
+            <div class="w-20 h-20 rounded-full overflow-hidden mb-3 ring-2 ring-primary-500 flex items-center justify-center bg-primary-50 text-primary-500 font-bold text-2xl">
               ❤
             </div>
-            <p class="text-sm text-gray-500 font-medium">{{totalReviews}} avis vérifiés</p>
+            <p class="text-sm text-secondary-500 font-medium" style="font-family: 'Inter', sans-serif;">{{totalReviews}} avis vérifiés</p>
           </div>
 
           <!-- Center: Score + Bars -->
           <div class="flex items-center gap-8 md:w-1/3">
             <div class="text-center">
-              <p class="text-5xl md:text-6xl font-extrabold text-secondary-900 leading-none">{{globalRating | number:'1.1-1'}}</p>
-              <div class="flex mt-2 text-primary-500 text-lg justify-center">
+              <p class="text-5xl md:text-6xl font-extrabold text-secondary-900 leading-none" style="font-family: 'Inter', sans-serif;">{{globalRating | number:'1.1-1'}}</p>
+              <div class="flex mt-2 text-amber-400 text-lg justify-center">
                 ★★★★<span class="text-gray-300">★</span>
               </div>
             </div>
@@ -44,7 +44,7 @@ import { ProductsService } from '../../../core/services/products.service';
             <!-- Rating bars -->
             <div class="flex-1 space-y-1.5">
               <div *ngFor="let bar of ratingBars" class="flex items-center gap-2">
-                <span class="text-xs font-medium text-gray-500 w-3">{{bar.stars}}</span>
+                <span class="text-xs font-medium text-secondary-500 w-3">{{bar.stars}}</span>
                 <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
                   <div class="h-full bg-primary-500 rounded-full transition-all duration-700"
                        [style.width.%]="bar.percent"></div>
@@ -55,9 +55,9 @@ import { ProductsService } from '../../../core/services/products.service';
 
           <!-- Right: Review text -->
           <div class="md:w-5/12">
-            <p class="text-sm text-gray-600 leading-relaxed italic border-l-4 border-primary-500 pl-4 py-2">
-              "Des produits de très haute qualité et un service client exceptionnel. Mes dreadlocks n'ont jamais été aussi saines depuis que j'utilise les produits CM². Je recommande vivement !"
-              <span class="block mt-2 font-bold text-black not-italic text-xs">— Nos clients satisfaits</span>
+            <p class="text-sm text-secondary-600 leading-relaxed italic border-l-4 border-primary-500 pl-4 py-2" style="font-family: 'Inter', sans-serif;">
+              "Des articles de décoration magnifiques et de très haute qualité. Mon salon a été complètement transformé grâce aux tableaux et miroirs que j'ai commandés. Livraison rapide et emballage soigné. Je recommande vivement !"
+              <span class="block mt-2 font-bold text-secondary-900 not-italic text-xs">— Nos clients satisfaits</span>
             </p>
           </div>
         </div>
@@ -70,7 +70,6 @@ export class ReviewsSectionComponent implements OnInit {
     totalReviews = 0;
     globalRating = 0;
 
-    // Default distribution (will scale down if real stats available)
     ratingBars = [
         { stars: 5, percent: 80 },
         { stars: 4, percent: 15 },
@@ -96,7 +95,6 @@ export class ReviewsSectionComponent implements OnInit {
                     this.totalReviews = sumReviews;
                     this.globalRating = sumScore / sumReviews;
                 } else {
-                    // S'il n'y a pas d'avis, afficher un mock réaliste pour le design
                     this.totalReviews = 142;
                     this.globalRating = 4.8;
                 }

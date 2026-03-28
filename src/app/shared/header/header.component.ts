@@ -27,7 +27,7 @@ import { AuthService } from '../../core/services/auth.service';
 
           <!-- Logo -->
           <a routerLink="/" class="flex-shrink-0">
-            <img src="assets/design/LOGO.png" alt="Dread'locks" class="h-8 lg:h-10">
+            <img src="assets/design/logo_light.png" alt="Déco Intérieur" class="h-14 lg:h-16">
           </a>
 
           <!-- Desktop Nav -->
@@ -51,14 +51,14 @@ import { AuthService } from '../../core/services/auth.service';
               <ng-container *ngIf="isLoggedIn$ | async; else notLoggedIn">
                 <ng-container *ngIf="user$ | async as userObj">
                   <ng-container *ngIf="userObj?.profile?.avatar; else fallbackInitial">
-                    <img [src]="userObj.profile.avatar" onerror="this.style.display='none'" class="w-6 h-6 rounded-full border border-[#E1B20F] object-cover shrink-0">
+                    <img [src]="userObj.profile.avatar" onerror="this.style.display='none'" class="w-6 h-6 rounded-full border border-primary-500 object-cover shrink-0">
                   </ng-container>
                   <ng-template #fallbackInitial>
-                    <div class="w-6 h-6 rounded-full border border-[#E1B20F] bg-[#E1B20F]/20 flex items-center justify-center text-[10px] font-heading font-black text-[#E1B20F] uppercase shrink-0">
+                    <div class="w-6 h-6 rounded-full border border-primary-500 bg-primary-50 flex items-center justify-center text-[10px] font-sans font-black text-primary-600 uppercase shrink-0">
                       {{ (userObj?.profile?.firstName || userObj?.profile?.lastName || 'C')[0] }}
                     </div>
                   </ng-template>
-                  <span class="hidden lg:inline text-[10px] font-black uppercase tracking-widest text-[#E1B20F]">Mon Compte</span>
+                  <span class="hidden lg:inline text-[10px] font-black uppercase tracking-widest text-primary-600">Mon Compte</span>
                 </ng-container>
               </ng-container>
               <ng-template #notLoggedIn>
@@ -71,7 +71,7 @@ import { AuthService } from '../../core/services/auth.service';
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
               </svg>
-              <span *ngIf="(cartCount$ | async) as count" class="absolute -top-1 -right-1 bg-primary-500 text-black text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+              <span *ngIf="(cartCount$ | async) as count" class="absolute -top-1 -right-1 bg-primary-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                 {{count}}
               </span>
             </a>
@@ -96,7 +96,7 @@ import { AuthService } from '../../core/services/auth.service';
           </a>
           <hr class="my-3 border-gray-100">
           <!-- Catalogue categories -->
-          <p class="px-6 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Catalogue</p>
+          <p class="px-6 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Catégories</p>
           <a *ngFor="let cat of catalogCategories" [routerLink]="cat.path"
              class="block px-8 py-2.5 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700 transition-colors"
              (click)="mobileMenuOpen = false">
@@ -109,6 +109,7 @@ import { AuthService } from '../../core/services/auth.service';
   styles: [`
     .nav-link {
       @apply px-4 py-2 text-sm font-medium text-gray-700 rounded-md transition-colors duration-200;
+      font-family: 'Inter', sans-serif;
       &:hover { @apply text-primary-600 bg-primary-50; }
     }
     .active-link {
@@ -133,19 +134,21 @@ export class HeaderComponent {
   navLinks = [
     { label: 'Accueil', path: '/', exact: true },
     { label: 'Catalogue', path: '/products', exact: false },
-    { label: 'Prendre RDV', path: '/services', exact: false },
-    { label: 'Galerie', path: '/gallery', exact: false },
+    { label: 'Inspirations', path: '/gallery', exact: false },
     { label: 'A Propos', path: '/about', exact: false },
     { label: 'Blog', path: '/blog', exact: false },
     { label: 'Nous Contacter', path: '/contact', exact: false },
   ];
 
   catalogCategories = [
-    { label: 'Dreadlocks', path: '/products' },
-    { label: 'Accessoires', path: '/products' },
-    { label: 'Bijoux', path: '/products' },
-    { label: "Pd't d'entretien", path: '/products' },
-    { label: 'Autres', path: '/products' },
+    { label: 'Tableaux Décoratifs', path: '/products' },
+    { label: 'Miroirs', path: '/products' },
+    { label: 'Horloges Murales', path: '/products' },
+    { label: 'Photos Décoratives', path: '/products' },
+    { label: 'Accessoires Déco', path: '/products' },
+    { label: 'Pots de Fleurs', path: '/products' },
+    { label: 'Tableaux d\'Art', path: '/products' },
+    { label: 'Décoration Murale', path: '/products' },
   ];
 
   constructor(private store: Store, private authService: AuthService) {

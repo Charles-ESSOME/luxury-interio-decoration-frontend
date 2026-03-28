@@ -1,23 +1,25 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { CommonModule, Location } from '@angular/common';
+import { RouterModule, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { addToCart } from '../../../core/store/cart/cart.actions';
 import { ProductsService, Product, PaginatedProducts } from '../../../core/services/products.service';
 import { CategoriesService, Category } from '../../../core/services/categories.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { ProductDetailComponent } from '../product-detail/product-detail.component';
 
 @Component({
   selector: 'app-product-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, ProductDetailComponent],
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.scss'
 })
 export class ProductListComponent implements OnInit {
   viewMode: 'grid' | 'list' = 'grid';
   mobileFiltersOpen = false;
+  selectedProductSlug: string | null = null;
 
   // Pagination & filters
   currentPage = 1;
@@ -27,6 +29,15 @@ export class ProductListComponent implements OnInit {
   searchQuery = '';
   selectedCategory = '';
   selectedSort = 'createdAt';
+
+  // Advanced filters
+  selectedStyle = '';
+  selectedMaterial = '';
+  selectedColor = '';
+
+  styles = ['Moderne', 'Luxe', 'Minimaliste', 'Industriel', 'Scandinave'];
+  materials = ['Bois', 'Métal', 'Verre', 'Toile', 'Céramique', 'Résine'];
+  colors = ['Noir', 'Blanc', 'Or', 'Bleu', 'Gris', 'Bois', 'Multicolore'];
 
   // Data from API
   products: Product[] = [];
@@ -38,13 +49,34 @@ export class ProductListComponent implements OnInit {
     private store: Store,
     private productsService: ProductsService,
     private categoriesService: CategoriesService,
-    private toast: ToastService
+    private toast: ToastService,
+    private route: ActivatedRoute,
+    private location: Location
   ) {}
 
   ngOnInit() {
     this.loadCategories();
     this.loadProducts();
+
+    this.route.paramMap.subscribe(params => {
+      const slug = params.get('slug');
+      if (slug) {
+        this.selectedProductSlug = slug;
+      }
+    });
   }
+
+  openProduct(slug: string, event?: Event) {
+    if (event) event.preventDefault();
+    this.selectedProductSlug = slug;
+    this.location.go(`/products/${slug}`);
+  }
+
+  closeProductModal() {
+    this.selectedProductSlug = null;
+    this.location.go('/products');
+  }
+
 
   loadCategories() {
     this.categoriesService.getAll().subscribe({
@@ -96,6 +128,34 @@ export class ProductListComponent implements OnInit {
     this.loadProducts();
   }
 
+  toggleStyle(style: string) {
+    this.selectedStyle = this.selectedStyle === style ? '' : style;
+    this.currentPage = 1;
+    this.loadProducts();
+  }
+
+  toggleMaterial(mat: string) {
+    this.selectedMaterial = this.selectedMaterial === mat ? '' : mat;
+    this.currentPage = 1;
+    this.loadProducts();
+  }
+
+  toggleColor(color: string) {
+    this.selectedColor = this.selectedColor === color ? '' : color;
+    this.currentPage = 1;
+    this.loadProducts();
+  }
+
+  resetFilters() {
+    this.selectedCategory = '';
+    this.selectedStyle = '';
+    this.selectedMaterial = '';
+    this.selectedColor = '';
+    this.searchQuery = '';
+    this.currentPage = 1;
+    this.loadProducts();
+  }
+
   goToPage(page: number) {
     if (page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
@@ -118,11 +178,15 @@ export class ProductListComponent implements OnInit {
 
   addToCart(event: Event, product: Product) {
     event.stopPropagation();
+    const firstVariant = product.variants && product.variants.length > 0 ? product.variants[0] : null;
+    const variantLabel = firstVariant ? `${firstVariant.attributes?.color}${firstVariant.attributes?.size ? ' - ' + firstVariant.attributes?.size : ''}` : undefined;
+
     const cartProduct = {
       id: product._id,
       name: product.name,
-      price: product.price ?? product.variants[0]?.price ?? 0,
-      image: this.getPrimaryImage(product)
+      price: product.price ?? firstVariant?.price ?? 0,
+      image: this.getPrimaryImage(product),
+      variant: variantLabel
     };
     this.store.dispatch(addToCart({ product: cartProduct, quantity: 1 }));
     this.toast.success('Ajouté au panier', product.name);

@@ -4,5 +4,5 @@ import { ProductDetailComponent } from './product-detail/product-detail.componen
 
 export const productRoutes: Routes = [
     { path: '', component: ProductListComponent },
-    { path: ':slug', component: ProductDetailComponent }
+    { path: ':slug', component: ProductListComponent }
 ];

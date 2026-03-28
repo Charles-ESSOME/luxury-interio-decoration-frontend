@@ -263,14 +263,14 @@ export class BookingComponent implements OnInit {
         momo_provider: this.paymentMethod === 'om_momo' ? this.momoProvider : null,
       },
       customer: {
-        email: this.clientForm.value.clientEmail || 'client@dreadlocksbycm2.com',
+        email: this.clientForm.value.clientEmail || 'client@décoration intérieurebycm2.com',
         phone_number: this.clientForm.value.clientPhone || '',
         name: this.clientForm.value.clientName || '',
       },
       customizations: {
-        title: 'Dread Locks by CM²',
+        title: 'Déco Intérieur',
         description: `Réservation - ${this.selectedService?.name}`,
-        logo: 'https://dreadlocks-by-cm2.com/assets/logo.png',
+        logo: 'https://décoration intérieure-by-cm2.com/assets/logo.png',
       },
       callback: (response: any) => {
         const txId = response?.transaction_id || response?.id;

@@ -6,17 +6,17 @@
     <div class="flex flex-col md:flex-row items-center justify-between mb-10 gap-4">
       <div class="flex items-center gap-4">
         <ng-container *ngIf="profile?.profile?.avatar || currentUser?.profile?.avatar; else noAvatar">
-          <img [src]="profile?.profile?.avatar || currentUser?.profile?.avatar" onerror="this.style.display='none'" class="w-20 h-20 rounded-full border-2 border-[#E1B20F] object-cover shrink-0">
+          <img [src]="profile?.profile?.avatar || currentUser?.profile?.avatar" onerror="this.style.display='none'" class="w-20 h-20 rounded-full border-2 border-primary-500 object-cover shrink-0">
         </ng-container>
         <ng-template #noAvatar>
-          <div class="w-20 h-20 rounded-full border-2 border-[#E1B20F] bg-[#E1B20F]/20 flex items-center justify-center text-4xl font-heading font-black text-[#E1B20F] uppercase shrink-0">
+          <div class="w-20 h-20 rounded-full border-2 border-primary-500 bg-primary-500/20 flex items-center justify-center text-4xl font-heading font-black text-primary-500 uppercase shrink-0">
              {{ (profile?.profile?.firstName || currentUser?.profile?.firstName || profile?.profile?.lastName || currentUser?.profile?.lastName || 'C')[0] }}
           </div>
         </ng-template>
         <div>
           <h1 class="text-3xl font-heading font-bold text-black leading-tight">Mon Espace Client</h1>
           <p class="text-sm font-medium text-gray-500 flex items-center gap-1 mt-1">
-            <span class="w-3 h-3 bg-[#E1B20F] rounded-full flex items-center justify-center text-[8px] text-black font-bold">✓</span>
+            <span class="w-3 h-3 bg-primary-500 rounded-full flex items-center justify-center text-[8px] text-black font-bold">✓</span>
             Bienvenue, {{ profile?.profile?.firstName || currentUser?.profile?.firstName || 'Client' }}
           </p>
         </div>
@@ -32,17 +32,17 @@
       
       <!-- Sidebar Navigation -->
       <div class="w-full lg:w-1/4 bg-white rounded-[20px] p-6 shadow-sm flex flex-col gap-2">
-        <button [ngClass]="currentTab === 'commandes' ? 'bg-[#E1B20F] text-black shadow-sm' : 'text-gray-600 hover:bg-gray-50'" 
+        <button [ngClass]="currentTab === 'commandes' ? 'bg-primary-500 text-black shadow-sm' : 'text-gray-600 hover:bg-gray-50'" 
                 (click)="setTab('commandes')"
                 class="w-full text-left px-5 py-3 rounded-[10px] text-sm font-bold transition-colors">
           Historique des commandes
         </button>
-        <button [ngClass]="currentTab === 'rdv' ? 'bg-[#E1B20F] text-black shadow-sm' : 'text-gray-600 hover:bg-gray-50'" 
+        <button [ngClass]="currentTab === 'rdv' ? 'bg-primary-500 text-black shadow-sm' : 'text-gray-600 hover:bg-gray-50'" 
                 (click)="setTab('rdv')"
                 class="w-full text-left px-5 py-3 rounded-[10px] text-sm font-bold transition-colors">
-          Mes Rendez-vous
+          Mes Consultations Déco
         </button>
-        <button [ngClass]="currentTab === 'profil' ? 'bg-[#E1B20F] text-black shadow-sm' : 'text-gray-600 hover:bg-gray-50'" 
+        <button [ngClass]="currentTab === 'profil' ? 'bg-primary-500 text-black shadow-sm' : 'text-gray-600 hover:bg-gray-50'" 
                 (click)="setTab('profil')"
                 class="w-full text-left px-5 py-3 rounded-[10px] text-sm font-bold transition-colors">
           Informations personnelles
@@ -113,33 +113,33 @@
         <!-- Tab: Rendez-vous -->
         <div *ngIf="currentTab === 'rdv'" class="animate-fade-in">
           <div class="flex justify-between items-center mb-6">
-             <h2 class="text-xl font-bold font-heading text-black">Vos Rendez-vous</h2>
-             <button routerLink="/services" class="bg-[#E1B20F] text-black text-xs font-bold px-4 py-2 rounded-[6px] hover:bg-yellow-500 shadow-sm transition-colors uppercase tracking-widest hidden sm:block">
-               Nouveau RDV
+             <h2 class="text-xl font-bold font-heading text-black">Vos Consultations</h2>
+             <button routerLink="/services" class="bg-primary-500 text-black text-xs font-bold px-4 py-2 rounded-[6px] hover:bg-yellow-500 shadow-sm transition-colors uppercase tracking-widest hidden sm:block">
+               Nouvelle Consultation
              </button>
           </div>
 
           <div class="space-y-6">
             <div *ngIf="isLoadingBookings" class="text-center py-10 text-gray-500 font-bold">
-               Chargement de vos rendez-vous...
+               Chargement de vos consultations...
             </div>
             
             <div *ngIf="!isLoadingBookings && bookings.length === 0" class="flex flex-col justify-center items-center py-10">
               <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-6">
                 <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
               </div>
-              <p class="text-sm font-medium text-gray-500 mb-8 max-w-sm text-center">Vous n'avez pas encore planifié de prestation dans notre salon.</p>
-              <button routerLink="/services/booking" class="bg-[#E1B20F] text-black px-6 py-3 rounded-[10px] text-sm font-bold hover:bg-yellow-500 shadow-sm transition-colors sm:hidden">
-                Prendre un Rendez-vous
+              <p class="text-sm font-medium text-gray-500 mb-8 max-w-sm text-center">Vous n'avez pas encore planifié de consultation d'aménagement.</p>
+              <button routerLink="/services/booking" class="bg-primary-500 text-black px-6 py-3 rounded-[10px] text-sm font-bold hover:bg-yellow-500 shadow-sm transition-colors sm:hidden">
+                Prendre une Consultation
               </button>
             </div>
 
             <!-- Booking Cards -->
-            <div *ngFor="let booking of bookings" class="border border-gray-200 rounded-[15px] overflow-hidden bg-white hover:border-[#E1B20F] transition-colors relative">
+            <div *ngFor="let booking of bookings" class="border border-gray-200 rounded-[15px] overflow-hidden bg-white hover:border-primary-500 transition-colors relative">
               <div class="p-6 flex flex-col md:flex-row gap-6 items-start md:items-center">
                 
                 <!-- Date/Time Badge -->
-                <div class="w-full md:w-32 bg-[#F7F7F7] rounded-[12px] p-4 text-center border-t-4 border-[#E1B20F] shrink-0">
+                <div class="w-full md:w-32 bg-[#F7F7F7] rounded-[12px] p-4 text-center border-t-4 border-primary-500 shrink-0">
                    <div class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">{{ formatDate(booking.slotDate) }}</div>
                    <div class="text-xl font-black text-black">{{ booking.slotTime }}</div>
                 </div>
@@ -268,7 +268,7 @@
 
             <div>
                <label class="block text-xs text-gray-600 font-bold mb-1">Photo de profil</label>
-               <input type="file" (change)="onFileSelected($event)" accept="image/*" class="w-full border border-gray-300 rounded-[8px] px-3 py-2 bg-white text-sm font-bold text-black focus:border-black focus:outline-none transition-colors file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#E1B20F] file:text-black hover:file:bg-yellow-500">
+               <input type="file" (change)="onFileSelected($event)" accept="image/*" class="w-full border border-gray-300 rounded-[8px] px-3 py-2 bg-white text-sm font-bold text-black focus:border-black focus:outline-none transition-colors file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-primary-500 file:text-black hover:file:bg-yellow-500">
                <input type="hidden" formControlName="avatar">
                <p class="text-[10px] text-gray-400 mt-1">Sélectionnez une image (PNG, JPG). Max 5MB.</p>
             </div>
@@ -294,7 +294,7 @@
             </div>
 
             <div class="pt-4">
-               <button type="submit" [disabled]="profileForm.invalid || isSavingProfile" class="bg-[#E1B20F] text-black w-full py-3 rounded-[10px] shadow-sm text-sm font-bold hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition-colors disabled:opacity-50">
+               <button type="submit" [disabled]="profileForm.invalid || isSavingProfile" class="bg-primary-500 text-black w-full py-3 rounded-[10px] shadow-sm text-sm font-bold hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition-colors disabled:opacity-50">
                   {{ isSavingProfile ? 'Enregistrement...' : 'Sauvegarder les modifications' }}
                </button>
             </div>

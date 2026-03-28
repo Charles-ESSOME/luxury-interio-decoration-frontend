@@ -1,4 +1,4 @@
-// TailwindCSS configuration — Dread-Locks by CM²
+// TailwindCSS configuration — Luxury Interior Decoration
 module.exports = {
     content: [
         "./src/**/*.{html,ts,scss}",
@@ -6,33 +6,33 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Montserrat', 'Roboto', 'sans-serif'],
-                heading: ['Montserrat', 'Roboto', 'sans-serif'],
+                sans: ['Inter', 'Roboto', 'sans-serif'],
+                heading: ['Playfair Display', 'Georgia', 'serif'],
             },
             colors: {
                 primary: {
-                    50: '#fefce8',
-                    100: '#fef9c3',
-                    200: '#fef08a',
-                    300: '#fde047',
-                    400: '#f6d32d',
-                    500: '#E1B20F',
-                    600: '#c9a00d',
-                    700: '#a17c0a',
-                    800: '#7a5e08',
-                    900: '#544006',
+                    50: '#eef2ff',
+                    100: '#dce4fd',
+                    200: '#b9cafc',
+                    300: '#8da8f8',
+                    400: '#6b8df0',
+                    500: '#4B7BEC', // Bleu principal (relevé)
+                    600: '#3A6AD4',
+                    700: '#2D54A8',
+                    800: '#1F3D7C',
+                    900: '#142850',
                 },
                 secondary: {
-                    50: '#f8f8f8',
-                    100: '#e5e5e5',
-                    200: '#cccccc',
-                    300: '#999999',
-                    400: '#666666',
-                    500: '#333333',
-                    600: '#1a1a1a',
-                    700: '#111111',
-                    800: '#0a0a0a',
-                    900: '#000000',
+                    50: '#F9FAFB',
+                    100: '#F3F4F6',
+                    200: '#E5E7EB',
+                    300: '#D1D5DB',
+                    400: '#9CA3AF',
+                    500: '#6B7280', // Gris
+                    600: '#4B5563',
+                    700: '#374151',
+                    800: '#1F2937',
+                    900: '#111827',
                 },
             },
         },

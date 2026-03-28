@@ -11,20 +11,20 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
     <div class="min-h-screen bg-[#F7F7F7] font-sans overflow-x-hidden pt-12 pb-24">
       <!-- Header -->
       <section class="max-w-7xl mx-auto px-6 mb-16">
-        <div class="border-l-8 border-[#E1B20F] pl-6 mb-4">
+        <div class="border-l-8 border-primary-500 pl-6 mb-4">
            <h1 class="text-5xl md:text-6xl font-heading font-black text-black uppercase tracking-tighter leading-none">
-             Notre <span class="text-[#E1B20F]">Blog</span>
+             Notre <span class="text-primary-500">Blog</span>
            </h1>
            <p class="text-sm font-bold text-gray-500 mt-2 italic flex items-center gap-1 uppercase tracking-widest">
              <span class="w-1.5 h-1.5 bg-black rounded-full block"></span>
-             Conseils, Routine et Tendances Dreadlocks
+             Conseils, Routine et Tendances Déco
            </p>
         </div>
       </section>
 
       <!-- Loading State -->
       <section *ngIf="isLoading" class="max-w-7xl mx-auto px-6 py-20 flex justify-center">
-        <div class="w-12 h-12 border-4 border-gray-200 border-t-[#E1B20F] rounded-full animate-spin"></div>
+        <div class="w-12 h-12 border-4 border-gray-200 border-t-primary-500 rounded-full animate-spin"></div>
       </section>
 
       <!-- Error State -->
@@ -44,21 +44,21 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
             </div>
             <div class="w-full lg:w-[40%] p-10 flex flex-col justify-center gap-6">
               <div class="flex items-center gap-3">
-                <span *ngIf="featuredPost.tags?.length" class="bg-black text-[#E1B20F] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">
+                <span *ngIf="featuredPost.tags?.length" class="bg-primary-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">
                   {{ featuredPost.tags[0] }}
                 </span>
                 <span class="text-gray-400 text-[10px] font-medium uppercase tracking-widest italic">
                   {{ featuredPost.createdAt | date:'dd MMM yyyy':'':'fr' }}
                 </span>
               </div>
-              <h2 class="text-3xl md:text-4xl font-heading font-black text-black leading-tight uppercase group-hover:text-[#E1B20F] transition-colors">
+              <h2 class="text-3xl md:text-4xl font-heading font-black text-black leading-tight uppercase group-hover:text-primary-500 transition-colors">
                 {{ featuredPost.title }}
               </h2>
               <p class="text-base text-gray-600 font-medium leading-relaxed line-clamp-4">
                 {{ featuredPost.excerpt || (featuredPost.content | slice:0:150) + '...' }}
               </p>
               <div class="pt-4">
-                <button class="bg-black text-[#E1B20F] px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-[#E1B20F] hover:text-black transition-all flex items-center gap-2">
+                <button class="bg-primary-500 text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-500 hover:text-black transition-all flex items-center gap-2">
                   Lire l'article
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -83,17 +83,17 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
                   </span>
                </div>
                <div class="p-8 flex-1 flex flex-col">
-                  <p class="text-[10px] text-[#E1B20F] font-black uppercase mb-3 tracking-widest">
+                  <p class="text-[10px] text-primary-500 font-black uppercase mb-3 tracking-widest">
                     {{ post.author || 'Admin' }} • {{ post.createdAt | date:'dd MMM yyyy':'':'fr' }}
                   </p>
-                  <h3 class="text-xl font-heading font-bold text-black mb-4 group-hover:text-[#E1B20F] transition-colors leading-tight">
+                  <h3 class="text-xl font-heading font-bold text-black mb-4 group-hover:text-primary-500 transition-colors leading-tight">
                     {{ post.title }}
                   </h3>
                   <p class="text-sm text-gray-500 font-medium mb-6 line-clamp-3">
                     {{ post.excerpt || (post.content | slice:0:120) + '...' }}
                   </p>
                   <div class="mt-auto">
-                     <button class="text-xs font-black uppercase tracking-widest text-black border-b-2 border-[#E1B20F] hover:border-black transition-colors pb-1">En savoir plus</button>
+                     <button class="text-xs font-black uppercase tracking-widest text-black border-b-2 border-primary-500 hover:border-black transition-colors pb-1">En savoir plus</button>
                   </div>
                </div>
             </div>

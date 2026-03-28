@@ -31,17 +31,18 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
       <!-- Global Search Bar -->
       <div class="max-w-xl mx-auto px-4 -mt-5 relative z-40">
         <div class="relative">
-          <div class="flex items-center bg-white rounded-full shadow-lg border border-gray-100 px-4 py-2.5 outline-none focus-within:ring-4 focus-within:ring-[#E1B20F]/20 focus-within:border-[#E1B20F] transition-all">
+          <div class="flex items-center bg-white rounded-full shadow-lg border border-gray-100 px-4 py-2.5 outline-none focus-within:ring-4 focus-within:ring-primary-500/20 focus-within:border-primary-500 transition-all">
             <svg class="w-5 h-5 text-gray-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
-            <input type="text" placeholder="Recherche globale (produit, service, blog...)"
+            <input type="text" placeholder="Rechercher un produit, une catégorie..."
                    class="flex-1 bg-transparent border-none outline-none text-sm text-gray-700 placeholder-gray-400"
+                   style="font-family: 'Inter', sans-serif;"
                    (keyup)="onSearch($event)"
                    (focus)="showSearchDropdown = true"
                    [(ngModel)]="searchQuery"
                    (blur)="closeSearch()">
-            <div *ngIf="isSearching" class="w-4 h-4 border-2 border-gray-200 border-t-[#E1B20F] rounded-full animate-spin ml-2"></div>
+            <div *ngIf="isSearching" class="w-4 h-4 border-2 border-gray-200 border-t-primary-500 rounded-full animate-spin ml-2"></div>
           </div>
 
           <!-- Dropdown -->
@@ -62,8 +63,8 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
                     </svg>
                  </div>
                  <div class="flex-1 min-w-0">
-                   <h4 class="text-sm font-bold text-gray-800 truncate group-hover:text-[#E1B20F] transition-colors">{{ result.title }}</h4>
-                   <p class="text-[10px] uppercase tracking-widest text-[#E1B20F] font-black mt-1">
+                   <h4 class="text-sm font-bold text-gray-800 truncate group-hover:text-primary-500 transition-colors">{{ result.title }}</h4>
+                   <p class="text-[10px] uppercase tracking-widest text-primary-500 font-black mt-1">
                      {{ getTypeLabel(result.type) }}
                    </p>
                  </div>
@@ -80,8 +81,76 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
       <!-- Product Grid -->
       <app-product-grid></app-product-grid>
 
+      <!-- Inspirations Déco Section -->
+      <section class="max-w-6xl mx-auto px-4 lg:px-8 py-12">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-bold text-secondary-900" style="font-family: 'Playfair Display', serif;">
+            Inspirations <span class="text-primary-500">Déco</span>
+          </h2>
+          <p class="text-sm text-secondary-500 mt-2 max-w-lg mx-auto" style="font-family: 'Inter', sans-serif;">
+            Découvrez nos mises en situation pour imaginer nos produits dans votre intérieur
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="relative rounded-2xl overflow-hidden group cursor-pointer h-64">
+            <img src="assets/design/banner_deco_1.png" alt="Salon avec tableau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <p class="text-white font-bold text-sm" style="font-family: 'Playfair Display', serif;">Tableaux & Art</p>
+              <p class="text-gray-300 text-xs" style="font-family: 'Inter', sans-serif;">Pour un salon qui inspire</p>
+            </div>
+          </div>
+          <div class="relative rounded-2xl overflow-hidden group cursor-pointer h-64">
+            <img src="assets/design/banner_deco_2.png" alt="Miroir décoratif" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <p class="text-white font-bold text-sm" style="font-family: 'Playfair Display', serif;">Miroirs & Élégance</p>
+              <p class="text-gray-300 text-xs" style="font-family: 'Inter', sans-serif;">Reflets de style</p>
+            </div>
+          </div>
+          <div class="relative rounded-2xl overflow-hidden group cursor-pointer h-64">
+            <img src="assets/design/banner_deco_3.png" alt="Horloge murale" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <p class="text-white font-bold text-sm" style="font-family: 'Playfair Display', serif;">Horloges Design</p>
+              <p class="text-gray-300 text-xs" style="font-family: 'Inter', sans-serif;">Le temps avec style</p>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-6">
+          <a routerLink="/gallery" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-500 hover:text-primary-600 transition-colors" style="font-family: 'Inter', sans-serif;">
+            Voir toutes les inspirations
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </section>
+
       <!-- Reviews -->
       <app-reviews-section></app-reviews-section>
+
+      <!-- Newsletter Section -->
+      <section class="bg-primary-500 py-16 mt-8">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+          <h2 class="text-2xl md:text-3xl font-bold text-white mb-3" style="font-family: 'Playfair Display', serif;">
+            Restez Inspiré
+          </h2>
+          <p class="text-primary-100 text-sm mb-8 max-w-md mx-auto" style="font-family: 'Inter', sans-serif;">
+            Inscrivez-vous à notre newsletter pour recevoir nos nouveautés, promotions et idées déco directement dans votre boîte mail.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input type="email" placeholder="Votre adresse e-mail"
+                   class="flex-1 px-4 py-3 rounded-md text-sm bg-white/10 border border-white/30 text-white placeholder-white/60 outline-none focus:ring-2 focus:ring-white/50"
+                   style="font-family: 'Inter', sans-serif;">
+            <button class="bg-white text-primary-600 font-semibold px-6 py-3 rounded-md hover:bg-gray-100 transition-colors text-sm whitespace-nowrap"
+                    style="font-family: 'Inter', sans-serif;">
+              S'inscrire
+            </button>
+          </div>
+          <p class="text-primary-200 text-[10px] mt-3" style="font-family: 'Inter', sans-serif;">
+            En vous inscrivant, vous acceptez de recevoir nos communications. Désabonnez-vous à tout moment.
+          </p>
+        </div>
+      </section>
 
       <!-- Articles -->
       <app-articles-section></app-articles-section>
@@ -115,9 +184,9 @@ export class HomeComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updatePageMeta({
-      title: 'Accueil',
-      description: 'Dread-Locks by CM² — Boutique en ligne de produits naturels pour dreadlocks. Création, entretien, réparation. Prenez rendez-vous en ligne.',
-      url: 'https://dreadlocks-by-cm2.com/'
+      title: 'Accueil — Déco Intérieur | Décoration d\'intérieur haut de gamme',
+      description: 'Déco Intérieur — Boutique en ligne de décoration d\'intérieur haut de gamme. Tableaux, miroirs, horloges, accessoires déco pour sublimer votre intérieur.',
+      url: 'https://deco-interieur.com/'
     });
   }
 
@@ -141,10 +210,8 @@ export class HomeComponent implements OnInit {
       case 'product': return 'Produit';
       case 'category': return 'Catégorie';
       case 'blog': return 'Blog';
-      case 'gallery': return 'Galerie';
-      case 'service': return 'Service';
+      case 'gallery': return 'Inspiration';
       default: return type;
     }
   }
 }
-

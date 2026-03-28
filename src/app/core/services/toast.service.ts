@@ -16,7 +16,7 @@ export class ToastService {
     width: 'auto',
     padding: '0.4em 0.8em',
     customClass: {
-      popup: 'mt-10 rounded-lg border border-[#E1B20F]/30 shadow-md text-xs',
+      popup: 'mt-10 rounded-lg border border-primary-500/30 shadow-md text-xs',
       title: 'text-xs font-semibold m-0 leading-tight',
       htmlContainer: 'text-[10px] m-0 leading-tight text-gray-300',
       icon: 'scale-75 my-0'
@@ -32,7 +32,7 @@ export class ToastService {
       icon: 'success',
       title: title,
       text: message,
-      iconColor: '#E1B20F' // Brand gold color
+      iconColor: '#3B5998' // Brand primary color
     });
   }
 

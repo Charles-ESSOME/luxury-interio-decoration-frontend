@@ -12,7 +12,7 @@ export interface CartState {
 }
 
 // Persistance Helper Functions
-const CART_STORAGE_KEY = 'dreadlocks_cart';
+const CART_STORAGE_KEY = 'décoration intérieure_cart';
 
 const loadSavedState = (): CartState | undefined => {
     try {
@@ -49,12 +49,14 @@ export const cartReducer = createReducer(
     initialState,
 
     on(CartActions.addToCart, (state, { product, quantity }) => {
-        const existingItem = state.items.find(item => item.product.id === product.id);
+        const existingItem = state.items.find(item => 
+            item.product.id === product.id && item.product.variant === product.variant
+        );
         let newItems;
 
         if (existingItem) {
             newItems = state.items.map(item =>
-                item.product.id === product.id
+                (item.product.id === product.id && item.product.variant === product.variant)
                     ? { ...item, quantity: item.quantity + quantity }
                     : item
             );
@@ -71,8 +73,10 @@ export const cartReducer = createReducer(
         return newState;
     }),
 
-    on(CartActions.removeFromCart, (state, { productId }) => {
-        const newItems = state.items.filter(item => item.product.id !== productId);
+    on(CartActions.removeFromCart, (state, { productId, variant }) => {
+        const newItems = state.items.filter(item => 
+            !(item.product.id === productId && item.product.variant === variant)
+        );
         const newState = {
             ...state,
             items: newItems,
@@ -82,9 +86,9 @@ export const cartReducer = createReducer(
         return newState;
     }),
 
-    on(CartActions.updateQuantity, (state, { productId, quantity }) => {
+    on(CartActions.updateQuantity, (state, { productId, variant, quantity }) => {
         const newItems = state.items.map(item =>
-            item.product.id === productId
+            (item.product.id === productId && item.product.variant === variant)
                 ? { ...item, quantity }
                 : item
         );

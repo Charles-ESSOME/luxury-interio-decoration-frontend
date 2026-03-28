@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,8 +8,8 @@
 
     html,
     body {
-        @apply h-full m-0 p-0 antialiased bg-white text-secondary-900;
-        font-family: 'Montserrat', 'Roboto', sans-serif;
+        @apply h-full m-0 p-0 antialiased bg-secondary-50 text-secondary-900;
+        font-family: 'Inter', 'Roboto', sans-serif;
     }
 
     h1,
@@ -16,22 +18,22 @@
     h4,
     h5,
     h6 {
-        font-family: 'Montserrat', 'Roboto', sans-serif;
+        font-family: 'Playfair Display', Georgia, serif;
         @apply font-bold;
     }
 }
 
 @layer components {
     .btn-primary {
-        @apply bg-primary-500 text-black font-semibold px-6 py-2.5 rounded-md hover:bg-primary-400 transition-colors duration-200;
+        @apply bg-primary-500 text-white font-semibold px-6 py-2.5 rounded-md hover:bg-primary-600 transition-colors duration-200;
     }
 
     .btn-outline {
-        @apply border-2 border-secondary-900 text-secondary-900 font-semibold px-6 py-2.5 rounded-md hover:bg-secondary-900 hover:text-white transition-colors duration-200;
+        @apply border-2 border-secondary-800 text-secondary-800 font-semibold px-6 py-2.5 rounded-md hover:bg-secondary-800 hover:text-white transition-colors duration-200;
     }
 
     .btn-outline-primary {
-        @apply border-2 border-primary-500 text-primary-600 font-semibold px-6 py-2.5 rounded-md hover:bg-primary-500 hover:text-black transition-colors duration-200;
+        @apply border-2 border-primary-500 text-primary-500 font-semibold px-6 py-2.5 rounded-md hover:bg-primary-500 hover:text-white transition-colors duration-200;
     }
 
     .card-product {

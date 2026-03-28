@@ -36,7 +36,8 @@ import { ToastService } from '../../../core/services/toast.service';
               <img [src]="mainImage" [alt]="product.name"
                    class="w-full h-72 md:h-96 object-cover transition-opacity duration-300">
             <!-- Badge Vedette -->
-            <span class="absolute top-4 left-4 bg-[#E1B20F] text-black text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full shadow">
+            <span class="absolute top-4 left-4 bg-primary-500 text-white text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full shadow"
+                  style="font-family: 'Inter', sans-serif;">
               Coup de cœur
             </span>
             </a>
@@ -45,7 +46,7 @@ import { ToastService } from '../../../core/services/toast.service';
               <button *ngFor="let img of product.images; let i = index"
                       (click)="mainImage = img.url; selectedImgIdx = i"
                       class="w-16 h-16 rounded-lg overflow-hidden border-2 flex-shrink-0 transition-colors"
-                      [ngClass]="selectedImgIdx === i ? 'border-[#E1B20F]' : 'border-transparent opacity-70 hover:opacity-100'">
+                      [ngClass]="selectedImgIdx === i ? 'border-primary-500' : 'border-transparent opacity-70 hover:opacity-100'">
                 <img [src]="img.url" [alt]="img.alt || product.name" class="w-full h-full object-cover">
               </button>
             </div>
@@ -53,9 +54,9 @@ import { ToastService } from '../../../core/services/toast.service';
 
           <!-- Product Info -->
           <div class="md:w-1/2 p-6 md:p-8 flex flex-col justify-center">
-            <p class="text-xs font-bold text-[#E1B20F] uppercase tracking-widest mb-2">Dreadlocks by CM²</p>
-            <h2 class="text-xl md:text-2xl font-bold text-black mb-1 leading-tight">
-              <a [routerLink]="['/products', product.slug]" class="hover:text-[#E1B20F] transition-colors">
+            <p class="text-xs font-bold text-primary-500 uppercase tracking-widest mb-2" style="font-family: 'Inter', sans-serif;">Déco Intérieur</p>
+            <h2 class="text-xl md:text-2xl font-bold text-secondary-900 mb-1 leading-tight" style="font-family: 'Playfair Display', serif;">
+              <a [routerLink]="['/products', product.slug]" class="hover:text-primary-500 transition-colors">
                 {{product.name}}
               </a>
             </h2>
@@ -63,25 +64,25 @@ import { ToastService } from '../../../core/services/toast.service';
             <!-- Stars -->
             <div class="flex items-center space-x-1 mb-3">
               <ng-container *ngFor="let s of [1,2,3,4,5]">
-                <span class="text-lg" [ngClass]="s <= product.averageRating ? 'text-[#E1B20F]' : 'text-gray-300'">★</span>
+                <span class="text-lg" [ngClass]="s <= product.averageRating ? 'text-amber-400' : 'text-gray-300'">★</span>
               </ng-container>
               <span class="text-xs text-gray-500 ml-1">({{product.reviewsCount}} avis)</span>
             </div>
 
-            <p class="text-2xl font-extrabold text-black mb-4">
+            <p class="text-2xl font-extrabold text-secondary-900 mb-4" style="font-family: 'Inter', sans-serif;">
               À partir de {{ formatPrice(product) }}
             </p>
 
-            <p class="text-sm text-gray-600 mb-6 leading-relaxed line-clamp-4">
+            <p class="text-sm text-secondary-500 mb-6 leading-relaxed line-clamp-4" style="font-family: 'Inter', sans-serif;">
               {{product.description}}
             </p>
 
             <!-- Variant colors preview -->
             <div *ngIf="uniqueColors.length > 0" class="mb-5">
-              <p class="text-xs font-bold text-gray-500 uppercase mb-2">Couleurs disponibles :</p>
+              <p class="text-xs font-bold text-secondary-500 uppercase mb-2" style="font-family: 'Inter', sans-serif;">Couleurs disponibles :</p>
               <div class="flex flex-wrap gap-2">
                 <span *ngFor="let c of uniqueColors.slice(0, 4)"
-                      class="text-[11px] bg-gray-100 text-gray-700 px-2 py-1 rounded-full font-medium">
+                      class="text-[11px] bg-gray-100 text-secondary-700 px-2 py-1 rounded-full font-medium" style="font-family: 'Inter', sans-serif;">
                   {{c}}
                 </span>
                 <span *ngIf="uniqueColors.length > 4" class="text-[11px] text-gray-400">+{{uniqueColors.length - 4}} autres</span>
@@ -90,11 +91,13 @@ import { ToastService } from '../../../core/services/toast.service';
 
             <div class="flex flex-wrap gap-3">
               <button (click)="addToCart()"
-                class="flex-1 min-w-[140px] border-2 border-black text-black font-semibold px-6 py-2.5 rounded-md hover:bg-black hover:text-white transition-all text-sm">
+                class="flex-1 min-w-[140px] border-2 border-primary-500 text-primary-500 font-semibold px-6 py-2.5 rounded-md hover:bg-primary-500 hover:text-white transition-all text-sm"
+                style="font-family: 'Inter', sans-serif;">
                 Ajouter au panier
               </button>
               <a [routerLink]="['/products', product.slug]"
-                class="flex-1 min-w-[140px] bg-black text-[#E1B20F] font-semibold px-6 py-2.5 rounded-md hover:bg-gray-900 transition-colors text-sm text-center">
+                class="flex-1 min-w-[140px] bg-primary-500 text-white font-semibold px-6 py-2.5 rounded-md hover:bg-primary-600 transition-colors text-sm text-center"
+                style="font-family: 'Inter', sans-serif;">
                 Commander
               </a>
             </div>
@@ -147,11 +150,15 @@ export class FeaturedProductComponent implements OnInit {
 
   addToCart() {
     if (!this.product) return;
+    const firstVariant = this.product.variants && this.product.variants.length > 0 ? this.product.variants[0] : null;
+    const variantLabel = firstVariant ? `${firstVariant.attributes?.color}${firstVariant.attributes?.size ? ' - ' + firstVariant.attributes?.size : ''}` : undefined;
+
     const cartProduct = {
       id: this.product._id,
       name: this.product.name,
-      price: this.product.price ?? this.product.variants[0]?.price ?? 0,
-      image: this.mainImage
+      price: this.product.price ?? firstVariant?.price ?? 0,
+      image: this.mainImage,
+      variant: variantLabel
     };
     this.store.dispatch(addToCart({ product: cartProduct, quantity: 1 }));
     this.toast.success('Ajouté au panier', this.product.name);

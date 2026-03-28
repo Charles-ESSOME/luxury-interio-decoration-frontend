@@ -13,17 +13,19 @@ interface ArticleCard {
     imports: [CommonModule, RouterModule],
     template: `
     <section class="max-w-6xl mx-auto px-4 lg:px-8 py-10">
-      <h2 class="text-2xl md:text-3xl font-bold text-secondary-900 text-center mb-8">Articles</h2>
+      <h2 class="text-2xl md:text-3xl font-bold text-secondary-900 text-center mb-8" style="font-family: 'Playfair Display', serif;">
+        Blog & <span class="text-primary-500">Conseils Déco</span>
+      </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <a *ngFor="let article of articles" routerLink="/blog"
            class="group rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100">
-          <div class="aspect-[4/3] overflow-hidden">
+          <div class="aspect-[4/3] overflow-hidden bg-gray-100">
             <img [src]="article.image" [alt]="article.title"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           </div>
           <div class="p-4">
-            <h3 class="text-sm font-semibold text-secondary-900 leading-snug line-clamp-2 group-hover:text-primary-600 transition-colors">
+            <h3 class="text-sm font-semibold text-secondary-900 leading-snug line-clamp-2 group-hover:text-primary-600 transition-colors" style="font-family: 'Inter', sans-serif;">
               {{article.title}}
             </h3>
           </div>
@@ -35,16 +37,16 @@ interface ArticleCard {
 export class ArticlesSectionComponent {
     articles: ArticleCard[] = [
         {
-            image: 'assets/design/Rectangle 25.png',
-            title: 'Les meilleurs produits de traitement pour dreadlocks'
+            image: 'assets/design/banner_deco_1.png',
+            title: '10 tendances déco à adopter cette saison pour sublimer votre intérieur'
         },
         {
-            image: 'assets/design/Rectangle 26.png',
-            title: 'Top 15 des coiffures Dreadlocks les plus populaires'
+            image: 'assets/design/banner_deco_2.png',
+            title: 'Comment choisir le miroir parfait pour chaque pièce de votre maison'
         },
         {
-            image: 'assets/design/Rectangle 23.png',
-            title: 'Tout savoir sur les bienfaits pour locks et les bonnes usages'
+            image: 'assets/design/banner_deco_3.png',
+            title: 'Guide complet : créer un mur galerie avec des tableaux et cadres photos'
         },
     ];
 }

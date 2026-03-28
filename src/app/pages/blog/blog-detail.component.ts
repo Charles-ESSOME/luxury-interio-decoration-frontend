@@ -12,7 +12,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
       
       <!-- Loading State -->
       <section *ngIf="isLoading" class="max-w-4xl mx-auto px-6 py-40 flex flex-col items-center justify-center">
-        <div class="w-16 h-16 border-4 border-gray-200 border-t-[#E1B20F] rounded-full animate-spin mb-6"></div>
+        <div class="w-16 h-16 border-4 border-gray-200 border-t-primary-500 rounded-full animate-spin mb-6"></div>
         <p class="text-gray-500 font-medium tracking-widest uppercase text-sm animate-pulse">Chargement de l'article...</p>
       </section>
 
@@ -24,7 +24,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
           </svg>
           <h2 class="text-2xl font-bold font-heading mb-2">Oups !</h2>
           <p class="font-medium mb-6">{{ error }}</p>
-          <a routerLink="/blog" class="inline-flex items-center gap-2 bg-black text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-[#E1B20F] hover:text-black transition-all">
+          <a routerLink="/blog" class="inline-flex items-center gap-2 bg-black text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-500 hover:text-black transition-all">
             Retour au blog
           </a>
         </div>
@@ -44,7 +44,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
         <!-- Header -->
         <header class="mb-12 text-center">
           <div class="flex flex-wrap justify-center items-center gap-3 mb-6">
-            <span *ngFor="let tag of post.tags" class="bg-black text-[#E1B20F] text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-sm">
+            <span *ngFor="let tag of post.tags" class="bg-primary-500 text-white text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-sm">
               {{ tag }}
             </span>
           </div>
@@ -52,7 +52,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
             {{ post.title }}
           </h1>
           <div class="flex items-center justify-center gap-4 text-sm font-medium text-gray-500 uppercase tracking-widest italic">
-            <span>Par <strong class="text-black">{{ post.author || 'Équipe Dreadlocks' }}</strong></span>
+            <span>Par <strong class="text-black">{{ post.author || 'Équipe Déco Intérieur' }}</strong></span>
             <span class="w-1.5 h-1.5 bg-gray-300 rounded-full block"></span>
             <span>{{ post.createdAt | date:'longDate':'':'fr' }}</span>
             <span class="w-1.5 h-1.5 bg-gray-300 rounded-full block" *ngIf="post.views"></span>
@@ -67,7 +67,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
         </figure>
 
         <!-- Content -->
-        <div class="prose prose-lg max-w-none prose-headings:font-heading prose-headings:font-black prose-headings:uppercase prose-a:text-[#E1B20F] prose-a:no-underline hover:prose-a:underline prose-img:rounded-3xl prose-img:shadow-xl text-gray-700 leading-relaxed" [innerHTML]="post.content">
+        <div class="prose prose-lg max-w-none prose-headings:font-heading prose-headings:font-black prose-headings:uppercase prose-a:text-primary-500 prose-a:no-underline hover:prose-a:underline prose-img:rounded-3xl prose-img:shadow-xl text-gray-700 leading-relaxed" [innerHTML]="post.content">
         </div>
 
         <!-- Footer / Share -->
@@ -76,7 +76,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
             <h3 class="font-heading font-black text-xl uppercase mb-2">Cet article vous a plu ?</h3>
             <p class="text-gray-500 text-sm mb-6">Découvrez nos produits ou prenez rendez-vous pour donner vie à votre style.</p>
             <div class="flex flex-wrap justify-center gap-4">
-              <a routerLink="/products" class="bg-black text-[#E1B20F] px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-[#E1B20F] hover:text-black transition-all shadow-md">
+              <a routerLink="/products" class="bg-primary-500 text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-500 hover:text-black transition-all shadow-md">
                 Voir la boutique
               </a>
               <a routerLink="/services" class="bg-white border-2 border-black text-black px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-black hover:text-white transition-all shadow-md">
@@ -96,7 +96,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
     :host ::ng-deep .prose h3 { font-size: 1.5rem; margin-top: 1.5em; margin-bottom: 0.75em; color: black; }
     :host ::ng-deep .prose ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 1.5em; }
     :host ::ng-deep .prose ol { list-style-type: decimal; padding-left: 1.5em; margin-bottom: 1.5em; }
-    :host ::ng-deep .prose blockquote { border-left: 4px solid #E1B20F; padding-left: 1em; font-style: italic; color: #555; background: #fafafa; padding: 1.5rem; border-radius: 0 1rem 1rem 0; margin-bottom: 1.5em; }
+    :host ::ng-deep .prose blockquote { border-left: 4px solid theme('colors.primary.500'); padding-left: 1em; font-style: italic; color: #555; background: #fafafa; padding: 1.5rem; border-radius: 0 1rem 1rem 0; margin-bottom: 1.5em; }
   `]
 })
 export class BlogDetailComponent implements OnInit {

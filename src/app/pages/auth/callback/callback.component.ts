@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule],
   template: `
     <div class="min-h-[60vh] flex flex-col items-center justify-center p-4 text-center">
-      <div class="w-12 h-12 border-4 border-[#E1B20F] border-t-transparent rounded-full animate-spin mb-4"></div>
+      <div class="w-12 h-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mb-4"></div>
       <h2 class="text-2xl font-bold mb-2">Finalisation de la connexion...</h2>
       <p class="text-gray-600">Veuillez patienter pendant que nous récupérons vos informations.</p>
     </div>

@@ -7,36 +7,51 @@ import { RouterModule } from '@angular/router';
   standalone: true,
   imports: [CommonModule, RouterModule],
   template: `
-    <section class="relative w-full overflow-hidden" style="height: 420px;">
+    <section class="relative w-full overflow-hidden" style="height: 520px;">
       <!-- Slides -->
       <div *ngFor="let slide of slides; let i = index"
            class="absolute inset-0 transition-opacity duration-700 ease-in-out"
            [class.opacity-100]="currentSlide === i"
            [class.opacity-0]="currentSlide !== i">
         <img [src]="slide?.image" [alt]="slide?.alt" class="w-full h-full object-cover">
-           <!-- Dark overlay on the right for text readability -->
-        <div class="absolute inset-0 bg-gradient-to-l from-black/70 via-black/40 to-transparent"></div>
+        <!-- Dark overlay for text readability -->
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
       </div>
 
       <!-- Text Overlay -->
-      <div class="absolute inset-0 flex items-center justify-end">
-        <div class="text-right pr-8 md:pr-16 lg:pr-24 max-w-lg">
-          <p class="text-white text-sm md:text-base font-medium mb-1">Bénéficiez de nos promotions</p>
-          <p class="text-white text-sm md:text-base font-medium mb-2">et réductions jusqu'à</p>
-          <p class="text-primary-500 text-6xl md:text-7xl lg:text-8xl font-extrabold leading-none mb-6">30%</p>
-          <a routerLink="/auth/register"
-             class="inline-block bg-primary-500 text-black font-semibold px-8 py-3 rounded-md hover:bg-primary-400 transition-colors text-sm">
-            Inscription
-          </a>
+      <div class="absolute inset-0 flex items-center">
+        <div class="text-left pl-8 md:pl-16 lg:pl-24 max-w-2xl">
+          <p class="text-primary-300 text-xs md:text-sm font-semibold uppercase tracking-[0.3em] mb-3" style="font-family: 'Inter', sans-serif;">
+            Boutique de Décoration
+          </p>
+          <h1 class="text-white text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4" style="font-family: 'Playfair Display', serif;">
+            Sublimez Votre<br>
+            <span class="text-primary-400">Intérieur</span>
+          </h1>
+          <p class="text-gray-300 text-sm md:text-base mb-8 max-w-lg leading-relaxed" style="font-family: 'Inter', sans-serif;">
+            Découvrez notre collection exclusive de tableaux, miroirs, horloges et accessoires pour transformer votre espace de vie.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a routerLink="/products"
+               class="inline-block bg-primary-500 text-white font-semibold px-8 py-3 rounded-md hover:bg-primary-600 transition-colors text-sm"
+               style="font-family: 'Inter', sans-serif;">
+              Voir la Boutique
+            </a>
+            <a routerLink="/gallery"
+               class="inline-block border-2 border-white/40 text-white font-semibold px-8 py-3 rounded-md hover:bg-white/10 transition-colors text-sm"
+               style="font-family: 'Inter', sans-serif;">
+              Inspirations
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- Dots -->
-      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-2">
         <button *ngFor="let slide of slides; let i = index"
                 (click)="goToSlide(i)"
                 class="w-2.5 h-2.5 rounded-full transition-all duration-300"
-                [ngClass]="currentSlide === i ? 'bg-primary-500 w-6' : 'bg-white/50 hover:bg-white/80'">
+                [ngClass]="currentSlide === i ? 'bg-primary-400 w-8' : 'bg-white/50 hover:bg-white/80'">
         </button>
       </div>
     </section>
@@ -50,10 +65,9 @@ export class HeroSliderComponent implements OnInit, OnDestroy {
   private timer: any;
 
   slides = [
-    { image: 'assets/design/banner_1.png', alt: 'Bannière Dreadlocks 1' },
-    { image: 'assets/design/banner_2.png', alt: 'Bannière Dreadlocks 2' },
-    { image: 'assets/design/banner_3.png', alt: 'Bannière Dreadlocks 3' },
-    { image: 'assets/design/banner_4.png', alt: 'Bannière Dreadlocks 4' },
+    { image: 'assets/design/banner_deco_1.png', alt: 'Salon moderne avec tableau décoratif' },
+    { image: 'assets/design/banner_deco_2.png', alt: 'Miroir décoratif dans un intérieur élégant' },
+    { image: 'assets/design/banner_deco_3.png', alt: 'Horloge murale design dans un salon' },
   ];
 
   ngOnInit() {
@@ -72,7 +86,7 @@ export class HeroSliderComponent implements OnInit, OnDestroy {
   private startAutoPlay() {
     this.timer = setInterval(() => {
       this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-    }, 50000);
+    }, 6000);
   }
 
   private restartTimer() {

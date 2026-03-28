@@ -2,15 +2,15 @@
 <div class="min-h-[80vh] flex items-center justify-center bg-[#F7F7F7] py-12 px-4 sm:px-6 lg:px-8 font-sans">
   <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-[20px] shadow-sm border border-gray-100">
     <div class="text-center">
-      <div class="inline-flex items-center justify-center bg-black text-[#E1B20F] font-heading font-black text-2xl italic px-4 py-1.5 mb-6 leading-none">
-        Dread<span class="font-light mx-0.5 text-4xl">|</span>ocks<sub class="text-[8px] text-white self-end ml-1">by CM²</sub>
+      <div class="inline-flex items-center justify-center bg-primary-500 text-white font-heading font-black text-2xl italic px-4 py-1.5 mb-6 leading-none">
+        Déco<span class="font-light mx-0.5 text-4xl">|</span>Art<sub class="text-[8px] text-white self-end ml-1"></sub>
       </div>
       <h2 class="text-3xl font-heading font-bold text-black">
         Connexion
       </h2>
       <p class="mt-2 text-sm text-gray-600 font-medium">
-        Nouveau sur Dreadlocks ?
-        <a routerLink="/auth/register" class="font-bold text-[#E1B20F] hover:text-yellow-600 transition-colors">
+        Nouveau sur Déco Intérieur ?
+        <a routerLink="/auth/register" class="font-bold text-primary-500 hover:text-primary-600 transition-colors">
           Créer un compte
         </a>
       </p>
@@ -58,7 +58,7 @@
       </div>
 
       <div>
-        <button [disabled]="loginForm.invalid || isLoading" type="submit" class="w-full flex justify-center py-4 px-4 border border-transparent rounded-[10px] shadow-sm text-sm font-bold text-black bg-[#E1B20F] hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition-colors disabled:opacity-50">
+        <button [disabled]="loginForm.invalid || isLoading" type="submit" class="w-full flex justify-center py-4 px-4 border border-transparent rounded-[10px] shadow-sm text-sm font-bold text-black bg-primary-500 hover:bg-gray-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors disabled:opacity-50">
            {{ isLoading ? 'Connexion en cours...' : 'Se connecter' }}
         </button>
       </div>

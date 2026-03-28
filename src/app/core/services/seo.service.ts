@@ -3,8 +3,8 @@ import { Title, Meta } from '@angular/platform-browser';
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
-    private readonly defaultTitle = 'Dread-Locks by CM2 — Produits & Services pour Dreadlocks';
-    private readonly defaultDescription = 'Boutique en ligne de produits naturels pour dreadlocks et salon de coiffure spécialisé. Création, entretien, réparation.';
+    private readonly defaultTitle = 'Luxury Interior Decoration';
+    private readonly defaultDescription = 'Décoration d\'intérieur de luxe et design.';
 
     constructor(private title: Title, private meta: Meta) { }
 
@@ -16,7 +16,7 @@ export class SeoService {
         type?: string;
     }) {
         const pageTitle = config.title
-            ? `${config.title} — Dread-Locks by CM2`
+            ? `${config.title} — Déco Intérieur`
             : this.defaultTitle;
         const desc = config.description || this.defaultDescription;
 

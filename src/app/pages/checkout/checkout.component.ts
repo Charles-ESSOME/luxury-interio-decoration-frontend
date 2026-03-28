@@ -235,9 +235,9 @@ export class CheckoutComponent implements OnInit {
                 name: `${this.shippingForm.value.firstName} ${this.shippingForm.value.lastName}`,
               },
               customizations: {
-                title: 'Dread Locks by CM²',
+                title: 'Déco Intérieur',
                 description: `Paiement - Commande #${orderId.slice(-6)}`,
-                logo: 'https://dreadlocks-by-cm2.com/assets/logo.png',
+                logo: 'https://décoration intérieure-by-cm2.com/assets/logo.png',
               },
               callback: (response: any) => {
                 const txId = response?.transaction_id || response?.id;

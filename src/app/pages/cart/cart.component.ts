@@ -26,17 +26,25 @@ export class CartComponent {
   }
 
   increaseQuantity(item: CartItem) {
-    this.store.dispatch(updateQuantity({ productId: item.product.id, quantity: item.quantity + 1 }));
+    this.store.dispatch(updateQuantity({ 
+      productId: item.product.id, 
+      variant: item.product.variant,
+      quantity: item.quantity + 1 
+    }));
   }
 
   decreaseQuantity(item: CartItem) {
     if (item.quantity > 1) {
-      this.store.dispatch(updateQuantity({ productId: item.product.id, quantity: item.quantity - 1 }));
+      this.store.dispatch(updateQuantity({ 
+        productId: item.product.id, 
+        variant: item.product.variant,
+        quantity: item.quantity - 1 
+      }));
     }
   }
 
-  removeItem(productId: string) {
-    this.store.dispatch(removeFromCart({ productId }));
+  removeItem(productId: string, variant?: string) {
+    this.store.dispatch(removeFromCart({ productId, variant }));
   }
 
   clearAll() {

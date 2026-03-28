@@ -5,13 +5,13 @@
     <div class="flex items-center justify-center space-x-4 max-w-md mx-auto">
       <div class="flex flex-col items-center">
         <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all"
-             [ngClass]="currentStep >= 1 ? 'bg-black text-[#E1B20F]' : 'bg-gray-100 text-gray-400'">1</div>
+             [ngClass]="currentStep >= 1 ? 'bg-primary-500 text-white' : 'bg-gray-100 text-gray-400'">1</div>
         <span class="text-[10px] font-black uppercase tracking-widest mt-2" [ngClass]="currentStep >= 1 ? 'text-black' : 'text-gray-400'">Livraison</span>
       </div>
       <div class="w-12 h-px bg-gray-200 mt-[-18px]"></div>
       <div class="flex flex-col items-center">
         <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold transition-all"
-             [ngClass]="currentStep >= 2 ? 'bg-black text-[#E1B20F]' : 'bg-gray-100 text-gray-400'">2</div>
+             [ngClass]="currentStep >= 2 ? 'bg-primary-500 text-white' : 'bg-gray-100 text-gray-400'">2</div>
         <span class="text-[10px] font-black uppercase tracking-widest mt-2" [ngClass]="currentStep >= 2 ? 'text-black' : 'text-gray-400'">Paiement</span>
       </div>
       <div class="w-12 h-px bg-gray-200 mt-[-18px]"></div>
@@ -33,10 +33,10 @@
         
         <!-- Auth Status / Login Prompt -->
         <div class="mb-8 p-5 rounded-[2rem] border-2 transition-all"
-             [ngClass]="isLoggedIn ? 'bg-green-50 border-green-100' : 'bg-[#E1B20F]/5 border-[#E1B20F]/20'">
+             [ngClass]="isLoggedIn ? 'bg-green-50 border-green-100' : 'bg-primary-500/5 border-primary-500/20'">
           <div class="flex items-center gap-4">
             <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                 [ngClass]="isLoggedIn ? 'bg-green-500 text-white' : 'bg-black text-[#E1B20F]'">
+                 [ngClass]="isLoggedIn ? 'bg-green-500 text-white' : 'bg-primary-500 text-white'">
               <span *ngIf="isLoggedIn" class="text-xs font-bold">OK</span>
               <svg *ngIf="!isLoggedIn" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
             </div>
@@ -49,7 +49,7 @@
               </p>
             </div>
             <a *ngIf="!isLoggedIn" [routerLink]="['/auth/login']" [queryParams]="{returnUrl: '/checkout'}"
-               class="px-5 py-2.5 bg-black text-[#E1B20F] text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-800 transition-all shadow-sm">
+               class="px-5 py-2.5 bg-primary-500 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-gray-800 transition-all shadow-sm">
               Connexion
             </a>
           </div>
@@ -151,7 +151,7 @@
 
           <div class="pt-6">
             <button (click)="nextStep()" [disabled]="shippingForm.invalid"
-                    class="w-full md:w-auto px-10 py-4 bg-black text-[#E1B20F] font-black rounded-xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-lg shadow-black/10 disabled:opacity-30 disabled:cursor-not-allowed">
+                    class="w-full md:w-auto px-10 py-4 bg-primary-500 text-white font-black rounded-xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-lg shadow-black/10 disabled:opacity-30 disabled:cursor-not-allowed">
               Suivant : Paiement
             </button>
           </div>
@@ -167,7 +167,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
           <!-- Mobile Money -->
           <label class="relative flex flex-col items-center p-6 border-2 rounded-3xl cursor-pointer transition-all hover:bg-gray-50 text-center"
-                 [ngClass]="paymentMethod === 'om_momo' ? 'border-[#E1B20F] bg-[#E1B20F]/5 ring-4 ring-[#E1B20F]/10' : 'border-gray-200'">
+                 [ngClass]="paymentMethod === 'om_momo' ? 'border-primary-500 bg-primary-500/5 ring-4 ring-primary-500/10' : 'border-gray-200'">
             <input type="radio" name="payment" [(ngModel)]="paymentMethod" value="om_momo" class="sr-only">
             <div class="flex gap-2 mb-4 h-12 items-center justify-center">
               <img src="assets/design/om_logo.png" alt="Orange Money" class="h-10 object-contain rounded-lg">
@@ -176,14 +176,14 @@
             <p class="font-black text-black uppercase tracking-tight text-sm">Mobile Money</p>
             <p class="text-[10px] text-gray-500 font-medium mt-2 leading-tight">Orange Money & MTN MoMo.</p>
             <div class="mt-4 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all"
-                 [ngClass]="paymentMethod === 'om_momo' ? 'border-[#E1B20F] bg-[#E1B20F]' : 'border-gray-300'">
+                 [ngClass]="paymentMethod === 'om_momo' ? 'border-primary-500 bg-primary-500' : 'border-gray-300'">
               <svg *ngIf="paymentMethod === 'om_momo'" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
             </div>
           </label>
 
           <!-- Carte Bancaire -->
           <label class="relative flex flex-col items-center p-6 border-2 rounded-3xl cursor-pointer transition-all hover:bg-gray-50 text-center"
-                 [ngClass]="paymentMethod === 'card' ? 'border-[#E1B20F] bg-[#E1B20F]/5 ring-4 ring-[#E1B20F]/10' : 'border-gray-200'">
+                 [ngClass]="paymentMethod === 'card' ? 'border-primary-500 bg-primary-500/5 ring-4 ring-primary-500/10' : 'border-gray-200'">
             <input type="radio" name="payment" [(ngModel)]="paymentMethod" value="card" class="sr-only">
             <div class="flex gap-2 mb-4 h-12 items-center justify-center">
               <img src="assets/design/visa-master_logo.png" alt="Carte Bancaire" class="h-12 object-contain">
@@ -191,7 +191,7 @@
             <p class="font-black text-black uppercase tracking-tight text-sm">Carte Bancaire</p>
             <p class="text-[10px] text-gray-500 font-medium mt-2 leading-tight">Visa, Mastercard sécurisé par SSL.</p>
             <div class="mt-4 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all"
-                 [ngClass]="paymentMethod === 'card' ? 'border-[#E1B20F] bg-[#E1B20F]' : 'border-gray-300'">
+                 [ngClass]="paymentMethod === 'card' ? 'border-primary-500 bg-primary-500' : 'border-gray-300'">
               <svg *ngIf="paymentMethod === 'card'" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
             </div>
           </label>
@@ -249,7 +249,7 @@
             Retour
           </button>
           <button (click)="validateOrder()" [disabled]="isLoading"
-                  class="flex-1 px-12 py-5 bg-black text-[#E1B20F] font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl disabled:bg-gray-300">
+                  class="flex-1 px-12 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl disabled:bg-gray-300">
             {{ isLoading ? 'Traitement...' : paymentMethod === 'card' ? 'Payer par Carte Bancaire' : 'Payer avec ' + (momoProvider === 'orange' ? 'Orange Money' : 'MTN MoMo') }}
           </button>
         </div>
@@ -265,7 +265,7 @@
           Merci pour votre confiance. Votre commande est enregistrée et sera traitée par notre équipe sous peu.
         </p>
         <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <a routerLink="/products" class="px-10 py-5 bg-black text-[#E1B20F] font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl">
+          <a routerLink="/products" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl">
             Continuer mes achats
           </a>
           <a routerLink="/profile" class="px-10 py-5 bg-white text-black border-2 border-black font-black rounded-2xl uppercase tracking-widest hover:bg-gray-50 transition-all">

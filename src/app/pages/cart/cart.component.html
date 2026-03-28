@@ -5,7 +5,7 @@
       <p class="text-gray-500 mt-2 font-medium">Gérez vos articles avant de finaliser votre commande.</p>
     </div>
     <div *ngIf="(cartItems$ | async)?.length" class="text-right">
-      <span class="text-xs font-black uppercase tracking-widest text-[#E1B20F]">Récapitulatif</span>
+      <span class="text-xs font-black uppercase tracking-widest text-primary-500">Récapitulatif</span>
       <p class="text-xl font-bold text-black">{{ cartItemCount$ | async }} Articles</p>
     </div>
   </div>
@@ -27,10 +27,10 @@
           <div class="flex flex-1 flex-col justify-between">
             <div class="flex flex-col md:flex-row justify-between items-start gap-2 md:gap-4">
               <div class="min-w-0 flex-1">
-                <h3 class="text-base lg:text-lg font-black text-black group-hover:text-[#E1B20F] transition-colors truncate">
+                <h3 class="text-base lg:text-lg font-black text-black group-hover:text-primary-500 transition-colors truncate">
                   <a [routerLink]="['/products', item.product.id]">{{ item.product.name }}</a>
                 </h3>
-                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">Dreadlocks by CM²</p>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">Déco Intérieur</p>
                 
                 <!-- Variant details -->
                 <div *ngIf="item.product.variant" class="mt-2 flex flex-wrap gap-1.5">
@@ -58,7 +58,7 @@
               </div>
 
               <!-- Remove -->
-              <button (click)="removeItem(item.product.id)" 
+              <button (click)="removeItem(item.product.id, item.product.variant)" 
                       class="flex items-center gap-1.5 text-[10px] font-bold text-gray-400 hover:text-red-500 transition-colors uppercase tracking-widest group/del">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -75,7 +75,7 @@
     <aside class="mt-16 lg:mt-0 lg:col-span-4 lg:sticky lg:top-24">
       <div class="bg-black text-white rounded-[2rem] p-8 shadow-2xl relative overflow-hidden">
         <!-- Glow Effect -->
-        <div class="absolute -top-20 -right-20 w-40 h-40 bg-[#E1B20F] opacity-20 rounded-full blur-3xl"></div>
+        <div class="absolute -top-20 -right-20 w-40 h-40 bg-primary-500 opacity-20 rounded-full blur-3xl"></div>
         
         <h2 class="text-2xl font-black uppercase tracking-tight mb-8">Résumé</h2>
 
@@ -91,13 +91,13 @@
           
           <div class="pt-6 border-t border-white/10 flex items-center justify-between">
             <span class="text-lg font-black uppercase">Total</span>
-            <span class="text-3xl font-black text-[#E1B20F]">{{ (totalPrice$ | async)?.toLocaleString('fr-FR') }} FCFA</span>
+            <span class="text-3xl font-black text-primary-500">{{ (totalPrice$ | async)?.toLocaleString('fr-FR') }} FCFA</span>
           </div>
         </div>
 
         <div class="mt-10 space-y-4">
           <button routerLink="/checkout" 
-                  class="w-full bg-[#E1B20F] text-black font-black py-5 rounded-2xl text-lg uppercase tracking-widest hover:bg-white hover:scale-[1.02] transition-all shadow-lg active:scale-95 group">
+                  class="w-full bg-primary-500 text-black font-black py-5 rounded-2xl text-lg uppercase tracking-widest hover:bg-white hover:scale-[1.02] transition-all shadow-lg active:scale-95 group">
             Passer à la caisse
             <svg class="w-5 h-5 inline-block ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -134,7 +134,7 @@
       <h3 class="text-3xl font-black text-black uppercase tracking-tight mb-4">Votre panier est vide</h3>
       <p class="text-gray-500 mb-10 max-w-sm mx-auto font-medium">Il semblerait que vous n'ayez pas encore craqué pour nos magnifiques produits.</p>
       <a routerLink="/products" 
-         class="inline-flex items-center px-10 py-5 bg-black text-[#E1B20F] font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl hover:shadow-2xl active:scale-95">
+         class="inline-flex items-center px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl hover:shadow-2xl active:scale-95">
         Découvrir la boutique
       </a>
     </div>

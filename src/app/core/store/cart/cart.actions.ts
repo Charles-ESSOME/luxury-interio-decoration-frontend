@@ -7,12 +7,12 @@ export const addToCart = createAction(
 
 export const removeFromCart = createAction(
     '[Cart] Remove Item',
-    props<{ productId: string }>()
+    props<{ productId: string, variant?: string }>()
 );
 
 export const updateQuantity = createAction(
     '[Cart] Update Quantity',
-    props<{ productId: string, quantity: number }>()
+    props<{ productId: string, variant?: string, quantity: number }>()
 );
 
 export const clearCart = createAction(

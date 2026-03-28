@@ -1,4 +1,11 @@
 <!-- product-detail.component.html -->
+<div class="fixed inset-0 z-[100] flex justify-center items-center bg-black/60 backdrop-blur-sm p-4 sm:p-6 lg:p-10" (click)="doClose()">
+  <div class="bg-white w-full max-w-6xl h-full lg:max-h-[90vh] overflow-y-auto rounded-3xl relative shadow-2xl" (click)="$event.stopPropagation()">
+    
+    <!-- Close button -->
+    <button (click)="doClose()" class="absolute top-4 right-4 z-[110] bg-gray-100 hover:bg-gray-200 text-black p-2 rounded-full transition-colors shadow-sm">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
 
 <!-- Loading State -->
 <div *ngIf="isLoading" class="max-w-6xl mx-auto px-4 py-16 text-center">
@@ -16,10 +23,10 @@
   </div>
   <h2 class="text-2xl font-black text-black mb-4 uppercase tracking-tight">Produit introuvable</h2>
   <p class="text-gray-500 mb-8 max-w-md mx-auto">Le produit que vous recherchez n'existe pas ou a été retiré de notre catalogue.</p>
-  <a routerLink="/products" class="inline-flex items-center space-x-2 bg-black text-[#E1B20F] px-8 py-3.5 rounded-full font-bold uppercase tracking-widest hover:bg-gray-900 transition-all shadow-md hover:shadow-lg">
+  <button (click)="doClose()" class="inline-flex items-center space-x-2 bg-black text-[var(--tw-primary)] px-8 py-3.5 rounded-full font-bold uppercase tracking-widest hover:bg-gray-900 transition-all shadow-md hover:shadow-lg">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
     <span>Retour au catalogue</span>
-  </a>
+  </button>
 </div>
 
 <!-- Product Content -->
@@ -27,9 +34,7 @@
 
     <!-- Breadcrumbs -->
     <nav class="flex text-xs text-gray-400 font-semibold mb-8 uppercase tracking-wider">
-      <a routerLink="/" class="hover:text-black transition-colors">Accueil</a>
-      <span class="mx-2">/</span>
-      <a routerLink="/products" class="hover:text-black transition-colors">Catalogue</a>
+      <button (click)="doClose()" class="hover:text-black transition-colors">Catalogue</button>
       <span class="mx-2">/</span>
       <span class="text-black truncate max-w-[200px]">{{product.name}}</span>
     </nav>
@@ -46,7 +51,7 @@
                      [ngClass]="{'opacity-0 scale-95': isImageTransitioning, 'opacity-100 scale-100': !isImageTransitioning}">
                      
                 <!-- Badge Vedette -->
-                <span *ngIf="product.isFeatured" class="absolute top-4 left-4 bg-[#E1B20F] text-black text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md z-10">
+                <span *ngIf="product.isFeatured" class="absolute top-4 left-4 bg-[var(--tw-primary)] text-black text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md z-10">
                   Coup de Cœur
                 </span>
                 
@@ -61,12 +66,12 @@
 
             <!-- Mobile Title -->
             <div class="lg:hidden mb-6">
-                <p class="text-xs font-bold text-[#E1B20F] uppercase tracking-widest mb-1.5">Dreadlocks by CM²</p>
+                <p class="text-xs font-bold text-[var(--tw-primary)] uppercase tracking-widest mb-1.5">Déco Intérieur</p>
                 <h1 class="text-2xl font-black text-black leading-tight mb-2 tracking-tight">
                     {{product.name}}
                 </h1>
                 <div class="flex items-center space-x-2 mb-2">
-                    <div class="flex text-[#E1B20F] text-sm">
+                    <div class="flex text-[var(--tw-primary)] text-sm">
                         <ng-container *ngFor="let s of [1,2,3,4,5]">
                             <span [class.text-gray-200]="s > (product.averageRating || 0)">★</span>
                         </ng-container>
@@ -103,13 +108,13 @@
         <div class="w-full lg:w-[60%] flex flex-col pt-2 lg:pt-6 pl-0 lg:pl-10">
             <!-- Desktop Title -->
             <div class="hidden lg:block mb-8">
-                <p class="text-sm font-bold text-[#E1B20F] uppercase tracking-widest mb-2">Dreadlocks by CM²</p>
+                <p class="text-sm font-bold text-[var(--tw-primary)] uppercase tracking-widest mb-2">Déco Intérieur</p>
                 <h1 class="text-3xl xl:text-4xl font-black text-black leading-[1.1] mb-4 tracking-tight">
                     {{product.name}}
                 </h1>
                 
                 <div class="flex items-center space-x-3 mb-4">
-                    <div class="flex text-[#E1B20F] text-lg">
+                    <div class="flex text-[var(--tw-primary)] text-lg">
                         <ng-container *ngFor="let s of [1,2,3,4,5]">
                             <span [class.text-gray-200]="s > (product.averageRating || 0)">★</span>
                         </ng-container>
@@ -205,7 +210,7 @@
                     </button>
                     <!-- Commander -->
                     <button (click)="buyNow()" [disabled]="currentStock === 0"
-                            class="flex-[2] flex items-center justify-center py-4 px-6 rounded-xl font-bold bg-black text-[#E1B20F] hover:bg-gray-900 transition-all shadow-md disabled:hidden">
+                            class="flex-[2] flex items-center justify-center py-4 px-6 rounded-xl font-bold bg-black text-white hover:bg-gray-900 transition-all shadow-md disabled:hidden">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         Commander
                     </button>
@@ -239,12 +244,12 @@
             <div class="lg:col-span-2 space-y-8">
                 <div>
                    <h2 class="text-2xl font-black text-black uppercase tracking-tight mb-6 flex items-center">
-                     <svg class="w-6 h-6 mr-2 text-[#E1B20F]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                     <svg class="w-6 h-6 mr-2 text-[var(--tw-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                      À propos du produit
                    </h2>
                    <div class="prose prose-sm max-w-none text-gray-600 leading-loose">
                        <p>{{product.description}}</p>
-                       <p class="mt-4">Tous nos produits sont sélectionnés et testés avec le plus grand soin par l'équipe CM² pour garantir la meilleure expérience à vos locks.</p>
+                       <p class="mt-4">Tous nos produits sont sélectionnés et testés avec le plus grand soin par l'équipe Déco Intérieur pour garantir la meilleure expérience à votre intérieur.</p>
                    </div>
                 </div>
                 
@@ -314,9 +319,9 @@
             <div class="lg:col-span-1 space-y-8">
                 <!-- Score global -->
                 <div class="bg-black text-white rounded-2xl p-8 flex flex-col items-center justify-center shadow-lg relative overflow-hidden">
-                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#E1B20F] opacity-20 rounded-full blur-2xl"></div>
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-[var(--tw-primary)] opacity-20 rounded-full blur-2xl"></div>
                     <span class="text-6xl font-black leading-none tracking-tighter">{{product.averageRating | number:'1.1-1'}}</span>
-                    <div class="flex text-[#E1B20F] text-lg mt-3 mb-1">
+                    <div class="flex text-[var(--tw-primary)] text-lg mt-3 mb-1">
                         <ng-container *ngFor="let s of [1,2,3,4,5]">
                             <span [class.text-white]="s > (product.averageRating || 0)" [class.opacity-30]="s > (product.averageRating || 0)">★</span>
                         </ng-container>
@@ -329,7 +334,7 @@
                     <h3 class="text-sm font-black text-black uppercase tracking-widest mb-4">Laisser un avis</h3>
 
                     <div *ngIf="!isLoggedIn" class="text-xs text-gray-600 bg-white border border-gray-200 p-4 rounded-xl text-center">
-                        Veuillez <a routerLink="/auth/login" class="text-black font-bold border-b border-black pb-0.5 hover:text-[#E1B20F] transition-colors">vous connecter</a> pour donner votre avis.
+                        Veuillez <a routerLink="/auth/login" class="text-black font-bold border-b border-black pb-0.5 hover:text-[var(--tw-primary)] transition-colors">vous connecter</a> pour donner votre avis.
                     </div>
 
                     <form *ngIf="isLoggedIn" (ngSubmit)="submitReview()" #form="ngForm">
@@ -338,7 +343,7 @@
                             <span class="text-[10px] uppercase font-bold text-gray-400 mb-2">Votre note</span>
                             <div class="flex space-x-1 lg:space-x-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100">
                                 <button type="button" *ngFor="let star of [1,2,3,4,5]" (click)="setRating(star)"
-                                    [class.text-[#E1B20F]]="star <= reviewForm.rating"
+                                    [class.text-[var(--tw-primary)]]="star <= reviewForm.rating"
                                     [class.text-gray-200]="star > reviewForm.rating"
                                     class="text-2xl transition-all duration-300 hover:scale-110 focus:outline-none">★</button>
                             </div>
@@ -356,7 +361,7 @@
                         </div>
 
                         <button type="submit" [disabled]="!form.valid || isSubmittingReview || reviewForm.rating === 0"
-                                class="w-full bg-black text-[#E1B20F] font-bold py-3.5 rounded-xl text-sm uppercase tracking-widest hover:bg-gray-900 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+                                class="w-full bg-black text-[var(--tw-primary)] font-bold py-3.5 rounded-xl text-sm uppercase tracking-widest hover:bg-gray-900 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
                             {{ isSubmittingReview ? 'Envoi...' : 'Publier' }}
                         </button>
                     </form>
@@ -380,7 +385,7 @@
                     <div *ngFor="let rev of reviews" class="bg-white border border-gray-100 shadow-sm p-6 rounded-2xl transition-all hover:shadow-md">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center space-x-3">
-                                <div class="w-10 h-10 rounded-full bg-black text-[#E1B20F] flex items-center justify-center font-bold text-sm shadow-inner uppercase">
+                                <div class="w-10 h-10 rounded-full bg-black text-[var(--tw-primary)] flex items-center justify-center font-bold text-sm shadow-inner uppercase">
                                     {{rev?.userId?.profile?.firstName?.charAt(0) || '?'}}
                                 </div>
                                 <div>
@@ -389,7 +394,7 @@
                                 </div>
                             </div>
                             <!-- Stars -->
-                            <div class="flex text-[#E1B20F] text-sm bg-[#E1B20F]/10 px-2 py-1 rounded-lg">
+                            <div class="flex text-[var(--tw-primary)] text-sm bg-[var(--tw-primary)]/10 px-2 py-1 rounded-lg">
                                 <ng-container *ngFor="let s of [1,2,3,4,5]">
                                     <span [class.text-gray-300]="s > rev.rating">★</span>
                                 </ng-container>
@@ -402,11 +407,14 @@
                     
                     <!-- Pagination mock -->
                     <div *ngIf="reviewsTotal > reviews.length" class="text-center pt-4 border-t border-gray-100">
-                      <button class="text-sm font-bold text-black hover:text-[#E1B20F] underline transition-colors">Voir plus d'avis</button>
+                      <button class="text-sm font-bold text-black hover:text-[var(--tw-primary)] underline transition-colors">Voir plus d'avis</button>
                     </div>
                 </div>
             </div>
 
         </div>
     </div>
+</div>
+
+  </div>
 </div>
