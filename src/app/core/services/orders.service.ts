@@ -20,6 +20,7 @@ export interface ShippingAddress {
     country: string;
     zip?: string;
     phone: string;
+    email: string;
 }
 
 export interface CreateOrderDto {
@@ -32,6 +33,8 @@ export interface CreateOrderDto {
     paymentMethod: string;
     couponCode?: string;
     notes?: string;
+    referralCode?: string;
+    creditToUse?: number;
 }
 
 export interface Order {
@@ -49,6 +52,8 @@ export interface Order {
     isPaid: boolean;
     trackingNumber?: string;
     couponCode?: string;
+    creditUsed?: number;
+    referralCode?: string;
     notes?: string;
     createdAt: string;
     updatedAt: string;

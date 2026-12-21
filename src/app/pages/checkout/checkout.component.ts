@@ -11,6 +11,7 @@ import { clearCart } from '../../core/store/cart/cart.actions';
 import { OrdersService, CreateOrderDto } from '../../core/services/orders.service';
 import { PaymentsService } from '../../core/services/payments.service';
 import { AuthService } from '../../core/services/auth.service';
+import { ReferralsService, ReferralCodeCheck } from '../../core/services/referrals.service';
 import { environment } from '../../../environments/environment';
 
 declare var FlutterwaveCheckout: any;
@@ -56,6 +57,23 @@ export class CheckoutComponent implements OnInit {
     notes: ['']
   });
 
+  // Parrainage et avoir
+  referralCode = '';
+  referralCheck: ReferralCodeCheck | null = null;
+  isCheckingReferral = false;
+  creditBalance = 0;
+  useCredit = false;
+  cartTotal = 0;
+
+  /** Avoir réellement déduit : plafonné au solde et au total (le serveur recalcule). */
+  get creditApplied(): number {
+    return this.useCredit ? Math.max(0, Math.min(this.creditBalance, this.cartTotal)) : 0;
+  }
+
+  get payable(): number {
+    return this.cartTotal - this.creditApplied;
+  }
+
   paymentMethod = 'om_momo'; // 'om_momo' | 'card'
   momoProvider = 'orange'; // 'orange' | 'mtn'
 
@@ -66,6 +84,7 @@ export class CheckoutComponent implements OnInit {
     private ordersService: OrdersService,
     private paymentsService: PaymentsService,
     private authService: AuthService,
+    private referralsService: ReferralsService,
     private router: Router
   ) {
     this.cartItems$ = this.store.select(selectCartItems);
@@ -95,7 +114,48 @@ export class CheckoutComponent implements OnInit {
       });
     }
 
+    this.totalPrice$.pipe(take(1)).subscribe(total => (this.cartTotal = total));
+
+    // Code de parrainage mémorisé (lien ?ref=) : on le vérifie tout de suite.
+    const stored = this.referralsService.storedCode();
+    if (stored) {
+      this.referralCode = stored;
+      this.checkReferralCode();
+    }
+
+    // Solde d'avoir du client connecté.
+    if (this.isLoggedIn) {
+      this.referralsService.getMySpace().subscribe({
+        next: (space) => (this.creditBalance = space.creditBalance || 0),
+        error: () => (this.creditBalance = 0)
+      });
+    }
+
     this.fetchCountries();
+  }
+
+  checkReferralCode() {
+    const code = this.referralCode.trim();
+    this.referralCheck = null;
+    if (!code) return;
+    this.isCheckingReferral = true;
+    this.referralsService.validate(code).subscribe({
+      next: (res) => {
+        this.referralCheck = res;
+        this.isCheckingReferral = false;
+        if (res.valid) this.referralsService.store(code);
+      },
+      error: () => {
+        this.referralCheck = { valid: false, message: 'Vérification impossible pour le moment. Votre commande reste possible.' };
+        this.isCheckingReferral = false;
+      }
+    });
+  }
+
+  clearReferralCode() {
+    this.referralCode = '';
+    this.referralCheck = null;
+    this.referralsService.clearStored();
   }
 
   fetchCountries() {
@@ -200,19 +260,36 @@ export class CheckoutComponent implements OnInit {
             city: this.shippingForm.value.city!,
             country: this.shippingForm.value.country!,
             zip: this.shippingForm.value.zip || '',
-            phone: this.shippingForm.value.phone!
+            phone: this.shippingForm.value.phone!,
+            email: this.shippingForm.value.email!
           },
           subtotal: total,
           shippingFee: 0,
           discount: 0,
           totalAmount: total,
           paymentMethod: this.paymentMethod,
-          notes: this.shippingForm.value.notes || undefined
+          notes: this.shippingForm.value.notes || undefined,
+          referralCode: this.referralCheck?.valid ? this.referralCode.trim() : undefined,
+          creditToUse: this.creditApplied || undefined
         };
 
         // Step 1: Create the order in our backend
         this.ordersService.create(orderData).subscribe({
           next: (order) => {
+            this.referralsService.clearStored();
+
+            // Le serveur recalcule le montant : on se fie à order.totalAmount.
+            const amountToPay = order.totalAmount;
+
+            // Commande entièrement réglée avec l'avoir : pas de paiement en ligne.
+            if (amountToPay <= 0) {
+              this.store.dispatch(clearCart());
+              this.isLoading = false;
+              this.currentStep = 3;
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              return;
+            }
+
             // Step 2: Open Flutterwave Inline Modal
             // Map payment method to Flutterwave payment_options
             const paymentOptions = this.paymentMethod === 'om_momo' ? 'mobilemoneyxaf' : 'card';
@@ -222,7 +299,7 @@ export class CheckoutComponent implements OnInit {
             FlutterwaveCheckout({
               public_key: environment?.flutterwavePublicKey,
               tx_ref: txRef,
-              amount: total,
+              amount: amountToPay,
               currency: 'XAF',
               payment_options: paymentOptions,
               meta: {

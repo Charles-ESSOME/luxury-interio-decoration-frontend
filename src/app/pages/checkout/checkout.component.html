@@ -239,6 +239,35 @@
            </div>
         </div>
 
+        <!-- Parrainage & avoir -->
+        <div class="mb-10 p-6 bg-gray-50 rounded-[2rem] border border-gray-200">
+          <h3 class="text-sm font-black uppercase tracking-widest text-black mb-4">Code de parrainage</h3>
+          <div class="flex gap-3">
+            <input type="text" [(ngModel)]="referralCode" (keyup.enter)="checkReferralCode()" placeholder="Ex : MARIE-7K2P"
+                   class="flex-1 px-4 py-3 rounded-xl border border-gray-200 bg-white font-mono uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-primary-500">
+            <button type="button" (click)="checkReferralCode()" [disabled]="!referralCode.trim() || isCheckingReferral"
+                    class="px-6 py-3 bg-black text-white font-black rounded-xl uppercase text-xs tracking-widest disabled:bg-gray-300">
+              {{ isCheckingReferral ? '...' : 'Appliquer' }}
+            </button>
+            <button *ngIf="referralCode" type="button" (click)="clearReferralCode()" aria-label="Retirer le code"
+                    class="px-4 py-3 border border-gray-200 rounded-xl font-black">×</button>
+          </div>
+          <p *ngIf="referralCheck?.valid" class="mt-3 text-sm font-bold text-green-600">
+            Code accepté{{ referralCheck?.referrerFirstName ? ' : vous êtes parrainé(e) par ' + referralCheck?.referrerFirstName : '' }}.
+          </p>
+          <p *ngIf="referralCheck && !referralCheck.valid" class="mt-3 text-sm font-bold text-red-600">
+            {{ referralCheck.message }}
+          </p>
+
+          <label *ngIf="creditBalance > 0" class="mt-6 flex items-center gap-3 cursor-pointer p-4 bg-white rounded-xl border border-gray-200">
+            <input type="checkbox" [(ngModel)]="useCredit" class="w-5 h-5 accent-black">
+            <span class="text-sm font-bold text-black">
+              Utiliser mon avoir de parrainage
+              <span class="text-gray-500 font-medium">({{ creditBalance.toLocaleString('fr-FR') }} FCFA disponibles)</span>
+            </span>
+          </label>
+        </div>
+
         <div *ngIf="orderError" class="mb-6 p-4 bg-red-50 text-red-600 rounded-xl text-sm font-bold flex items-center gap-2">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
           {{orderError}}
@@ -250,7 +279,7 @@
           </button>
           <button (click)="validateOrder()" [disabled]="isLoading"
                   class="flex-1 px-12 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl disabled:bg-gray-300">
-            {{ isLoading ? 'Traitement...' : paymentMethod === 'card' ? 'Payer par Carte Bancaire' : 'Payer avec ' + (momoProvider === 'orange' ? 'Orange Money' : 'MTN MoMo') }}
+            {{ isLoading ? 'Traitement...' : payable <= 0 ? 'Valider ma commande' : paymentMethod === 'card' ? 'Payer par Carte Bancaire' : 'Payer avec ' + (momoProvider === 'orange' ? 'Orange Money' : 'MTN MoMo') }}
           </button>
         </div>
       </div>
@@ -307,9 +336,13 @@
              <span>Livraison</span>
              <span class="text-green-600 font-black uppercase tracking-widest">Gratuit</span>
            </div>
+           <div *ngIf="creditApplied > 0" class="flex justify-between text-sm text-gray-500 font-medium">
+             <span>Avoir parrainage</span>
+             <span class="text-green-600 font-bold">- {{ creditApplied.toLocaleString('fr-FR') }} FCFA</span>
+           </div>
            <div class="pt-6 mt-4 border-t border-black flex justify-between items-end">
              <span class="text-lg font-black uppercase tracking-tight">Total</span>
-             <span class="text-2xl font-black text-black tracking-tight">{{ (totalPrice$ | async)?.toLocaleString('fr-FR') }} FCFA</span>
+             <span class="text-2xl font-black text-black tracking-tight">{{ payable.toLocaleString('fr-FR') }} FCFA</span>
            </div>
         </div>
 
