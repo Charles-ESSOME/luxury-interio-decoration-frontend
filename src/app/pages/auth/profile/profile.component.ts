@@ -5,6 +5,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService, UserProfile } from '../../../core/services/auth.service';
 import { OrdersService, Order } from '../../../core/services/orders.service';
 import { BookingsService } from '../../../core/services/bookings.service';
+import { ReferralsService, ReferralSpace } from '../../../core/services/referrals.service';
 import { ToastService } from '../../../core/services/toast.service';
 import Swal from 'sweetalert2';
 
@@ -32,6 +33,20 @@ export class ProfileComponent implements OnInit {
 
   isEditingProfile = false;
 
+  // Parrainage
+  referral: ReferralSpace | null = null;
+  isLoadingReferral = false;
+  referralError = '';
+  linkCopied = false;
+  readonly referralStatusLabel: Record<string, string> = { pending: 'En attente', validated: 'Validé', cancelled: 'Annulé' };
+  readonly creditTypeLabel: Record<string, string> = {
+    referral_bonus: 'Bonus de parrainage',
+    referral_reversal: 'Bonus repris',
+    order_payment: 'Utilisé sur une commande',
+    order_refund: 'Avoir restitué',
+    admin_adjustment: 'Ajustement'
+  };
+
   countries = [
     { code: '+237', flag: '🇨🇲', name: 'Cameroun' },
     { code: '+33', flag: '🇫🇷', name: 'France' },
@@ -57,6 +72,7 @@ export class ProfileComponent implements OnInit {
     private authService: AuthService,
     private ordersService: OrdersService,
     private bookingsService: BookingsService,
+    private referralsService: ReferralsService,
     private toastService: ToastService,
     private fb: FormBuilder,
     private router: Router
@@ -140,6 +156,41 @@ export class ProfileComponent implements OnInit {
 
   setTab(tabName: string) {
     this.currentTab = tabName;
+    if (tabName === 'parrainage' && !this.referral) this.loadReferral();
+  }
+
+  loadReferral() {
+    this.isLoadingReferral = true;
+    this.referralError = '';
+    this.referralsService.getMySpace().subscribe({
+      next: (space) => { this.referral = space; this.isLoadingReferral = false; },
+      error: () => {
+        this.referralError = 'Impossible de charger votre espace parrainage.';
+        this.isLoadingReferral = false;
+      }
+    });
+  }
+
+  get referralLink(): string {
+    return this.referral ? this.referralsService.shareLink(this.referral.code) : '';
+  }
+
+  copyReferral(text: string) {
+    navigator.clipboard?.writeText(text).then(() => {
+      this.linkCopied = true;
+      setTimeout(() => (this.linkCopied = false), 2000);
+    });
+  }
+
+  get whatsappShareUrl(): string {
+    const text = `Découvre cette boutique de décoration d'intérieur haut de gamme. Avec mon lien tu es parrainé(e) : ${this.referralLink}`;
+    return `https://wa.me/?text=${encodeURIComponent(text)}`;
+  }
+
+  get mailShareUrl(): string {
+    const subject = encodeURIComponent('Une invitation pour toi');
+    const body = encodeURIComponent(`Je te recommande cette boutique de décoration d'intérieur. Passe ta commande avec mon lien : ${this.referralLink}`);
+    return `mailto:?subject=${subject}&body=${body}`;
   }
 
   loadProfile() {

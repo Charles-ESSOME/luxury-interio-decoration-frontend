@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
+import { ReferralsService } from '../../../core/services/referrals.service';
 
 @Component({
   selector: 'app-register',
@@ -41,6 +42,7 @@ export class RegisterComponent {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
+    private referralsService: ReferralsService,
     private router: Router
   ) { }
 
@@ -55,9 +57,11 @@ export class RegisterComponent {
         password: password!,
         firstName: firstName!,
         lastName: lastName!,
-        phone: `${countryCode}${phone}`
+        phone: `${countryCode}${phone}`,
+        referralCode: this.referralsService.storedCode() || undefined
       }).subscribe({
         next: () => {
+          this.referralsService.clearStored();
           this.isLoading = false;
           this.router.navigate(['/profile']);
         },

@@ -42,6 +42,11 @@
                 class="w-full text-left px-5 py-3 rounded-[10px] text-sm font-bold transition-colors">
           Mes Consultations Déco
         </button>
+        <button [ngClass]="currentTab === 'parrainage' ? 'bg-primary-500 text-black shadow-sm' : 'text-gray-600 hover:bg-gray-50'" 
+                (click)="setTab('parrainage')"
+                class="w-full text-left px-5 py-3 rounded-[10px] text-sm font-bold transition-colors">
+          Parrainage
+        </button>
         <button [ngClass]="currentTab === 'profil' ? 'bg-primary-500 text-black shadow-sm' : 'text-gray-600 hover:bg-gray-50'" 
                 (click)="setTab('profil')"
                 class="w-full text-left px-5 py-3 rounded-[10px] text-sm font-bold transition-colors">
@@ -184,6 +189,94 @@
             </div>
 
           </div>
+        </div>
+
+        <!-- Tab: Parrainage -->
+        <div *ngIf="currentTab === 'parrainage'" class="animate-fade-in">
+          <h2 class="text-2xl font-black text-black mb-2">Parrainage</h2>
+          <p class="text-gray-500 mb-8">Partagez votre code : à chaque commande livrée d'un filleul, vous gagnez un avoir utilisable sur vos achats.</p>
+
+          <div *ngIf="isLoadingReferral" class="py-10 text-center text-gray-400">Chargement…</div>
+          <div *ngIf="referralError" class="p-4 bg-red-50 text-red-600 rounded-xl text-sm font-bold">{{ referralError }}</div>
+
+          <ng-container *ngIf="referral">
+            <p *ngIf="!referral.settings.enabled" class="mb-6 p-4 bg-yellow-50 text-yellow-700 rounded-xl text-sm font-bold">
+              Le programme de parrainage est momentanément suspendu.
+            </p>
+
+            <div class="p-6 bg-gray-50 rounded-2xl border border-gray-200 mb-8">
+              <p class="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">Votre code</p>
+              <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="font-mono text-2xl font-black tracking-wider">{{ referral.code }}</span>
+                <button type="button" (click)="copyReferral(referral.code)" class="px-4 py-2 bg-black text-white rounded-lg text-xs font-black uppercase tracking-widest">Copier le code</button>
+              </div>
+              <p class="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">Votre lien</p>
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="text-sm text-gray-600 break-all">{{ referralLink }}</span>
+                <button type="button" (click)="copyReferral(referralLink)" class="px-4 py-2 bg-primary-500 text-black rounded-lg text-xs font-black uppercase tracking-widest">
+                  {{ linkCopied ? 'Copié !' : 'Copier le lien' }}
+                </button>
+                <a [href]="whatsappShareUrl" target="_blank" rel="noopener" class="px-4 py-2 border-2 border-black rounded-lg text-xs font-black uppercase tracking-widest">WhatsApp</a>
+                <a [href]="mailShareUrl" class="px-4 py-2 border-2 border-black rounded-lg text-xs font-black uppercase tracking-widest">E-mail</a>
+              </div>
+              <p *ngIf="!referral.active" class="mt-4 text-sm font-bold text-red-600">Votre code est désactivé. Contactez-nous pour plus d'informations.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+              <div class="p-4 rounded-2xl border border-gray-100 bg-white shadow-sm">
+                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Mon avoir</p>
+                <p class="text-xl font-black mt-1">{{ referral.creditBalance.toLocaleString('fr-FR') }} FCFA</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-gray-100 bg-white shadow-sm">
+                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">En attente</p>
+                <p class="text-xl font-black mt-1 text-yellow-600">{{ referral.totals.pending.toLocaleString('fr-FR') }} FCFA</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-gray-100 bg-white shadow-sm">
+                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Déjà gagné</p>
+                <p class="text-xl font-black mt-1 text-green-600">{{ referral.totals.validated.toLocaleString('fr-FR') }} FCFA</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-gray-100 bg-white shadow-sm">
+                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">Filleuls</p>
+                <p class="text-xl font-black mt-1">{{ referral.totals.referees }}</p>
+              </div>
+            </div>
+
+            <h3 class="text-lg font-black mb-3">Mes filleuls</h3>
+            <p *ngIf="!referral.referrals.length" class="text-gray-400 mb-10">Aucune commande parrainée pour l'instant. Partagez votre lien pour commencer.</p>
+            <div *ngIf="referral.referrals.length" class="overflow-x-auto mb-10">
+              <table class="w-full text-left text-sm">
+                <thead class="text-xs uppercase tracking-widest text-gray-400">
+                  <tr><th class="py-2">Date</th><th>Filleul</th><th class="text-right">Commande</th><th class="text-right">Mon bonus</th><th class="text-right">Statut</th></tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  <tr *ngFor="let r of referral.referrals">
+                    <td class="py-3">{{ r.date | date:'dd/MM/yyyy' }}</td>
+                    <td class="font-bold">{{ r.refereeName }}</td>
+                    <td class="text-right">{{ r.orderAmount.toLocaleString('fr-FR') }} FCFA</td>
+                    <td class="text-right font-bold">{{ r.bonusAmount.toLocaleString('fr-FR') }} FCFA</td>
+                    <td class="text-right">{{ referralStatusLabel[r.status] }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="text-lg font-black mb-3">Mouvements de mon avoir</h3>
+            <p *ngIf="!referral.transactions.length" class="text-gray-400">Aucun mouvement.</p>
+            <div *ngIf="referral.transactions.length" class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <tbody class="divide-y divide-gray-100">
+                  <tr *ngFor="let t of referral.transactions">
+                    <td class="py-3">{{ t.date | date:'dd/MM/yyyy' }}</td>
+                    <td>{{ creditTypeLabel[t.type] || t.type }}</td>
+                    <td class="text-right font-bold" [class.text-green-600]="t.amount > 0" [class.text-red-600]="t.amount < 0">
+                      {{ t.amount > 0 ? '+' : '' }}{{ t.amount.toLocaleString('fr-FR') }} FCFA
+                    </td>
+                    <td class="text-right text-gray-400">Solde {{ t.balanceAfter.toLocaleString('fr-FR') }} FCFA</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </ng-container>
         </div>
 
         <!-- Tab: Informations Personnelles -->

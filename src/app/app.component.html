@@ -3,6 +3,12 @@
 
   <!-- pt-16 lg:pt-20 accounts for the fixed header height -->
   <main class="flex-grow pt-16 lg:pt-20">
+    <div *ngIf="referralBannerOpen" class="bg-primary-500 text-black text-sm font-bold px-4 py-2 flex items-center justify-center gap-3">
+      <span>
+        Invitation de parrainage{{ referrerName ? ' de ' + referrerName : '' }} enregistrée : elle sera appliquée à votre commande.
+      </span>
+      <button type="button" (click)="referralBannerOpen = false" aria-label="Fermer" class="font-black">×</button>
+    </div>
     <router-outlet></router-outlet>
   </main>
 

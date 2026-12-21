@@ -62,6 +62,7 @@ export class AuthService {
         firstName: string;
         lastName: string;
         phone?: string;
+        referralCode?: string;
     }): Observable<AuthTokens> {
         return this.http.post<AuthTokens>(`${this.apiUrl}/register`, data).pipe(
             tap(res => this.handleAuth(res))
