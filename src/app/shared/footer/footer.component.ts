@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { CategoriesService, Category } from '../../core/services/categories.service';
 
 @Component({
   selector: 'app-footer',
@@ -26,11 +27,8 @@ import { RouterModule } from '@angular/router';
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-gold-400" style="font-family: 'Montserrat', sans-serif;">Catégories</h3>
             <ul class="space-y-2">
-              <li><a routerLink="/products" class="footer-link">Tableaux Décoratifs</a></li>
-              <li><a routerLink="/products" class="footer-link">Miroirs</a></li>
-              <li><a routerLink="/products" class="footer-link">Horloges Murales</a></li>
-              <li><a routerLink="/products" class="footer-link">Accessoires Déco</a></li>
-              <li><a routerLink="/products" class="footer-link">Décoration Murale</a></li>
+              <li *ngFor="let cat of categories"><a [routerLink]="['/categories', cat.slug]" class="footer-link">{{ cat.name }}</a></li>
+              <li><a routerLink="/products" class="footer-link">Toutes les catégories</a></li>
             </ul>
           </div>
 
@@ -74,4 +72,16 @@ import { RouterModule } from '@angular/router';
     }
   `]
 })
-export class FooterComponent { }
+export class FooterComponent implements OnInit {
+  private readonly maxCategories = 6;
+  categories: Category[] = [];
+
+  constructor(private categoriesService: CategoriesService) {}
+
+  ngOnInit() {
+    this.categoriesService.getAll().subscribe({
+      next: (cats) => { this.categories = cats.filter(c => c.isActive !== false).slice(0, this.maxCategories); },
+      error: () => { /* le lien vers tout le catalogue reste affiché */ }
+    });
+  }
+}

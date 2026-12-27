@@ -6,6 +6,8 @@ import { Store } from '@ngrx/store';
 import { addToCart } from '../../../core/store/cart/cart.actions';
 import { ProductsService, Product, PaginatedProducts } from '../../../core/services/products.service';
 import { CategoriesService, Category } from '../../../core/services/categories.service';
+import { SeoService } from '../../../core/services/seo.service';
+import { breadcrumbLd } from '../../../core/services/structured-data';
 import { ToastService } from '../../../core/services/toast.service';
 import { ProductDetailComponent } from '../product-detail/product-detail.component';
 
@@ -27,7 +29,8 @@ export class ProductListComponent implements OnInit {
   totalPages = 1;
   totalProducts = 0;
   searchQuery = '';
-  selectedCategory = '';
+  /** Catégorie de l'adresse /categories/:category ; null sur /products. */
+  category: Category | null = null;
   selectedSort = 'createdAt';
 
   // Advanced filters
@@ -51,37 +54,93 @@ export class ProductListComponent implements OnInit {
     private categoriesService: CategoriesService,
     private toast: ToastService,
     private route: ActivatedRoute,
-    private location: Location
+    private location: Location,
+    private seo: SeoService
   ) {}
 
   ngOnInit() {
-    this.loadCategories();
-    this.loadProducts();
-
     this.route.paramMap.subscribe(params => {
-      const slug = params.get('slug');
-      if (slug) {
-        this.selectedProductSlug = slug;
-      }
+      const page = Number(this.route.snapshot.queryParamMap.get('page'));
+      this.currentPage = Number.isInteger(page) && page > 1 ? page : 1;
+      this.selectedProductSlug = params.get('slug');
+      this.category = null;
+      this.loadCategories(params.get('category'));
     });
   }
 
   openProduct(slug: string, event?: Event) {
-    if (event) event.preventDefault();
+    if (event) {
+      // Ctrl/Cmd/Maj + clic : le navigateur ouvre le lien dans un nouvel onglet.
+      if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey || event.shiftKey)) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }
     this.selectedProductSlug = slug;
     this.location.go(`/products/${slug}`);
   }
 
   closeProductModal() {
     this.selectedProductSlug = null;
-    this.location.go('/products');
+    this.location.go(this.pageLink(this.currentPage));
+    this.updateSeo();
   }
 
+  get listPath(): string {
+    return this.category ? `/categories/${this.category.slug}` : '/products';
+  }
 
-  loadCategories() {
+  pageLink(page: number): string {
+    return page > 1 ? `${this.listPath}?page=${page}` : this.listPath;
+  }
+
+  /** La fiche produit ouverte par-dessus la liste gère son propre SEO. */
+  private updateSeo() {
+    if (this.selectedProductSlug) return;
+    const page = this.currentPage > 1 ? ` (page ${this.currentPage})` : '';
+    const name = this.category?.name;
+    this.seo.setPage({
+      title: name ? `${name} : achat en ligne à Douala${page}` : `Catalogue de décoration d'intérieur${page}`,
+      description: this.category?.description
+        || (name
+          ? `${name} : découvrez la sélection LUNÉA et commandez en ligne. Boutique de décoration d'intérieur à Douala, livraison au Cameroun.`
+          : 'Tout le catalogue LUNÉA : tableaux, miroirs, horloges murales et accessoires de décoration. Commande en ligne et livraison au Cameroun.'),
+      path: this.pageLink(this.currentPage),
+      image: this.category?.image,
+      jsonLd: [
+        breadcrumbLd([
+          { name: 'Accueil', path: '/' },
+          { name: 'Catalogue', path: '/products' },
+          ...(name ? [{ name, path: this.listPath }] : []),
+        ]),
+      ],
+    });
+  }
+
+  /** Charge les catégories, puis les produits de celle demandée dans l'adresse (toutes sinon). */
+  private loadCategories(categorySlug: string | null) {
+    if (!categorySlug) {
+      this.updateSeo();
+      this.loadProducts();
+    }
     this.categoriesService.getAll().subscribe({
-      next: (cats) => { this.categories = cats; },
-      error: () => {}
+      next: (cats) => {
+        this.categories = cats.filter(c => c.isActive !== false);
+        if (!categorySlug) return;
+        this.category = this.categories.find(c => c.slug === categorySlug) ?? null;
+        if (this.category) {
+          this.updateSeo();
+          this.loadProducts();
+        } else {
+          this.isLoading = false;
+          this.seo.setNotFound('Catégorie introuvable', `/categories/${categorySlug}`);
+        }
+      },
+      error: () => {
+        if (!categorySlug) return;
+        this.isLoading = false;
+        this.hasError = true;
+        this.seo.setUnavailable();
+      }
     });
   }
 
@@ -91,7 +150,7 @@ export class ProductListComponent implements OnInit {
     this.productsService.getAll({
       page: this.currentPage,
       limit: this.pageSize,
-      category: this.selectedCategory || undefined,
+      category: this.category?._id,
       search: this.searchQuery || undefined,
       sort: this.selectedSort,
       isActive: true,
@@ -106,18 +165,13 @@ export class ProductListComponent implements OnInit {
       error: () => {
         this.isLoading = false;
         this.hasError = true;
+        this.seo.setUnavailable();
       }
     });
   }
 
   onSearch(query: string) {
     this.searchQuery = query;
-    this.currentPage = 1;
-    this.loadProducts();
-  }
-
-  onCategoryChange(catId: string) {
-    this.selectedCategory = catId;
     this.currentPage = 1;
     this.loadProducts();
   }
@@ -147,7 +201,6 @@ export class ProductListComponent implements OnInit {
   }
 
   resetFilters() {
-    this.selectedCategory = '';
     this.selectedStyle = '';
     this.selectedMaterial = '';
     this.selectedColor = '';
@@ -156,9 +209,12 @@ export class ProductListComponent implements OnInit {
     this.loadProducts();
   }
 
-  goToPage(page: number) {
+  goToPage(page: number, event?: Event) {
+    event?.preventDefault();
     if (page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
+      this.location.go(this.pageLink(page));
+      this.updateSeo();
       this.loadProducts();
       window.scrollTo(0, 0);
     }

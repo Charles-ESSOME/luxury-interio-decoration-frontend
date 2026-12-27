@@ -7,7 +7,8 @@ import { ProductsService } from '../../../core/services/products.service';
     standalone: true,
     imports: [CommonModule],
     template: `
-    <section class="max-w-6xl mx-auto px-4 lg:px-8 py-12">
+    <!-- Masquée tant qu'aucun client n'a laissé d'avis -->
+    <section *ngIf="isLoading || totalReviews > 0" class="max-w-6xl mx-auto px-4 lg:px-8 py-12">
       <!-- Loading Skeleton -->
       <div *ngIf="isLoading" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-10 animate-pulse">
         <div class="flex flex-col md:flex-row items-center md:items-start gap-8">
@@ -94,9 +95,6 @@ export class ReviewsSectionComponent implements OnInit {
                 if (sumReviews > 0) {
                     this.totalReviews = sumReviews;
                     this.globalRating = sumScore / sumReviews;
-                } else {
-                    this.totalReviews = 142;
-                    this.globalRating = 4.8;
                 }
                 this.isLoading = false;
             },

@@ -187,6 +187,7 @@ export class AuthService {
     }
 
     private loadFromStorage() {
+        if (typeof window === 'undefined') return; // rendu serveur
         const token = localStorage.getItem('accessToken');
         const userStr = localStorage.getItem('user');
         if (token && userStr) {

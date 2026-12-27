@@ -1,8 +1,9 @@
 import { mergeApplicationConfig, ApplicationConfig, PLATFORM_INITIALIZER } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { HttpBackend, HttpXhrBackend } from '@angular/common/http';
 import { provideServerRendering } from '@angular/platform-server';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { appConfig } from './app.config';
+import { ServerApiBackend } from './core/ssr/server-api.backend';
 
 const createDom = () => {
   // Angular Material uses getComputedStyle to detect theme variables.
@@ -18,6 +19,7 @@ const serverConfig: ApplicationConfig = {
   providers: [
     provideServerRendering(),
     provideNoopAnimations(),
+    { provide: HttpBackend, useClass: ServerApiBackend, deps: [HttpXhrBackend] },
     {
       provide: PLATFORM_INITIALIZER,
       useFactory: () => () => createDom(),
