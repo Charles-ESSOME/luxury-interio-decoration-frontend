@@ -8,7 +8,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    <div class="min-h-screen bg-[#F7F7F7] font-sans overflow-x-hidden pt-24 pb-24">
+    <div class="min-h-screen bg-secondary-50 font-sans overflow-x-hidden pt-24 pb-24">
       
       <!-- Loading State -->
       <section *ngIf="isLoading" class="max-w-4xl mx-auto px-6 py-40 flex flex-col items-center justify-center">
@@ -24,7 +24,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
           </svg>
           <h2 class="text-2xl font-bold font-heading mb-2">Oups !</h2>
           <p class="font-medium mb-6">{{ error }}</p>
-          <a routerLink="/blog" class="inline-flex items-center gap-2 bg-black text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-500 hover:text-black transition-all">
+          <a routerLink="/blog" class="inline-flex items-center gap-2 bg-primary-800 text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-700 hover:text-white transition-all">
             Retour au blog
           </a>
         </div>
@@ -52,7 +52,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
             {{ post.title }}
           </h1>
           <div class="flex items-center justify-center gap-4 text-sm font-medium text-gray-500 uppercase tracking-widest italic">
-            <span>Par <strong class="text-black">{{ post.author || 'Équipe Déco Intérieur' }}</strong></span>
+            <span>Par <strong class="text-black">{{ post.author || 'Équipe LUNÉA' }}</strong></span>
             <span class="w-1.5 h-1.5 bg-gray-300 rounded-full block"></span>
             <span>{{ post.createdAt | date:'longDate':'':'fr' }}</span>
             <span class="w-1.5 h-1.5 bg-gray-300 rounded-full block" *ngIf="post.views"></span>
@@ -76,10 +76,10 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
             <h3 class="font-heading font-black text-xl uppercase mb-2">Cet article vous a plu ?</h3>
             <p class="text-gray-500 text-sm mb-6">Découvrez nos produits ou prenez rendez-vous pour donner vie à votre style.</p>
             <div class="flex flex-wrap justify-center gap-4">
-              <a routerLink="/products" class="bg-primary-500 text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-500 hover:text-black transition-all shadow-md">
+              <a routerLink="/products" class="bg-primary-500 text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-700 hover:text-white transition-all shadow-md">
                 Voir la boutique
               </a>
-              <a routerLink="/services" class="bg-white border-2 border-black text-black px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-black hover:text-white transition-all shadow-md">
+              <a routerLink="/services" class="bg-white border-2 border-black text-black px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-800 hover:text-white transition-all shadow-md">
                 Prendre rendez-vous
               </a>
             </div>

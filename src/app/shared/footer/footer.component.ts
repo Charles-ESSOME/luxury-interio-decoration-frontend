@@ -7,13 +7,13 @@ import { RouterModule } from '@angular/router';
   standalone: true,
   imports: [CommonModule, RouterModule],
   template: `
-    <footer class="bg-secondary-900 text-white mt-16">
+    <footer class="bg-primary-800 text-white mt-16">
       <div class="max-w-7xl mx-auto px-4 lg:px-8 py-12">
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
 
           <!-- Boutique -->
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-primary-400" style="font-family: 'Inter', sans-serif;">Boutique</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-gold-400" style="font-family: 'Montserrat', sans-serif;">Boutique</h3>
             <ul class="space-y-2">
               <li><a routerLink="/products" class="footer-link">Catalogue</a></li>
               <li><a routerLink="/products" class="footer-link">Nouveautés</a></li>
@@ -24,7 +24,7 @@ import { RouterModule } from '@angular/router';
 
           <!-- Catégories -->
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-primary-400" style="font-family: 'Inter', sans-serif;">Catégories</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-gold-400" style="font-family: 'Montserrat', sans-serif;">Catégories</h3>
             <ul class="space-y-2">
               <li><a routerLink="/products" class="footer-link">Tableaux Décoratifs</a></li>
               <li><a routerLink="/products" class="footer-link">Miroirs</a></li>
@@ -36,7 +36,7 @@ import { RouterModule } from '@angular/router';
 
           <!-- Informations -->
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-primary-400" style="font-family: 'Inter', sans-serif;">Informations</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-gold-400" style="font-family: 'Montserrat', sans-serif;">Informations</h3>
             <ul class="space-y-2">
               <li><a routerLink="/about" class="footer-link">Notre Histoire</a></li>
               <li><a routerLink="/blog" class="footer-link">Blog & Inspirations</a></li>
@@ -45,24 +45,24 @@ import { RouterModule } from '@angular/router';
             </ul>
           </div>
 
-          <!-- Image décorative (desktop only) -->
-          <div class="hidden lg:block relative">
-            <div class="absolute -top-8 right-0 w-48 h-56 rounded-2xl overflow-hidden">
-              <img src="assets/design/banner_deco_1.png"
-                   alt="Décoration Intérieure Élégante" class="w-full h-full object-cover">
-            </div>
+          <!-- Logo complet, slogan compris -->
+          <div class="col-span-2 md:col-span-3 lg:col-span-1 order-first lg:order-none flex justify-center lg:justify-end items-start">
+            <a routerLink="/">
+              <img src="assets/design/logo_lunea_transparent.png" alt="LUNÉA — Plus qu'une boutique, une expérience"
+                   width="900" height="606" class="w-56 lg:w-64 h-auto">
+            </a>
           </div>
         </div>
       </div>
 
       <!-- Bottom bar -->
-      <div class="border-t border-secondary-700">
-        <div class="max-w-7xl mx-auto px-4 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
-          <p>&copy; 2026 Déco Intérieur — Boutique de Décoration. Tous droits réservés.</p>
+      <div class="border-t border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
+          <p>&copy; 2026 LUNÉA — Boutique de Décoration. Tous droits réservés.</p>
           <div class="flex space-x-4 mt-2 md:mt-0">
-            <a href="#" class="hover:text-primary-400 transition-colors">Instagram</a>
-            <a href="#" class="hover:text-primary-400 transition-colors">Facebook</a>
-            <a href="#" class="hover:text-primary-400 transition-colors">Pinterest</a>
+            <a href="#" class="hover:text-gold-400 transition-colors">Instagram</a>
+            <a href="#" class="hover:text-gold-400 transition-colors">Facebook</a>
+            <a href="#" class="hover:text-gold-400 transition-colors">Pinterest</a>
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@ import { RouterModule } from '@angular/router';
   `,
   styles: [`
     .footer-link {
-      @apply text-sm text-gray-400 hover:text-primary-400 transition-colors duration-200;
+      @apply text-sm text-gray-300 hover:text-gold-400 transition-colors duration-200;
     }
   `]
 })

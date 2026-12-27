@@ -11,12 +11,12 @@ export class ToastService {
     showConfirmButton: false,
     timer: 3000,
     timerProgressBar: true,
-    background: '#1a1a1a', 
+    background: '#3A000C', 
     color: '#ffffff',
     width: 'auto',
     padding: '0.4em 0.8em',
     customClass: {
-      popup: 'mt-10 rounded-lg border border-primary-500/30 shadow-md text-xs',
+      popup: 'mt-10 rounded-lg border border-gold-400/40 shadow-md text-xs',
       title: 'text-xs font-semibold m-0 leading-tight',
       htmlContainer: 'text-[10px] m-0 leading-tight text-gray-300',
       icon: 'scale-75 my-0'
@@ -32,7 +32,7 @@ export class ToastService {
       icon: 'success',
       title: title,
       text: message,
-      iconColor: '#3B5998' // Brand primary color
+      iconColor: '#DBB168' // Doré de la charte
     });
   }
 

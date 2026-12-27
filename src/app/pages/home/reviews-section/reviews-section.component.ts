@@ -29,14 +29,14 @@ import { ProductsService } from '../../../core/services/products.service';
             <div class="w-20 h-20 rounded-full overflow-hidden mb-3 ring-2 ring-primary-500 flex items-center justify-center bg-primary-50 text-primary-500 font-bold text-2xl">
               ❤
             </div>
-            <p class="text-sm text-secondary-500 font-medium" style="font-family: 'Inter', sans-serif;">{{totalReviews}} avis vérifiés</p>
+            <p class="text-sm text-secondary-500 font-medium" style="font-family: 'Montserrat', sans-serif;">{{totalReviews}} avis vérifiés</p>
           </div>
 
           <!-- Center: Score + Bars -->
           <div class="flex items-center gap-8 md:w-1/3">
             <div class="text-center">
-              <p class="text-5xl md:text-6xl font-extrabold text-secondary-900 leading-none" style="font-family: 'Inter', sans-serif;">{{globalRating | number:'1.1-1'}}</p>
-              <div class="flex mt-2 text-amber-400 text-lg justify-center">
+              <p class="text-5xl md:text-6xl font-extrabold text-secondary-900 leading-none" style="font-family: 'Montserrat', sans-serif;">{{globalRating | number:'1.1-1'}}</p>
+              <div class="flex mt-2 text-gold-500 text-lg justify-center">
                 ★★★★<span class="text-gray-300">★</span>
               </div>
             </div>
@@ -55,7 +55,7 @@ import { ProductsService } from '../../../core/services/products.service';
 
           <!-- Right: Review text -->
           <div class="md:w-5/12">
-            <p class="text-sm text-secondary-600 leading-relaxed italic border-l-4 border-primary-500 pl-4 py-2" style="font-family: 'Inter', sans-serif;">
+            <p class="text-sm text-secondary-600 leading-relaxed italic border-l-4 border-primary-500 pl-4 py-2" style="font-family: 'Montserrat', sans-serif;">
               "Des articles de décoration magnifiques et de très haute qualité. Mon salon a été complètement transformé grâce aux tableaux et miroirs que j'ai commandés. Livraison rapide et emballage soigné. Je recommande vivement !"
               <span class="block mt-2 font-bold text-secondary-900 not-italic text-xs">— Nos clients satisfaits</span>
             </p>

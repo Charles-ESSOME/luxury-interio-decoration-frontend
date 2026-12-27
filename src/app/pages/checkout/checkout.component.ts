@@ -312,9 +312,9 @@ export class CheckoutComponent implements OnInit {
                 name: `${this.shippingForm.value.firstName} ${this.shippingForm.value.lastName}`,
               },
               customizations: {
-                title: 'Déco Intérieur',
+                title: 'LUNÉA',
                 description: `Paiement - Commande #${orderId.slice(-6)}`,
-                logo: 'https://décoration intérieure-by-cm2.com/assets/logo.png',
+                logo: `${window.location.origin}/assets/design/logo_lunea.jpg`,
               },
               callback: (response: any) => {
                 const txId = response?.transaction_id || response?.id;

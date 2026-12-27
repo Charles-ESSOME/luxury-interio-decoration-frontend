@@ -13,7 +13,7 @@ interface ArticleCard {
     imports: [CommonModule, RouterModule],
     template: `
     <section class="max-w-6xl mx-auto px-4 lg:px-8 py-10">
-      <h2 class="text-2xl md:text-3xl font-bold text-secondary-900 text-center mb-8" style="font-family: 'Playfair Display', serif;">
+      <h2 class="text-2xl md:text-3xl font-bold text-secondary-900 text-center mb-8" style="font-family: 'Cormorant Garamond', serif;">
         Blog & <span class="text-primary-500">Conseils Déco</span>
       </h2>
 
@@ -25,7 +25,7 @@ interface ArticleCard {
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
           </div>
           <div class="p-4">
-            <h3 class="text-sm font-semibold text-secondary-900 leading-snug line-clamp-2 group-hover:text-primary-600 transition-colors" style="font-family: 'Inter', sans-serif;">
+            <h3 class="text-sm font-semibold text-secondary-900 leading-snug line-clamp-2 group-hover:text-primary-600 transition-colors" style="font-family: 'Montserrat', sans-serif;">
               {{article.title}}
             </h3>
           </div>

@@ -263,14 +263,14 @@ export class BookingComponent implements OnInit {
         momo_provider: this.paymentMethod === 'om_momo' ? this.momoProvider : null,
       },
       customer: {
-        email: this.clientForm.value.clientEmail || 'client@décoration intérieurebycm2.com',
+        email: this.clientForm.value.clientEmail || 'lunea@gmail.com',
         phone_number: this.clientForm.value.clientPhone || '',
         name: this.clientForm.value.clientName || '',
       },
       customizations: {
-        title: 'Déco Intérieur',
+        title: 'LUNÉA',
         description: `Réservation - ${this.selectedService?.name}`,
-        logo: 'https://décoration intérieure-by-cm2.com/assets/logo.png',
+        logo: `${window.location.origin}/assets/design/logo_lunea.jpg`,
       },
       callback: (response: any) => {
         const txId = response?.transaction_id || response?.id;

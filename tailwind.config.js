@@ -1,4 +1,20 @@
-// TailwindCSS configuration — Luxury Interior Decoration
+// Charte graphique LUNÉA, dérivée du logo (doré sur fond bordeaux).
+// - primary   : bordeaux du fond du logo (boutons, liens, en-tête, pied de page)
+// - gold      : dorés des lettres (accents et textes sur fond bordeaux, étoiles)
+// - secondary : neutres chauds (textes, fonds clairs) ; `gray` pointe sur la même échelle
+const neutral = {
+    50: '#FBF8F5',
+    100: '#F5EFEA',
+    200: '#E9DFD8',
+    300: '#D6C7BF',
+    400: '#A3918A',
+    500: '#756460',
+    600: '#5C4B47',
+    700: '#463633',
+    800: '#2F2120',
+    900: '#1F1112',
+};
+
 module.exports = {
     content: [
         "./src/**/*.{html,ts,scss}",
@@ -6,34 +22,36 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', 'Roboto', 'sans-serif'],
-                heading: ['Playfair Display', 'Georgia', 'serif'],
+                sans: ['Montserrat', 'Roboto', 'sans-serif'],
+                heading: ['Cormorant Garamond', 'Georgia', 'serif'],
             },
             colors: {
                 primary: {
-                    50: '#eef2ff',
-                    100: '#dce4fd',
-                    200: '#b9cafc',
-                    300: '#8da8f8',
-                    400: '#6b8df0',
-                    500: '#4B7BEC', // Bleu principal (relevé)
-                    600: '#3A6AD4',
-                    700: '#2D54A8',
-                    800: '#1F3D7C',
-                    900: '#142850',
+                    50: '#FBF3F5',
+                    100: '#F5E1E6',
+                    200: '#E8BDC7',
+                    300: '#D18C9C',
+                    400: '#A9445E',
+                    500: '#6B0A24',
+                    600: '#58071D',
+                    700: '#470416',
+                    800: '#3A000C',
+                    900: '#28000A',
                 },
-                secondary: {
-                    50: '#F9FAFB',
-                    100: '#F3F4F6',
-                    200: '#E5E7EB',
-                    300: '#D1D5DB',
-                    400: '#9CA3AF',
-                    500: '#6B7280', // Gris
-                    600: '#4B5563',
-                    700: '#374151',
-                    800: '#1F2937',
-                    900: '#111827',
+                gold: {
+                    50: '#FDF8EC',
+                    100: '#FAEDCB',
+                    200: '#F9E2AE',
+                    300: '#FACF7C',
+                    400: '#DBB168',
+                    500: '#D19738',
+                    600: '#A87526',
+                    700: '#7F5720',
+                    800: '#5C3F1A',
+                    900: '#3D2A12',
                 },
+                secondary: neutral,
+                gray: neutral,
             },
         },
     },

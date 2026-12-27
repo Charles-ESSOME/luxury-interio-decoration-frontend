@@ -16,10 +16,10 @@ import { ToastService } from '../../../core/services/toast.service';
 
       <!-- Section Title -->
       <div class="flex items-center justify-between mb-6">
-        <h2 class="text-xl md:text-2xl font-bold text-secondary-900" style="font-family: 'Playfair Display', serif;">
+        <h2 class="text-xl md:text-2xl font-bold text-secondary-900" style="font-family: 'Cormorant Garamond', serif;">
           Nos <span class="text-primary-500">Produits</span>
         </h2>
-        <a routerLink="/products" class="text-xs font-bold text-secondary-400 hover:text-primary-500 transition-colors uppercase tracking-widest flex items-center gap-1" style="font-family: 'Inter', sans-serif;">
+        <a routerLink="/products" class="text-xs font-bold text-secondary-400 hover:text-primary-500 transition-colors uppercase tracking-widest flex items-center gap-1" style="font-family: 'Montserrat', sans-serif;">
           Tout voir
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>
@@ -30,14 +30,14 @@ import { ToastService } from '../../../core/services/toast.service';
         <!-- "Tous" tab -->
         <button (click)="filterByCategory(null)"
                 class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors flex-shrink-0"
-                style="font-family: 'Inter', sans-serif;"
+                style="font-family: 'Montserrat', sans-serif;"
                 [ngClass]="activeCategory === null ? 'bg-primary-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'">
           Tous
         </button>
         <button *ngFor="let cat of categories"
                 (click)="filterByCategory(cat)"
                 class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors flex-shrink-0"
-                style="font-family: 'Inter', sans-serif;"
+                style="font-family: 'Montserrat', sans-serif;"
                 [ngClass]="activeCategory?._id === cat._id
                   ? 'bg-primary-500 text-white'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'">
@@ -66,7 +66,7 @@ import { ToastService } from '../../../core/services/toast.service';
               <!-- Featured badge -->
               <span *ngIf="product.isFeatured"
                     class="absolute top-2 right-2 bg-primary-500 text-white text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full"
-                    style="font-family: 'Inter', sans-serif;">
+                    style="font-family: 'Montserrat', sans-serif;">
                 Vedette
               </span>
             </div>
@@ -75,22 +75,22 @@ import { ToastService } from '../../../core/services/toast.service';
           <!-- Card body -->
            <a [routerLink]="['/products', product.slug]" class="block">
             <div class="p-3">
-              <h3 class="text-xs md:text-sm font-semibold text-secondary-900 truncate mb-0.5" style="font-family: 'Inter', sans-serif;">{{product.name}}</h3>
-              <p class="text-[10px] text-secondary-400 mb-0.5 font-medium" style="font-family: 'Inter', sans-serif;">Déco Intérieur</p>
+              <h3 class="text-xs md:text-sm font-semibold text-secondary-900 truncate mb-0.5" style="font-family: 'Montserrat', sans-serif;">{{product.name}}</h3>
+              <p class="text-[10px] text-secondary-400 mb-0.5 font-medium" style="font-family: 'Montserrat', sans-serif;">LUNÉA</p>
 
               <!-- Stars -->
-              <div class="flex text-amber-400 text-[10px] mb-1">
+              <div class="flex text-gold-500 text-[10px] mb-1">
                 <ng-container *ngFor="let s of [1,2,3,4,5]">
                   <span [class.text-gray-300]="s > product.averageRating">★</span>
                 </ng-container>
               </div>
 
-              <p class="text-sm font-bold text-secondary-900 mb-2" style="font-family: 'Inter', sans-serif;">{{ formatPrice(product) }}</p>
+              <p class="text-sm font-bold text-secondary-900 mb-2" style="font-family: 'Montserrat', sans-serif;">{{ formatPrice(product) }}</p>
 
               <!-- Variant color pills (first 2) -->
               <div class="flex gap-1 flex-wrap mb-2" *ngIf="getColors(product).length > 0">
                 <span *ngFor="let c of getColors(product).slice(0, 2)"
-                      class="text-[9px] bg-gray-100 text-secondary-600 px-1.5 py-0.5 rounded-full truncate max-w-[80px]" style="font-family: 'Inter', sans-serif;">
+                      class="text-[9px] bg-gray-100 text-secondary-600 px-1.5 py-0.5 rounded-full truncate max-w-[80px]" style="font-family: 'Montserrat', sans-serif;">
                   {{c}}
                 </span>
                 <span *ngIf="getColors(product).length > 2" class="text-[9px] text-gray-400">+{{getColors(product).length - 2}}</span>
@@ -98,7 +98,7 @@ import { ToastService } from '../../../core/services/toast.service';
 
               <button (click)="onAddToCart($event, product)"
                       class="w-full bg-primary-500 text-white font-semibold py-2 rounded-lg text-xs hover:bg-primary-600 transition-colors"
-                      style="font-family: 'Inter', sans-serif;">
+                      style="font-family: 'Montserrat', sans-serif;">
                 Ajouter au panier
               </button>
             </div>
@@ -108,7 +108,7 @@ import { ToastService } from '../../../core/services/toast.service';
 
       <!-- Empty state -->
       <div *ngIf="!isLoading && displayedProducts.length === 0" class="text-center py-16 text-gray-400">
-        <p class="font-semibold" style="font-family: 'Inter', sans-serif;">Aucun produit dans cette catégorie</p>
+        <p class="font-semibold" style="font-family: 'Montserrat', sans-serif;">Aucun produit dans cette catégorie</p>
       </div>
 
       <!-- Show all toggle -->
@@ -116,7 +116,7 @@ import { ToastService } from '../../../core/services/toast.service';
         <button *ngIf="!showAll && allProducts.length > initialCount"
                 (click)="showAll = true"
                 class="inline-flex items-center space-x-2 text-sm border-2 border-primary-500 text-primary-500 font-bold px-6 py-2.5 rounded-full hover:bg-primary-500 hover:text-white transition-all"
-                style="font-family: 'Inter', sans-serif;">
+                style="font-family: 'Montserrat', sans-serif;">
           <span>Afficher plus ({{allProducts.length - initialCount}} produits)</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
@@ -124,7 +124,7 @@ import { ToastService } from '../../../core/services/toast.service';
         </button>
         <a *ngIf="showAll" routerLink="/products"
            class="inline-flex items-center space-x-2 text-sm border-2 border-primary-500 text-primary-500 font-bold px-6 py-2.5 rounded-full hover:bg-primary-500 hover:text-white transition-all"
-           style="font-family: 'Inter', sans-serif;">
+           style="font-family: 'Montserrat', sans-serif;">
           <span>Voir tout le catalogue</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
