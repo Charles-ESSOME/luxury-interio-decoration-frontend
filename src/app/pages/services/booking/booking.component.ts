@@ -263,7 +263,7 @@ export class BookingComponent implements OnInit {
         momo_provider: this.paymentMethod === 'om_momo' ? this.momoProvider : null,
       },
       customer: {
-        email: this.clientForm.value.clientEmail || 'client@décoration intérieurebycm2.com',
+        email: this.clientForm.value.clientEmail || 'lunea@gmail.com',
         phone_number: this.clientForm.value.clientPhone || '',
         name: this.clientForm.value.clientName || '',
       },
