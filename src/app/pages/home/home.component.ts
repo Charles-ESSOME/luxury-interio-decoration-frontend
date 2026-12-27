@@ -1,9 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of, tap } from 'rxjs';
-import { SeoService } from '../../core/services/seo.service';
 import { SearchService, SearchResult } from '../../core/services/search.service';
 import { HeroSliderComponent } from './hero-slider/hero-slider.component';
 import { FeaturedProductComponent } from './featured-product/featured-product.component';
@@ -157,14 +156,14 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
     `,
   styles: []
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent {
   searchQuery = '';
   searchResults: SearchResult[] = [];
   isSearching = false;
   showSearchDropdown = false;
   searchSubject = new Subject<string>();
 
-  constructor(private seo: SeoService, private searchService: SearchService) { 
+  constructor(private searchService: SearchService) { 
     this.searchSubject.pipe(
       debounceTime(300),
       distinctUntilChanged(),
@@ -179,14 +178,6 @@ export class HomeComponent implements OnInit {
     ).subscribe(results => {
       this.searchResults = results;
       this.isSearching = false;
-    });
-  }
-
-  ngOnInit() {
-    this.seo.updatePageMeta({
-      title: 'Décoration d\'intérieur haut de gamme',
-      description: 'LUNÉA — Boutique en ligne de décoration d\'intérieur haut de gamme. Tableaux, miroirs, horloges, accessoires déco pour sublimer votre intérieur.',
-      url: 'https://deco-interieur.com/'
     });
   }
 

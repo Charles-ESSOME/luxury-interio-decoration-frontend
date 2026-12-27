@@ -1,11 +1,14 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { addToCart } from '../../../core/store/cart/cart.actions';
 import { ProductsService, Product } from '../../../core/services/products.service';
 import { ReviewsService, Review } from '../../../core/services/reviews.service';
+import { SeoService } from '../../../core/services/seo.service';
+import { breadcrumbLd, productLd } from '../../../core/services/structured-data';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
 
@@ -44,6 +47,9 @@ export class ProductDetailComponent implements OnInit {
   isSubmittingReview = false;
   reviewSuccess = false;
 
+  private destroyRef = inject(DestroyRef);
+  private seo = inject(SeoService);
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -81,9 +87,10 @@ export class ProductDetailComponent implements OnInit {
   loadProduct() {
     this.isLoading = true;
     this.hasError = false;
-    this.productsService.getBySlug(this.slug!).subscribe({
+    this.productsService.getBySlug(this.slug!).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (product) => {
         this.product = product;
+        this.updateSeo(product);
         this.isLoading = false;
         
         // Auto-select first available variant's attributes
@@ -94,10 +101,33 @@ export class ProductDetailComponent implements OnInit {
         }
         this.loadReviews();
       },
-      error: () => {
+      error: (err) => {
         this.isLoading = false;
         this.hasError = true;
+        if (err.status === 404) this.seo.setNotFound('Produit introuvable', `/products/${this.slug}`);
+        else this.seo.setUnavailable();
       }
+    });
+  }
+
+  private updateSeo(product: Product) {
+    const path = `/products/${product.slug}`;
+    const category = typeof product.categoryId === 'object' ? product.categoryId : null;
+    this.seo.setPage({
+      title: product.seoTitle || product.name,
+      description: product.seoDescription || product.description,
+      path,
+      image: product.images.length ? this.getPrimaryImage() : undefined,
+      type: 'product',
+      jsonLd: [
+        productLd(product),
+        breadcrumbLd([
+          { name: 'Accueil', path: '/' },
+          { name: 'Catalogue', path: '/products' },
+          ...(category ? [{ name: category.name, path: `/categories/${category.slug}` }] : []),
+          { name: product.name, path },
+        ]),
+      ],
     });
   }
 

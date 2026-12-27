@@ -18,6 +18,8 @@ export interface Product {
     }>;
     price?: number;
     stock?: number;
+    seoTitle?: string;
+    seoDescription?: string;
     tags: string[];
     isFeatured: boolean;
     isActive: boolean;

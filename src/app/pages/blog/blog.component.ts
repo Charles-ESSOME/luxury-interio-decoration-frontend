@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BlogService, BlogPost } from '../../core/services/blog.service';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-blog',
@@ -52,7 +53,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
                 </span>
               </div>
               <h2 class="text-3xl md:text-4xl font-heading font-black text-black leading-tight uppercase group-hover:text-primary-500 transition-colors">
-                {{ featuredPost.title }}
+                <a [routerLink]="['/blog', featuredPost.slug]">{{ featuredPost.title }}</a>
               </h2>
               <p class="text-base text-gray-600 font-medium leading-relaxed line-clamp-4">
                 {{ featuredPost.excerpt || (featuredPost.content | slice:0:150) + '...' }}
@@ -87,7 +88,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
                     {{ post.author || 'Admin' }} • {{ post.createdAt | date:'dd MMM yyyy':'':'fr' }}
                   </p>
                   <h3 class="text-xl font-heading font-bold text-black mb-4 group-hover:text-primary-500 transition-colors leading-tight">
-                    {{ post.title }}
+                    <a [routerLink]="['/blog', post.slug]">{{ post.title }}</a>
                   </h3>
                   <p class="text-sm text-gray-500 font-medium mb-6 line-clamp-3">
                     {{ post.excerpt || (post.content | slice:0:120) + '...' }}
@@ -125,7 +126,7 @@ export class BlogComponent implements OnInit {
   isLoading = true;
   error = '';
 
-  constructor(private blogService: BlogService) {}
+  constructor(private blogService: BlogService, private seo: SeoService) {}
 
   ngOnInit(): void {
     this.blogService.getPosts().subscribe({
@@ -139,6 +140,7 @@ export class BlogComponent implements OnInit {
       },
       error: (err) => {
         console.error('Erreur chargement blog', err);
+        this.seo.setUnavailable();
         this.error = 'Impossible de charger les articles. Veuillez réessayer plus tard.';
         this.isLoading = false;
       }

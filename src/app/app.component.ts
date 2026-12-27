@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
+import { SeoService } from './core/services/seo.service';
 import { ReferralsService } from './core/services/referrals.service';
 
 @Component({
@@ -19,7 +20,9 @@ export class AppComponent implements OnInit {
   referrerName = '';
   referralBannerOpen = false;
 
-  constructor(private referrals: ReferralsService) {}
+  constructor(private referrals: ReferralsService, seo: SeoService) {
+    seo.watchRoutes();
+  }
 
   ngOnInit() {
     // 1. Un lien ?ref=CODE mémorise le code pour la durée réglée dans l'admin.

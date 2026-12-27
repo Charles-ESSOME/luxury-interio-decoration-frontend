@@ -1,5 +1,5 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, NgZone, OnInit, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -13,7 +13,7 @@ import { RouterModule } from '@angular/router';
            class="absolute inset-0 transition-opacity duration-700 ease-in-out"
            [class.opacity-100]="currentSlide === i"
            [class.opacity-0]="currentSlide !== i">
-        <img [src]="slide?.image" [alt]="slide?.alt" class="w-full h-full object-cover">
+        <img [src]="slide?.image" [alt]="slide?.alt" [attr.fetchpriority]="i === 0 ? 'high' : 'low'" class="w-full h-full object-cover">
         <!-- Dark overlay for text readability -->
         <div class="absolute inset-0 bg-gradient-to-r from-primary-900/90 via-primary-900/50 to-transparent"></div>
       </div>
@@ -63,6 +63,8 @@ import { RouterModule } from '@angular/router';
 export class HeroSliderComponent implements OnInit, OnDestroy {
   currentSlide = 0;
   private timer: any;
+  private zone = inject(NgZone);
+  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   slides = [
     { image: 'assets/design/banner_deco_1.png', alt: 'Salon moderne avec tableau décoratif' },
@@ -84,9 +86,13 @@ export class HeroSliderComponent implements OnInit, OnDestroy {
   }
 
   private startAutoPlay() {
-    this.timer = setInterval(() => {
-      this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-    }, 6000);
+    // Un minuteur dans la zone Angular empêcherait le rendu serveur de se terminer.
+    if (!this.isBrowser) return;
+    this.zone.runOutsideAngular(() => {
+      this.timer = setInterval(() => {
+        this.zone.run(() => (this.currentSlide = (this.currentSlide + 1) % this.slides.length));
+      }, 6000);
+    });
   }
 
   private restartTimer() {

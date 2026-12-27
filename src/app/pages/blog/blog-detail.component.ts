@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BlogService, BlogPost } from '../../core/services/blog.service';
+import { SeoService } from '../../core/services/seo.service';
+import { articleLd, breadcrumbLd } from '../../core/services/structured-data';
 
 @Component({
   selector: 'app-blog-detail',
@@ -79,8 +81,8 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
               <a routerLink="/products" class="bg-primary-500 text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-700 hover:text-white transition-all shadow-md">
                 Voir la boutique
               </a>
-              <a routerLink="/services" class="bg-white border-2 border-black text-black px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-800 hover:text-white transition-all shadow-md">
-                Prendre rendez-vous
+              <a routerLink="/contact" class="bg-white border-2 border-black text-black px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-800 hover:text-white transition-all shadow-md">
+                Nous contacter
               </a>
             </div>
           </div>
@@ -106,7 +108,8 @@ export class BlogDetailComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private blogService: BlogService
+    private blogService: BlogService,
+    private seo: SeoService
   ) {}
 
   ngOnInit(): void {
@@ -128,16 +131,33 @@ export class BlogDetailComponent implements OnInit {
     this.blogService.getPostBySlug(slug).subscribe({
       next: (data) => {
         this.post = data;
+        this.seo.setPage({
+          title: data.title,
+          description: data.excerpt || data.content,
+          path: `/blog/${data.slug}`,
+          image: data.mainImage,
+          type: 'article',
+          jsonLd: [
+            articleLd(data),
+            breadcrumbLd([
+              { name: 'Accueil', path: '/' },
+              { name: 'Blog', path: '/blog' },
+              { name: data.title, path: `/blog/${data.slug}` },
+            ]),
+          ],
+        });
         this.isLoading = false;
         
         // Push scroll to top smoothly
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
       },
       error: (err) => {
         console.error('Erreur chargement article', err);
         if (err.status === 404) {
+          this.seo.setNotFound('Article introuvable', `/blog/${slug}`);
           this.error = "L'article que vous cherchez n'existe pas ou a été retiré.";
         } else {
+          this.seo.setUnavailable();
           this.error = "Impossible de charger l'article. Veuillez réessayer plus tard.";
         }
         this.isLoading = false;

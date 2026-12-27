@@ -1,8 +1,7 @@
-# Dread-Locks by CM2 — Robots.txt
+# LUNÉA
+# Panier, compte et paiement ne sont pas bloqués ici : ils portent « noindex »,
+# que Google doit pouvoir lire pour les écarter de ses résultats.
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /checkout/
 
-Sitemap: https://dreadlocks-by-cm2.com/sitemap.xml
+Sitemap: https://lunea-market.com/sitemap.xml
