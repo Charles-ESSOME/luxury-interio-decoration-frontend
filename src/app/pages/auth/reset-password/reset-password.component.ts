@@ -10,13 +10,12 @@ import { ToastService } from '../../../core/services/toast.service';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, RouterModule],
   template: `
-    <div class="min-h-screen bg-[#F7F7F7] flex items-center justify-center p-6 sm:p-12">
+    <div class="min-h-screen bg-secondary-50 flex items-center justify-center p-6 sm:p-12">
       <div class="w-full max-w-md bg-white rounded-[30px] p-8 sm:p-10 shadow-xl border border-gray-100">
         
         <div class="text-center mb-10">
-          <div class="inline-flex items-center justify-center bg-primary-500 text-white font-heading font-black text-2xl italic px-4 py-1.5 mb-6 leading-none shadow-sm">
-            Déco<span class="font-light mx-0.5 text-4xl">|</span>Art<sub class="text-[8px] text-white self-end ml-1"></sub>
-          </div>
+          <img src="assets/design/logo_lunea.jpg" alt="LUNÉA — Plus qu'une boutique, une expérience" width="1535" height="1024"
+               class="w-60 h-auto mx-auto mb-6 rounded-2xl shadow-md">
           <h1 class="text-2xl font-heading font-black text-black">Nouveau mot de passe</h1>
           <p class="text-gray-500 text-sm mt-2">Choisissez votre nouveau mot de passe sécurisé.</p>
         </div>
@@ -29,7 +28,7 @@ import { ToastService } from '../../../core/services/toast.service';
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2a-2 2 0 01-2 2H6a2 2 0 01-2-2v-4a2 2 0 012-2h9l3-3m3 3l-3 3m3-3h-2" /></svg>
               </span>
               <input type="password" formControlName="password" 
-                     class="w-full bg-[#F7F7F7] border-0 rounded-[15px] pl-12 pr-4 py-4 text-sm font-bold text-black focus:ring-2 focus:ring-primary-500 transition-all"
+                     class="w-full bg-secondary-50 border-0 rounded-[15px] pl-12 pr-4 py-4 text-sm font-bold text-black focus:ring-2 focus:ring-primary-500 transition-all"
                      placeholder="********">
             </div>
             <div *ngIf="resetForm.get('password')?.touched && resetForm.get('password')?.errors" class="text-red-500 text-[10px] font-bold mt-2 ml-1 uppercase">
@@ -44,7 +43,7 @@ import { ToastService } from '../../../core/services/toast.service';
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
               </span>
               <input type="password" formControlName="confirmPassword" 
-                     class="w-full bg-[#F7F7F7] border-0 rounded-[15px] pl-12 pr-4 py-4 text-sm font-bold text-black focus:ring-2 focus:ring-primary-500 transition-all"
+                     class="w-full bg-secondary-50 border-0 rounded-[15px] pl-12 pr-4 py-4 text-sm font-bold text-black focus:ring-2 focus:ring-primary-500 transition-all"
                      placeholder="********">
             </div>
             <div *ngIf="resetForm.errors?.['mismatch'] && resetForm.get('confirmPassword')?.touched" class="text-red-500 text-[10px] font-bold mt-2 ml-1 uppercase">
@@ -53,7 +52,7 @@ import { ToastService } from '../../../core/services/toast.service';
           </div>
 
           <button type="submit" [disabled]="resetForm.invalid || isLoading"
-                  class="w-full bg-primary-500 text-white py-4 rounded-[15px] font-heading font-black text-sm uppercase tracking-widest shadow-lg shadow-black/20 hover:bg-gray-800 transition-all transform hover:-translate-y-1 active:scale-95 disabled:opacity-50">
+                  class="w-full bg-primary-500 text-white py-4 rounded-[15px] font-heading font-black text-sm uppercase tracking-widest shadow-lg shadow-black/20 hover:bg-primary-700 transition-all transform hover:-translate-y-1 active:scale-95 disabled:opacity-50">
             {{ isLoading ? 'Mise à jour...' : 'Réinitialiser' }}
           </button>
         </form>

@@ -15,31 +15,31 @@ import { RouterModule } from '@angular/router';
            [class.opacity-0]="currentSlide !== i">
         <img [src]="slide?.image" [alt]="slide?.alt" class="w-full h-full object-cover">
         <!-- Dark overlay for text readability -->
-        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-900/90 via-primary-900/50 to-transparent"></div>
       </div>
 
       <!-- Text Overlay -->
       <div class="absolute inset-0 flex items-center">
-        <div class="text-left pl-8 md:pl-16 lg:pl-24 max-w-2xl">
-          <p class="text-primary-300 text-xs md:text-sm font-semibold uppercase tracking-[0.3em] mb-3" style="font-family: 'Inter', sans-serif;">
+        <div class="text-left pl-8 pr-6 md:pl-16 lg:pl-24 max-w-2xl">
+          <p class="text-gold-300 text-xs md:text-sm font-semibold uppercase tracking-[0.3em] mb-3" style="font-family: 'Montserrat', sans-serif;">
             Boutique de Décoration
           </p>
-          <h1 class="text-white text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4" style="font-family: 'Playfair Display', serif;">
+          <h1 class="text-white text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4" style="font-family: 'Cormorant Garamond', serif;">
             Sublimez Votre<br>
-            <span class="text-primary-400">Intérieur</span>
+            <span class="text-gold-400">Intérieur</span>
           </h1>
-          <p class="text-gray-300 text-sm md:text-base mb-8 max-w-lg leading-relaxed" style="font-family: 'Inter', sans-serif;">
+          <p class="text-gray-300 text-sm md:text-base mb-8 max-w-lg leading-relaxed" style="font-family: 'Montserrat', sans-serif;">
             Découvrez notre collection exclusive de tableaux, miroirs, horloges et accessoires pour transformer votre espace de vie.
           </p>
           <div class="flex flex-wrap gap-4">
             <a routerLink="/products"
-               class="inline-block bg-primary-500 text-white font-semibold px-8 py-3 rounded-md hover:bg-primary-600 transition-colors text-sm"
-               style="font-family: 'Inter', sans-serif;">
+               class="inline-block bg-gold-400 text-primary-900 font-semibold px-8 py-3 rounded-md hover:bg-gold-300 transition-colors text-sm"
+               style="font-family: 'Montserrat', sans-serif;">
               Voir la Boutique
             </a>
             <a routerLink="/gallery"
                class="inline-block border-2 border-white/40 text-white font-semibold px-8 py-3 rounded-md hover:bg-white/10 transition-colors text-sm"
-               style="font-family: 'Inter', sans-serif;">
+               style="font-family: 'Montserrat', sans-serif;">
               Inspirations
             </a>
           </div>
@@ -51,7 +51,7 @@ import { RouterModule } from '@angular/router';
         <button *ngFor="let slide of slides; let i = index"
                 (click)="goToSlide(i)"
                 class="w-2.5 h-2.5 rounded-full transition-all duration-300"
-                [ngClass]="currentSlide === i ? 'bg-primary-400 w-8' : 'bg-white/50 hover:bg-white/80'">
+                [ngClass]="currentSlide === i ? 'bg-gold-400 w-8' : 'bg-white/50 hover:bg-white/80'">
         </button>
       </div>
     </section>

@@ -1,15 +1,14 @@
 <!-- login.component.html -->
-<div class="min-h-[80vh] flex items-center justify-center bg-[#F7F7F7] py-12 px-4 sm:px-6 lg:px-8 font-sans">
+<div class="min-h-[80vh] flex items-center justify-center bg-secondary-50 py-12 px-4 sm:px-6 lg:px-8 font-sans">
   <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-[20px] shadow-sm border border-gray-100">
     <div class="text-center">
-      <div class="inline-flex items-center justify-center bg-primary-500 text-white font-heading font-black text-2xl italic px-4 py-1.5 mb-6 leading-none">
-        Déco<span class="font-light mx-0.5 text-4xl">|</span>Art<sub class="text-[8px] text-white self-end ml-1"></sub>
-      </div>
+      <img src="assets/design/logo_lunea.jpg" alt="LUNÉA — Plus qu'une boutique, une expérience" width="1535" height="1024"
+           class="w-60 h-auto mx-auto mb-6 rounded-2xl shadow-md">
       <h2 class="text-3xl font-heading font-bold text-black">
         Connexion
       </h2>
       <p class="mt-2 text-sm text-gray-600 font-medium">
-        Nouveau sur Déco Intérieur ?
+        Nouveau sur LUNÉA ?
         <a routerLink="/auth/register" class="font-bold text-primary-500 hover:text-primary-600 transition-colors">
           Créer un compte
         </a>
@@ -21,7 +20,7 @@
       <div class="flex flex-col space-y-4">
         <div>
           <label class="block text-xs text-gray-600 font-bold mb-1">Adresse Email</label>
-          <input type="email" formControlName="email" class="w-full border border-gray-300 rounded-[10px] px-4 py-3 bg-[#F7F7F7] text-sm font-bold text-black focus:border-black focus:outline-none transition-colors" placeholder="Entrez votre email">
+          <input type="email" formControlName="email" class="w-full border border-gray-300 rounded-[10px] px-4 py-3 bg-secondary-50 text-sm font-bold text-black focus:border-black focus:outline-none transition-colors" placeholder="Entrez votre email">
           <div *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid" class="text-red-500 text-xs mt-1 font-bold">
             <span *ngIf="loginForm.get('email')?.hasError('required')">L'email est requis.</span>
             <span *ngIf="loginForm.get('email')?.hasError('email')">Format d'email invalide.</span>
@@ -31,7 +30,7 @@
         <div>
           <label class="block text-xs text-gray-600 font-bold mb-1">Mot de passe</label>
           <div class="relative">
-             <input [type]="hidePassword ? 'password' : 'text'" formControlName="password" class="w-full border border-gray-300 rounded-[10px] px-4 py-3 bg-[#F7F7F7] text-sm font-bold text-black focus:border-black focus:outline-none transition-colors" placeholder="Entrez votre mot de passe">
+             <input [type]="hidePassword ? 'password' : 'text'" formControlName="password" class="w-full border border-gray-300 rounded-[10px] px-4 py-3 bg-secondary-50 text-sm font-bold text-black focus:border-black focus:outline-none transition-colors" placeholder="Entrez votre mot de passe">
              <button type="button" (click)="hidePassword = !hidePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-black">
                <svg *ngIf="hidePassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                  <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
@@ -58,7 +57,7 @@
       </div>
 
       <div>
-        <button [disabled]="loginForm.invalid || isLoading" type="submit" class="w-full flex justify-center py-4 px-4 border border-transparent rounded-[10px] shadow-sm text-sm font-bold text-black bg-primary-500 hover:bg-gray-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors disabled:opacity-50">
+        <button [disabled]="loginForm.invalid || isLoading" type="submit" class="w-full flex justify-center py-4 px-4 border border-transparent rounded-[10px] shadow-sm text-sm font-bold text-white bg-primary-500 hover:bg-primary-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors disabled:opacity-50">
            {{ isLoading ? 'Connexion en cours...' : 'Se connecter' }}
         </button>
       </div>

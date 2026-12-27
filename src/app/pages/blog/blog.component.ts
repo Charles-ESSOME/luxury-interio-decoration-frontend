@@ -8,7 +8,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
   standalone: true,
   imports: [CommonModule, RouterLink],
   template: `
-    <div class="min-h-screen bg-[#F7F7F7] font-sans overflow-x-hidden pt-12 pb-24">
+    <div class="min-h-screen bg-secondary-50 font-sans overflow-x-hidden pt-12 pb-24">
       <!-- Header -->
       <section class="max-w-7xl mx-auto px-6 mb-16">
         <div class="border-l-8 border-primary-500 pl-6 mb-4">
@@ -16,7 +16,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
              Notre <span class="text-primary-500">Blog</span>
            </h1>
            <p class="text-sm font-bold text-gray-500 mt-2 italic flex items-center gap-1 uppercase tracking-widest">
-             <span class="w-1.5 h-1.5 bg-black rounded-full block"></span>
+             <span class="w-1.5 h-1.5 bg-primary-800 rounded-full block"></span>
              Conseils, Routine et Tendances Déco
            </p>
         </div>
@@ -58,7 +58,7 @@ import { BlogService, BlogPost } from '../../core/services/blog.service';
                 {{ featuredPost.excerpt || (featuredPost.content | slice:0:150) + '...' }}
               </p>
               <div class="pt-4">
-                <button class="bg-primary-500 text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-500 hover:text-black transition-all flex items-center gap-2">
+                <button class="bg-primary-500 text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-700 hover:text-white transition-all flex items-center gap-2">
                   Lire l'article
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />

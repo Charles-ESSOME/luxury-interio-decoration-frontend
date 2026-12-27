@@ -268,9 +268,9 @@ export class BookingComponent implements OnInit {
         name: this.clientForm.value.clientName || '',
       },
       customizations: {
-        title: 'Déco Intérieur',
+        title: 'LUNÉA',
         description: `Réservation - ${this.selectedService?.name}`,
-        logo: 'https://décoration intérieure-by-cm2.com/assets/logo.png',
+        logo: `${window.location.origin}/assets/design/logo_lunea.jpg`,
       },
       callback: (response: any) => {
         const txId = response?.transaction_id || response?.id;

@@ -283,7 +283,7 @@ export class ProfileComponent implements OnInit {
         title: 'Annulation impossible',
         text: 'Les annulations doivent être demandées au moins 24h à l\'avance via le site. Veuillez nous contacter directement par téléphone.',
         icon: 'warning',
-        confirmButtonColor: '#3B5998'
+        confirmButtonColor: '#6B0A24'
       });
       return;
     }

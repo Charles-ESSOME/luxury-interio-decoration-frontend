@@ -3,7 +3,7 @@ import { Title, Meta } from '@angular/platform-browser';
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
-    private readonly defaultTitle = 'Luxury Interior Decoration';
+    private readonly defaultTitle = 'LUNÉA — Boutique de Décoration';
     private readonly defaultDescription = 'Décoration d\'intérieur de luxe et design.';
 
     constructor(private title: Title, private meta: Meta) { }
@@ -16,7 +16,7 @@ export class SeoService {
         type?: string;
     }) {
         const pageTitle = config.title
-            ? `${config.title} — Déco Intérieur`
+            ? `${config.title} — LUNÉA`
             : this.defaultTitle;
         const desc = config.description || this.defaultDescription;
 

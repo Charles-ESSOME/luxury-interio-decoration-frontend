@@ -1,4 +1,4 @@
-<div class="min-h-screen bg-[#F7F7F7] font-sans pb-20 pt-24">
+<div class="min-h-screen bg-secondary-50 font-sans pb-20 pt-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Hero Section -->
     <div class="text-center mb-12">
@@ -7,7 +7,7 @@
       >
         Notre <span class="text-primary-500">Galerie</span>
       </h1>
-      <p class="text-gray-600 max-w-2xl mx-auto font-medium" style="font-family: 'Inter', sans-serif;">
+      <p class="text-gray-600 max-w-2xl mx-auto font-medium" style="font-family: 'Montserrat', sans-serif;">
         Découvrez nos plus belles mises en situation et inspirations déco.
         Trouvez l'art de sublimer chaque pièce de votre intérieur.
       </p>
@@ -20,7 +20,7 @@
         [disabled]="isLoading"
         [ngClass]="
           activeFilter === 'all'
-            ? 'bg-black text-white shadow-md'
+            ? 'bg-primary-800 text-white shadow-md'
             : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
         "
         class="px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 disabled:opacity-50"
@@ -32,7 +32,7 @@
         [disabled]="isLoading"
         [ngClass]="
           activeFilter === 'salon'
-            ? 'bg-black text-white shadow-md'
+            ? 'bg-primary-800 text-white shadow-md'
             : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
         "
         class="px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 disabled:opacity-50"
@@ -44,7 +44,7 @@
         [disabled]="isLoading"
         [ngClass]="
           activeFilter === 'chambre'
-            ? 'bg-black text-white shadow-md'
+            ? 'bg-primary-800 text-white shadow-md'
             : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
         "
         class="px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 disabled:opacity-50"
@@ -56,7 +56,7 @@
         [disabled]="isLoading"
         [ngClass]="
           activeFilter === 'decoration'
-            ? 'bg-black text-white shadow-md'
+            ? 'bg-primary-800 text-white shadow-md'
             : 'bg-white text-gray-600 hover:bg-gray-50 border border-gray-200'
         "
         class="px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 disabled:opacity-50"
@@ -68,8 +68,8 @@
         [disabled]="isLoading"
         [ngClass]="
           activeFilter === 'conseils'
-            ? 'bg-primary-500 text-black shadow-md'
-            : 'bg-white text-primary-500 border border-primary-500 hover:bg-yellow-50'
+            ? 'bg-primary-500 text-white shadow-md'
+            : 'bg-white text-primary-500 border border-primary-500 hover:bg-primary-50'
         "
         class="px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 disabled:opacity-50"
       >
@@ -159,7 +159,7 @@
             </iframe>
           </div>
           <div
-            class="absolute top-4 left-4 bg-primary-500/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-black shadow-sm z-10"
+            class="absolute top-4 left-4 bg-primary-500/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-white shadow-sm z-10"
           >
             {{ item.category === "conseils" ? "Vidéo Conseil" : "Réseaux" }}
           </div>

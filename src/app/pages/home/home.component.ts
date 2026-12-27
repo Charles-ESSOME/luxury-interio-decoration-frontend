@@ -37,7 +37,7 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
             </svg>
             <input type="text" placeholder="Rechercher un produit, une catégorie..."
                    class="flex-1 bg-transparent border-none outline-none text-sm text-gray-700 placeholder-gray-400"
-                   style="font-family: 'Inter', sans-serif;"
+                   style="font-family: 'Montserrat', sans-serif;"
                    (keyup)="onSearch($event)"
                    (focus)="showSearchDropdown = true"
                    [(ngModel)]="searchQuery"
@@ -84,10 +84,10 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
       <!-- Inspirations Déco Section -->
       <section class="max-w-6xl mx-auto px-4 lg:px-8 py-12">
         <div class="text-center mb-8">
-          <h2 class="text-2xl md:text-3xl font-bold text-secondary-900" style="font-family: 'Playfair Display', serif;">
+          <h2 class="text-2xl md:text-3xl font-bold text-secondary-900" style="font-family: 'Cormorant Garamond', serif;">
             Inspirations <span class="text-primary-500">Déco</span>
           </h2>
-          <p class="text-sm text-secondary-500 mt-2 max-w-lg mx-auto" style="font-family: 'Inter', sans-serif;">
+          <p class="text-sm text-secondary-500 mt-2 max-w-lg mx-auto" style="font-family: 'Montserrat', sans-serif;">
             Découvrez nos mises en situation pour imaginer nos produits dans votre intérieur
           </p>
         </div>
@@ -96,29 +96,29 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
             <img src="assets/design/banner_deco_1.png" alt="Salon avec tableau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
             <div class="absolute bottom-4 left-4">
-              <p class="text-white font-bold text-sm" style="font-family: 'Playfair Display', serif;">Tableaux & Art</p>
-              <p class="text-gray-300 text-xs" style="font-family: 'Inter', sans-serif;">Pour un salon qui inspire</p>
+              <p class="text-white font-bold text-lg" style="font-family: 'Cormorant Garamond', serif;">Tableaux & Art</p>
+              <p class="text-gray-300 text-xs" style="font-family: 'Montserrat', sans-serif;">Pour un salon qui inspire</p>
             </div>
           </div>
           <div class="relative rounded-2xl overflow-hidden group cursor-pointer h-64">
             <img src="assets/design/banner_deco_2.png" alt="Miroir décoratif" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
             <div class="absolute bottom-4 left-4">
-              <p class="text-white font-bold text-sm" style="font-family: 'Playfair Display', serif;">Miroirs & Élégance</p>
-              <p class="text-gray-300 text-xs" style="font-family: 'Inter', sans-serif;">Reflets de style</p>
+              <p class="text-white font-bold text-lg" style="font-family: 'Cormorant Garamond', serif;">Miroirs & Élégance</p>
+              <p class="text-gray-300 text-xs" style="font-family: 'Montserrat', sans-serif;">Reflets de style</p>
             </div>
           </div>
           <div class="relative rounded-2xl overflow-hidden group cursor-pointer h-64">
             <img src="assets/design/banner_deco_3.png" alt="Horloge murale" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
             <div class="absolute bottom-4 left-4">
-              <p class="text-white font-bold text-sm" style="font-family: 'Playfair Display', serif;">Horloges Design</p>
-              <p class="text-gray-300 text-xs" style="font-family: 'Inter', sans-serif;">Le temps avec style</p>
+              <p class="text-white font-bold text-lg" style="font-family: 'Cormorant Garamond', serif;">Horloges Design</p>
+              <p class="text-gray-300 text-xs" style="font-family: 'Montserrat', sans-serif;">Le temps avec style</p>
             </div>
           </div>
         </div>
         <div class="text-center mt-6">
-          <a routerLink="/gallery" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-500 hover:text-primary-600 transition-colors" style="font-family: 'Inter', sans-serif;">
+          <a routerLink="/gallery" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-500 hover:text-primary-600 transition-colors" style="font-family: 'Montserrat', sans-serif;">
             Voir toutes les inspirations
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
           </a>
@@ -129,24 +129,24 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
       <app-reviews-section></app-reviews-section>
 
       <!-- Newsletter Section -->
-      <section class="bg-primary-500 py-16 mt-8">
+      <section class="bg-primary-800 py-16 mt-8">
         <div class="max-w-2xl mx-auto px-4 text-center">
-          <h2 class="text-2xl md:text-3xl font-bold text-white mb-3" style="font-family: 'Playfair Display', serif;">
+          <h2 class="text-2xl md:text-3xl font-bold text-gold-400 mb-3" style="font-family: 'Cormorant Garamond', serif;">
             Restez Inspiré
           </h2>
-          <p class="text-primary-100 text-sm mb-8 max-w-md mx-auto" style="font-family: 'Inter', sans-serif;">
+          <p class="text-gray-200 text-sm mb-8 max-w-md mx-auto" style="font-family: 'Montserrat', sans-serif;">
             Inscrivez-vous à notre newsletter pour recevoir nos nouveautés, promotions et idées déco directement dans votre boîte mail.
           </p>
           <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
             <input type="email" placeholder="Votre adresse e-mail"
                    class="flex-1 px-4 py-3 rounded-md text-sm bg-white/10 border border-white/30 text-white placeholder-white/60 outline-none focus:ring-2 focus:ring-white/50"
-                   style="font-family: 'Inter', sans-serif;">
-            <button class="bg-white text-primary-600 font-semibold px-6 py-3 rounded-md hover:bg-gray-100 transition-colors text-sm whitespace-nowrap"
-                    style="font-family: 'Inter', sans-serif;">
+                   style="font-family: 'Montserrat', sans-serif;">
+            <button class="bg-gold-400 text-primary-900 font-semibold px-6 py-3 rounded-md hover:bg-gold-300 transition-colors text-sm whitespace-nowrap"
+                    style="font-family: 'Montserrat', sans-serif;">
               S'inscrire
             </button>
           </div>
-          <p class="text-primary-200 text-[10px] mt-3" style="font-family: 'Inter', sans-serif;">
+          <p class="text-gray-300 text-[10px] mt-3" style="font-family: 'Montserrat', sans-serif;">
             En vous inscrivant, vous acceptez de recevoir nos communications. Désabonnez-vous à tout moment.
           </p>
         </div>
@@ -184,8 +184,8 @@ export class HomeComponent implements OnInit {
 
   ngOnInit() {
     this.seo.updatePageMeta({
-      title: 'Accueil — Déco Intérieur | Décoration d\'intérieur haut de gamme',
-      description: 'Déco Intérieur — Boutique en ligne de décoration d\'intérieur haut de gamme. Tableaux, miroirs, horloges, accessoires déco pour sublimer votre intérieur.',
+      title: 'Décoration d\'intérieur haut de gamme',
+      description: 'LUNÉA — Boutique en ligne de décoration d\'intérieur haut de gamme. Tableaux, miroirs, horloges, accessoires déco pour sublimer votre intérieur.',
       url: 'https://deco-interieur.com/'
     });
   }

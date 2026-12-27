@@ -26,7 +26,7 @@ import { PaymentsService } from '../../../core/services/payments.service';
         <p class="text-gray-500 mb-2 font-medium text-lg">Votre paiement de <strong>{{ amount | number:'1.0-0' }} {{ currency }}</strong> a été effectué avec succès.</p>
         <p class="text-gray-400 text-sm mb-10">Référence : {{ txRef }}</p>
         <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <a routerLink="/products" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl">
+          <a routerLink="/products" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-primary-700 transition-all shadow-xl">
             Continuer mes achats
           </a>
           <a routerLink="/auth/profile" class="px-10 py-5 bg-white text-black border-2 border-black font-black rounded-2xl uppercase tracking-widest hover:bg-gray-50 transition-all">
@@ -42,7 +42,7 @@ import { PaymentsService } from '../../../core/services/payments.service';
         </div>
         <h1 class="text-4xl font-black text-black uppercase tracking-tight mb-4">Paiement Échoué</h1>
         <p class="text-gray-500 mb-10 font-medium text-lg">Le paiement n'a pas pu être traité. Aucun montant n'a été débité.</p>
-        <a routerLink="/checkout" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl">
+        <a routerLink="/checkout" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-primary-700 transition-all shadow-xl">
           Réessayer
         </a>
       </div>
@@ -54,7 +54,7 @@ import { PaymentsService } from '../../../core/services/payments.service';
         </div>
         <h1 class="text-3xl font-black text-black uppercase tracking-tight mb-4">Paiement en attente</h1>
         <p class="text-gray-500 mb-10 font-medium">Votre paiement est en cours de traitement. Rafraîchissez cette page dans quelques instants.</p>
-        <a routerLink="/auth/profile" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl">
+        <a routerLink="/auth/profile" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-primary-700 transition-all shadow-xl">
           Suivre ma commande
         </a>
       </div>
@@ -66,7 +66,7 @@ import { PaymentsService } from '../../../core/services/payments.service';
         </div>
         <h1 class="text-3xl font-black text-black uppercase tracking-tight mb-4">Paiement Annulé</h1>
         <p class="text-gray-500 mb-10 font-medium">Vous avez annulé le paiement. Votre commande est toujours en attente.</p>
-        <a routerLink="/checkout" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-gray-800 transition-all shadow-xl">
+        <a routerLink="/checkout" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-primary-700 transition-all shadow-xl">
           Retour au checkout
         </a>
       </div>
