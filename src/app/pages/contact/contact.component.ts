@@ -51,7 +51,7 @@ import { ToastService } from '../../core/services/toast.service';
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
               </div>
               <h3 class="text-lg font-bold text-black mb-2 uppercase">Email</h3>
-              <p class="text-gray-500 font-medium">contact&#64;décoration intérieure-cm2.com</p>
+              <a href="mailto:lunea&#64;gmail.com" class="text-gray-500 font-medium hover:text-primary-500 transition-colors">lunea&#64;gmail.com</a>
               <p class="text-gray-400 text-xs mt-1">Réponse sous 24h</p>
             </div>
           </div>
