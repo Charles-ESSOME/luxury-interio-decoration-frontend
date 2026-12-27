@@ -28,14 +28,8 @@ export function productLd(product: Product): object {
     url: absoluteUrl(path),
     ...(product.images.length && { image: product.images.map((img) => absoluteUrl(img.url)) }),
     ...(offers && { offers }),
-    // Seulement de vrais avis clients : une note sans avis serait trompeuse.
-    ...(product.reviewsCount > 0 && {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: product.averageRating,
-        reviewCount: product.reviewsCount,
-      },
-    }),
+    // Pas de note (aggregateRating) : reviewsCount et averageRating contiennent des valeurs de
+    // démonstration, sans avis réels derrière. Google sanctionne les notes inventées.
   };
 }
 

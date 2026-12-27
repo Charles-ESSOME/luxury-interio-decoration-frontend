@@ -65,10 +65,10 @@ describe('SeoService', () => {
 describe('productLd', () => {
   const product = {
     name: 'Miroir', slug: 'miroir', description: 'Rond', images: [], variants: [],
-    price: 25000, stock: 3, reviewsCount: 0, averageRating: 0,
+    price: 25000, stock: 3, reviewsCount: 37, averageRating: 4.5,
   } as unknown as Product;
 
-  it('donne le prix en francs CFA et n\'invente pas de note', () => {
+  it('donne le prix en francs CFA et ne publie pas de note', () => {
     const ld = productLd(product) as any;
     expect(ld.offers).toEqual(jasmine.objectContaining({
       '@type': 'Offer', price: 25000, priceCurrency: 'XAF', availability: 'https://schema.org/InStock',
