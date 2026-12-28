@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged, switchMap, of, tap } from 'rxjs';
+import { OCCASIONS } from '../../core/config/occasions';
 import { SearchService, SearchResult } from '../../core/services/search.service';
 import { HeroSliderComponent } from './hero-slider/hero-slider.component';
 import { FeaturedProductComponent } from './featured-product/featured-product.component';
@@ -34,7 +35,7 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
             <svg class="w-5 h-5 text-gray-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
-            <input type="text" placeholder="Rechercher un produit, une catégorie..."
+            <input type="text" placeholder="Rechercher un cadeau : parfum, coffret, babouches..."
                    class="flex-1 bg-transparent border-none outline-none text-sm text-gray-700 placeholder-gray-400"
                    style="font-family: 'Montserrat', sans-serif;"
                    (keyup)="onSearch($event)"
@@ -74,53 +75,53 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
         </div>
       </div>
 
+      <!-- Occasions -->
+      <section class="max-w-6xl mx-auto px-4 lg:px-8 py-12">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-bold text-secondary-900" style="font-family: 'Cormorant Garamond', serif;">
+            Un cadeau pour <span class="text-primary-500">chaque occasion</span>
+          </h2>
+          <p class="text-sm text-secondary-500 mt-2 max-w-lg mx-auto" style="font-family: 'Montserrat', sans-serif;">
+            Dites-nous ce que vous fêtez, nous avons déjà quelques idées.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <a *ngFor="let occasion of occasions" [routerLink]="['/occasions', occasion.slug]"
+             class="relative block rounded-2xl overflow-hidden group h-44 md:h-64">
+            <img [src]="occasion.image" [alt]="occasion.title" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute inset-0 bg-gradient-to-t from-primary-900/90 via-primary-900/20 to-transparent"></span>
+            <span class="absolute bottom-4 left-4 right-4">
+              <span class="block text-white font-bold text-lg md:text-xl leading-tight" style="font-family: 'Cormorant Garamond', serif;">{{ occasion.label }}</span>
+              <span class="hidden md:block text-gold-200 text-xs mt-1" style="font-family: 'Montserrat', sans-serif;">{{ occasion.slogan }}</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
       <!-- Featured Product -->
       <app-featured-product></app-featured-product>
 
       <!-- Product Grid -->
       <app-product-grid></app-product-grid>
 
-      <!-- Inspirations Déco Section -->
+      <!-- Tableaux personnalisés -->
       <section class="max-w-6xl mx-auto px-4 lg:px-8 py-12">
-        <div class="text-center mb-8">
-          <h2 class="text-2xl md:text-3xl font-bold text-secondary-900" style="font-family: 'Cormorant Garamond', serif;">
-            Inspirations <span class="text-primary-500">Déco</span>
-          </h2>
-          <p class="text-sm text-secondary-500 mt-2 max-w-lg mx-auto" style="font-family: 'Montserrat', sans-serif;">
-            Découvrez nos mises en situation pour imaginer nos produits dans votre intérieur
-          </p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="relative rounded-2xl overflow-hidden group cursor-pointer h-64">
-            <img src="assets/design/banner_deco_1.png" alt="Salon avec tableau" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <div class="absolute bottom-4 left-4">
-              <p class="text-white font-bold text-lg" style="font-family: 'Cormorant Garamond', serif;">Tableaux & Art</p>
-              <p class="text-gray-300 text-xs" style="font-family: 'Montserrat', sans-serif;">Pour un salon qui inspire</p>
-            </div>
+        <div class="bg-primary-800 rounded-2xl overflow-hidden grid md:grid-cols-2">
+          <img src="https://images.unsplash.com/photo-1677658990649-b50fe2cedd68?auto=format&fit=crop&w=1000&q=80" alt="Photo de couple imprimée sur toile, accrochée au mur"
+               loading="lazy" class="w-full h-64 md:h-96 object-cover">
+          <div class="p-8 md:p-12 self-center">
+            <p class="text-gold-300 text-xs font-semibold uppercase tracking-[0.3em] mb-3" style="font-family: 'Montserrat', sans-serif;">Tableaux personnalisés</p>
+            <h2 class="text-3xl md:text-4xl font-bold text-white leading-tight mb-4" style="font-family: 'Cormorant Garamond', serif;">
+              Vos prénoms, votre date,<br><span class="text-gold-400">votre histoire</span>
+            </h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6" style="font-family: 'Montserrat', sans-serif;">
+              Offrez un souvenir que personne d'autre n'aura : choisissez le format, écrivez votre texte, et nous le mettons en image.
+            </p>
+            <a routerLink="/categories/tableaux-personnalises"
+               class="inline-block bg-gold-400 text-primary-900 font-semibold px-8 py-3 rounded-md hover:bg-gold-300 transition-colors text-sm" style="font-family: 'Montserrat', sans-serif;">
+              Créer mon tableau
+            </a>
           </div>
-          <div class="relative rounded-2xl overflow-hidden group cursor-pointer h-64">
-            <img src="assets/design/banner_deco_2.png" alt="Miroir décoratif" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <div class="absolute bottom-4 left-4">
-              <p class="text-white font-bold text-lg" style="font-family: 'Cormorant Garamond', serif;">Miroirs & Élégance</p>
-              <p class="text-gray-300 text-xs" style="font-family: 'Montserrat', sans-serif;">Reflets de style</p>
-            </div>
-          </div>
-          <div class="relative rounded-2xl overflow-hidden group cursor-pointer h-64">
-            <img src="assets/design/banner_deco_3.png" alt="Horloge murale" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-            <div class="absolute bottom-4 left-4">
-              <p class="text-white font-bold text-lg" style="font-family: 'Cormorant Garamond', serif;">Horloges Design</p>
-              <p class="text-gray-300 text-xs" style="font-family: 'Montserrat', sans-serif;">Le temps avec style</p>
-            </div>
-          </div>
-        </div>
-        <div class="text-center mt-6">
-          <a routerLink="/gallery" class="inline-flex items-center gap-2 text-sm font-semibold text-primary-500 hover:text-primary-600 transition-colors" style="font-family: 'Montserrat', sans-serif;">
-            Voir toutes les inspirations
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
         </div>
       </section>
 
@@ -131,10 +132,10 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
       <section class="bg-primary-800 py-16 mt-8">
         <div class="max-w-2xl mx-auto px-4 text-center">
           <h2 class="text-2xl md:text-3xl font-bold text-gold-400 mb-3" style="font-family: 'Cormorant Garamond', serif;">
-            Restez Inspiré
+            Ne manquez aucune occasion
           </h2>
           <p class="text-gray-200 text-sm mb-8 max-w-md mx-auto" style="font-family: 'Montserrat', sans-serif;">
-            Inscrivez-vous à notre newsletter pour recevoir nos nouveautés, promotions et idées déco directement dans votre boîte mail.
+            Inscrivez-vous à notre newsletter pour recevoir nos nouveautés, nos promotions et des idées cadeaux directement dans votre boîte mail.
           </p>
           <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
             <input type="email" placeholder="Votre adresse e-mail"
@@ -157,6 +158,7 @@ import { ArticlesSectionComponent } from './articles-section/articles-section.co
   styles: []
 })
 export class HomeComponent {
+  readonly occasions = OCCASIONS;
   searchQuery = '';
   searchResults: SearchResult[] = [];
   isSearching = false;

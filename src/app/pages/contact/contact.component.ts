@@ -18,7 +18,7 @@ import { ToastService } from '../../core/services/toast.service';
         <div class="relative z-10 max-w-4xl mx-auto">
           <h1 class="text-4xl md:text-6xl font-heading font-black text-gold-400 mb-4 uppercase italic">Nous Contacter</h1>
           <p class="text-gray-300 text-lg md:text-xl font-medium max-w-2xl mx-auto">
-            Une question ? Un rendez-vous particulier ? Notre équipe d'experts est à votre écoute pour sublimer votre intérieur.
+            Une idée cadeau, une personnalisation, une commande pour un événement ? Notre équipe est à votre écoute.
           </p>
         </div>
       </section>
@@ -78,8 +78,9 @@ import { ToastService } from '../../core/services/toast.service';
                 <div>
                   <label class="block text-xs font-black text-gray-500 uppercase mb-2 tracking-widest pl-1">Sujet</label>
                   <select formControlName="subject" class="w-full bg-secondary-50 border border-gray-200 rounded-[15px] px-5 py-4 text-sm font-bold text-black focus:border-primary-500 outline-none transition-all appearance-none">
-                    <option value="Prestation">Demande de prestation</option>
-                    <option value="Produits">Infos sur les produits</option>
+                    <option value="Idée cadeau">Besoin d'une idée cadeau</option>
+                    <option value="Personnalisation">Cadeau personnalisé</option>
+                    <option value="Commande">Ma commande</option>
                     <option value="Partenariat">Partenariat</option>
                     <option value="Autre">Autre</option>
                   </select>
@@ -127,7 +128,7 @@ export class ContactComponent {
   contactForm = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
-    subject: ['Prestation'],
+    subject: ['Idée cadeau'],
     message: ['', [Validators.required, Validators.minLength(10)]]
   });
 
@@ -157,7 +158,7 @@ export class ContactComponent {
           this.isSubmitting = false;
           this.showSuccess = true;
           this.toast.success('Message envoyé !', 'Nous vous répondrons très bientôt.');
-          this.contactForm.reset({ subject: 'Prestation' });
+          this.contactForm.reset({ subject: 'Idée cadeau' });
           setTimeout(() => this.showSuccess = false, 6000);
         },
         error: (err) => {

@@ -9,7 +9,8 @@ export interface GalleryItem {
   title: string;
   type: 'image' | 'video' | 'iframe';
   url: string;
-  category: 'salon' | 'chambre' | 'decoration' | 'conseils';
+  /** Une occasion (voir config/occasions.ts) ou « idees ». */
+  category: string;
   socialLink?: string;
   isActive: boolean;
   createdAt?: string;

@@ -4,12 +4,20 @@ import { RouterModule, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { addToCart } from '../../../core/store/cart/cart.actions';
+import { needsOptions, primaryImage, toCartProduct } from '../../../core/store/cart/cart-product';
+import { OCCASIONS, Occasion, findOccasion } from '../../../core/config/occasions';
 import { ProductsService, Product, PaginatedProducts } from '../../../core/services/products.service';
 import { CategoriesService, Category } from '../../../core/services/categories.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { breadcrumbLd } from '../../../core/services/structured-data';
 import { ToastService } from '../../../core/services/toast.service';
 import { ProductDetailComponent } from '../product-detail/product-detail.component';
+
+interface Budget {
+  label: string;
+  min?: number;
+  max?: number;
+}
 
 @Component({
   selector: 'app-product-list',
@@ -31,22 +39,26 @@ export class ProductListComponent implements OnInit {
   searchQuery = '';
   /** Catégorie de l'adresse /categories/:category ; null sur /products. */
   category: Category | null = null;
+  /** Occasion de l'adresse /occasions/:occasion ; null ailleurs. */
+  occasion: Occasion | null = null;
   selectedSort = 'createdAt';
 
-  // Advanced filters
-  selectedStyle = '';
-  selectedMaterial = '';
-  selectedColor = '';
-
-  styles = ['Moderne', 'Luxe', 'Minimaliste', 'Industriel', 'Scandinave'];
-  materials = ['Bois', 'Métal', 'Verre', 'Toile', 'Céramique', 'Résine'];
-  colors = ['Noir', 'Blanc', 'Or', 'Bleu', 'Gris', 'Bois', 'Multicolore'];
+  readonly budgets: Budget[] = [
+    { label: 'Moins de 15 000 FCFA', max: 14999 },
+    { label: '15 000 à 30 000 FCFA', min: 15000, max: 30000 },
+    { label: 'Plus de 30 000 FCFA', min: 30001 },
+  ];
+  selectedBudget: Budget | null = null;
 
   // Data from API
   products: Product[] = [];
   categories: Category[] = [];
   isLoading = true;
   hasError = false;
+
+  readonly occasions = OCCASIONS;
+  readonly getPrimaryImage = primaryImage;
+  readonly needsOptions = needsOptions;
 
   constructor(
     private store: Store,
@@ -64,6 +76,13 @@ export class ProductListComponent implements OnInit {
       this.currentPage = Number.isInteger(page) && page > 1 ? page : 1;
       this.selectedProductSlug = params.get('slug');
       this.category = null;
+      const occasionSlug = params.get('occasion');
+      this.occasion = findOccasion(occasionSlug);
+      if (occasionSlug && !this.occasion) {
+        this.isLoading = false;
+        this.seo.setNotFound('Occasion introuvable', `/occasions/${occasionSlug}`);
+        return;
+      }
       this.loadCategories(params.get('category'));
     });
   }
@@ -86,6 +105,7 @@ export class ProductListComponent implements OnInit {
   }
 
   get listPath(): string {
+    if (this.occasion) return `/occasions/${this.occasion.slug}`;
     return this.category ? `/categories/${this.category.slug}` : '/products';
   }
 
@@ -97,15 +117,16 @@ export class ProductListComponent implements OnInit {
   private updateSeo() {
     if (this.selectedProductSlug) return;
     const page = this.currentPage > 1 ? ` (page ${this.currentPage})` : '';
-    const name = this.category?.name;
+    const name = this.occasion?.title ?? this.category?.name;
     this.seo.setPage({
-      title: name ? `${name} : achat en ligne à Douala${page}` : `Catalogue de décoration d'intérieur${page}`,
-      description: this.category?.description
+      title: name ? `${name} : achat en ligne à Douala${page}` : `Boutique de cadeaux en ligne${page}`,
+      description: this.occasion?.description
+        || this.category?.description
         || (name
-          ? `${name} : découvrez la sélection LUNÉA et commandez en ligne. Boutique de décoration d'intérieur à Douala, livraison au Cameroun.`
-          : 'Tout le catalogue LUNÉA : tableaux, miroirs, horloges murales et accessoires de décoration. Commande en ligne et livraison au Cameroun.'),
+          ? `${name} : découvrez la sélection LUNÉA et commandez en ligne. Boutique de cadeaux à Douala, livraison au Cameroun.`
+          : 'Tous les cadeaux LUNÉA : coffrets, combos, parfums, tableaux personnalisés, babouches, chaussures et friandises. Commande en ligne, livraison au Cameroun.'),
       path: this.pageLink(this.currentPage),
-      image: this.category?.image,
+      image: this.occasion?.image ?? this.category?.image,
       jsonLd: [
         breadcrumbLd([
           { name: 'Accueil', path: '/' },
@@ -151,10 +172,13 @@ export class ProductListComponent implements OnInit {
       page: this.currentPage,
       limit: this.pageSize,
       category: this.category?._id,
+      occasion: this.occasion?.slug,
+      minPrice: this.selectedBudget?.min,
+      maxPrice: this.selectedBudget?.max,
       search: this.searchQuery || undefined,
       sort: this.selectedSort,
       isActive: true,
-      order: 'desc'
+      order: this.selectedSort === 'price' ? 'asc' : 'desc'
     }).subscribe({
       next: (res: PaginatedProducts) => {
         this.products = res.data;
@@ -182,28 +206,14 @@ export class ProductListComponent implements OnInit {
     this.loadProducts();
   }
 
-  toggleStyle(style: string) {
-    this.selectedStyle = this.selectedStyle === style ? '' : style;
-    this.currentPage = 1;
-    this.loadProducts();
-  }
-
-  toggleMaterial(mat: string) {
-    this.selectedMaterial = this.selectedMaterial === mat ? '' : mat;
-    this.currentPage = 1;
-    this.loadProducts();
-  }
-
-  toggleColor(color: string) {
-    this.selectedColor = this.selectedColor === color ? '' : color;
+  toggleBudget(budget: Budget) {
+    this.selectedBudget = this.selectedBudget === budget ? null : budget;
     this.currentPage = 1;
     this.loadProducts();
   }
 
   resetFilters() {
-    this.selectedStyle = '';
-    this.selectedMaterial = '';
-    this.selectedColor = '';
+    this.selectedBudget = null;
     this.searchQuery = '';
     this.currentPage = 1;
     this.loadProducts();
@@ -220,31 +230,20 @@ export class ProductListComponent implements OnInit {
     }
   }
 
-  /** Returns primary image URL or fallback */
-  getPrimaryImage(product: Product): string {
-    const primary = product.images.find(img => img.isPrimary);
-    return primary?.url ?? product.images[0]?.url ?? 'assets/design/placeholder.png';
-  }
-
-  /** Format price as FCFA */
+  /** Prix en FCFA, « Dès » quand il dépend de la variante. */
   formatPrice(p: Product): string {
-    const price = p.price ?? p.variants[0]?.price ?? 0;
-    return `${price.toLocaleString('fr-FR')} FCFA`;
+    const prices = p.variants.length ? p.variants.map(v => v.price) : [p.price ?? 0];
+    const min = Math.min(...prices);
+    return `${Math.max(...prices) > min ? 'Dès ' : ''}${min.toLocaleString('fr-FR')} FCFA`;
   }
 
   addToCart(event: Event, product: Product) {
+    if (needsOptions(product)) {
+      this.openProduct(product.slug, event);
+      return;
+    }
     event.stopPropagation();
-    const firstVariant = product.variants && product.variants.length > 0 ? product.variants[0] : null;
-    const variantLabel = firstVariant ? `${firstVariant.attributes?.color}${firstVariant.attributes?.size ? ' - ' + firstVariant.attributes?.size : ''}` : undefined;
-
-    const cartProduct = {
-      id: product._id,
-      name: product.name,
-      price: product.price ?? firstVariant?.price ?? 0,
-      image: this.getPrimaryImage(product),
-      variant: variantLabel
-    };
-    this.store.dispatch(addToCart({ product: cartProduct, quantity: 1 }));
+    this.store.dispatch(addToCart({ product: toCartProduct(product), quantity: 1 }));
     this.toast.success('Ajouté au panier', product.name);
   }
 

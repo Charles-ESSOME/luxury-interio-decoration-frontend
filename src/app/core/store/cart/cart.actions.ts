@@ -1,18 +1,19 @@
 import { createAction, props } from '@ngrx/store';
+import { CartProduct } from './cart-product';
 
 export const addToCart = createAction(
     '[Cart] Add Item',
-    props<{ product: any, quantity: number }>()
+    props<{ product: CartProduct, quantity: number }>()
 );
 
 export const removeFromCart = createAction(
     '[Cart] Remove Item',
-    props<{ productId: string, variant?: string }>()
+    props<{ product: CartProduct }>()
 );
 
 export const updateQuantity = createAction(
     '[Cart] Update Quantity',
-    props<{ productId: string, variant?: string, quantity: number }>()
+    props<{ product: CartProduct, quantity: number }>()
 );
 
 export const clearCart = createAction(

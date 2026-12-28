@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { ProductsService, Product } from '../../../core/services/products.service';
 import { addToCart } from '../../../core/store/cart/cart.actions';
+import { needsOptions, primaryImage, toCartProduct } from '../../../core/store/cart/cart-product';
 import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
@@ -42,7 +43,7 @@ import { ToastService } from '../../../core/services/toast.service';
             </span>
             </a>
             <!-- Thumbnails -->
-            <div class="flex space-x-2 p-3 overflow-x-auto">
+            <div *ngIf="product.images.length > 1" class="flex space-x-2 p-3 overflow-x-auto">
               <button *ngFor="let img of product.images; let i = index"
                       (click)="mainImage = img.url; selectedImgIdx = i"
                       class="w-16 h-16 rounded-lg overflow-hidden border-2 flex-shrink-0 transition-colors"
@@ -62,7 +63,7 @@ import { ToastService } from '../../../core/services/toast.service';
             </h2>
 
             <!-- Stars -->
-            <div class="flex items-center space-x-1 mb-3">
+            <div *ngIf="product.reviewsCount > 0" class="flex items-center space-x-1 mb-3">
               <ng-container *ngFor="let s of [1,2,3,4,5]">
                 <span class="text-lg" [ngClass]="s <= product.averageRating ? 'text-gold-500' : 'text-gray-300'">★</span>
               </ng-container>
@@ -70,7 +71,7 @@ import { ToastService } from '../../../core/services/toast.service';
             </div>
 
             <p class="text-2xl font-extrabold text-secondary-900 mb-4" style="font-family: 'Montserrat', sans-serif;">
-              À partir de {{ formatPrice(product) }}
+              {{ product.variants.length ? 'À partir de ' : '' }}{{ formatPrice(product) }}
             </p>
 
             <p class="text-sm text-secondary-500 mb-6 leading-relaxed line-clamp-4" style="font-family: 'Montserrat', sans-serif;">
@@ -90,7 +91,7 @@ import { ToastService } from '../../../core/services/toast.service';
             </div>
 
             <div class="flex flex-wrap gap-3">
-              <button (click)="addToCart()"
+              <button *ngIf="!needsOptions(product)" (click)="addToCart()"
                 class="flex-1 min-w-[140px] border-2 border-primary-500 text-primary-500 font-semibold px-6 py-2.5 rounded-md hover:bg-primary-500 hover:text-white transition-all text-sm"
                 style="font-family: 'Montserrat', sans-serif;">
                 Ajouter au panier
@@ -98,7 +99,7 @@ import { ToastService } from '../../../core/services/toast.service';
               <a [routerLink]="['/products', product.slug]"
                 class="flex-1 min-w-[140px] bg-primary-500 text-white font-semibold px-6 py-2.5 rounded-md hover:bg-primary-600 transition-colors text-sm text-center"
                 style="font-family: 'Montserrat', sans-serif;">
-                Commander
+                Voir ce cadeau
               </a>
             </div>
           </div>
@@ -113,6 +114,8 @@ export class FeaturedProductComponent implements OnInit {
   selectedImgIdx = 0;
   isLoading = true;
 
+  readonly needsOptions = needsOptions;
+
   constructor(
     private productsService: ProductsService,
     private store: Store,
@@ -124,8 +127,7 @@ export class FeaturedProductComponent implements OnInit {
       next: (products) => {
         if (products.length > 0) {
           this.product = products[0];
-          const primary = this.product.images.find(img => img.isPrimary);
-          this.mainImage = primary?.url ?? this.product.images[0]?.url ?? '';
+          this.mainImage = primaryImage(this.product);
         }
         this.isLoading = false;
       },
@@ -150,17 +152,7 @@ export class FeaturedProductComponent implements OnInit {
 
   addToCart() {
     if (!this.product) return;
-    const firstVariant = this.product.variants && this.product.variants.length > 0 ? this.product.variants[0] : null;
-    const variantLabel = firstVariant ? `${firstVariant.attributes?.color}${firstVariant.attributes?.size ? ' - ' + firstVariant.attributes?.size : ''}` : undefined;
-
-    const cartProduct = {
-      id: this.product._id,
-      name: this.product.name,
-      price: this.product.price ?? firstVariant?.price ?? 0,
-      image: this.mainImage,
-      variant: variantLabel
-    };
-    this.store.dispatch(addToCart({ product: cartProduct, quantity: 1 }));
+    this.store.dispatch(addToCart({ product: toCartProduct(this.product), quantity: 1 }));
     this.toast.success('Ajouté au panier', this.product.name);
   }
 }

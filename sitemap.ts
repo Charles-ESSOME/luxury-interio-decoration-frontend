@@ -1,4 +1,5 @@
 import { absoluteUrl } from './src/app/core/config/site.config';
+import { OCCASIONS } from './src/app/core/config/occasions';
 
 const API_BASE = process.env['API_INTERNAL_URL'] || 'http://backend:3000';
 const PAGE_SIZE = 100;
@@ -19,6 +20,7 @@ export async function buildSitemap(): Promise<string> {
 
   const entries: Entry[] = [
     ...STATIC_PATHS.map((path) => ({ path })),
+    ...OCCASIONS.map((o) => ({ path: `/occasions/${o.slug}` })),
     ...categories.filter((c) => c.isActive !== false).map((c) => ({ path: `/categories/${encodeURIComponent(c.slug)}` })),
     ...products.map((p) => ({ path: `/products/${encodeURIComponent(p.slug)}`, lastmod: p.updatedAt })),
     // Pas de lastmod : chaque lecture d'un article change sa date de mise à jour dans l'API.

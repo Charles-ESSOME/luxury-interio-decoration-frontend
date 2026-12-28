@@ -1,8 +1,9 @@
 import { createReducer, on } from '@ngrx/store';
 import * as CartActions from './cart.actions';
+import { CartProduct } from './cart-product';
 
 export interface CartItem {
-    product: any;
+    product: CartProduct;
     quantity: number;
 }
 
@@ -11,8 +12,13 @@ export interface CartState {
     total: number;
 }
 
+/** Une ligne du panier : même article, même variante et même texte personnalisé. */
+const sameLine = (a: CartProduct, b: CartProduct): boolean =>
+    a.id === b.id && a.variant === b.variant && a.personalization === b.personalization;
+
 // Persistance Helper Functions
-const CART_STORAGE_KEY = 'décoration intérieure_cart';
+// Nouvelle clé : les paniers d'avant la boutique cadeaux contiennent des articles retirés.
+const CART_STORAGE_KEY = 'lunea_cart';
 
 const loadSavedState = (): CartState | undefined => {
     try {
@@ -49,14 +55,12 @@ export const cartReducer = createReducer(
     initialState,
 
     on(CartActions.addToCart, (state, { product, quantity }) => {
-        const existingItem = state.items.find(item => 
-            item.product.id === product.id && item.product.variant === product.variant
-        );
+        const existingItem = state.items.find(item => sameLine(item.product, product));
         let newItems;
 
         if (existingItem) {
             newItems = state.items.map(item =>
-                (item.product.id === product.id && item.product.variant === product.variant)
+                sameLine(item.product, product)
                     ? { ...item, quantity: item.quantity + quantity }
                     : item
             );
@@ -73,10 +77,8 @@ export const cartReducer = createReducer(
         return newState;
     }),
 
-    on(CartActions.removeFromCart, (state, { productId, variant }) => {
-        const newItems = state.items.filter(item => 
-            !(item.product.id === productId && item.product.variant === variant)
-        );
+    on(CartActions.removeFromCart, (state, { product }) => {
+        const newItems = state.items.filter(item => !sameLine(item.product, product));
         const newState = {
             ...state,
             items: newItems,
@@ -86,9 +88,9 @@ export const cartReducer = createReducer(
         return newState;
     }),
 
-    on(CartActions.updateQuantity, (state, { productId, variant, quantity }) => {
+    on(CartActions.updateQuantity, (state, { product, quantity }) => {
         const newItems = state.items.map(item =>
-            (item.product.id === productId && item.product.variant === variant)
+            sameLine(item.product, product)
                 ? { ...item, quantity }
                 : item
         );
