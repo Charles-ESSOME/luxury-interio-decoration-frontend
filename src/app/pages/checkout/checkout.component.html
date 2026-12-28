@@ -161,82 +161,23 @@
       <!-- STEP 2: PAYMENT -->
       <div *ngIf="currentStep === 2" class="animate-in fade-in slide-in-from-bottom-4 duration-500">
         <h1 class="text-3xl font-black text-black uppercase tracking-tight mb-3">Mode de Paiement</h1>
-        <p class="text-gray-500 font-medium mb-8">Choisissez votre moyen de paiement préféré.</p>
+        <p class="text-gray-500 font-medium mb-8">Réglez votre commande en ligne, par Mobile Money ou par carte.</p>
 
-        <!-- Payment Method Selector: 2 options -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <!-- Mobile Money -->
-          <label class="relative flex flex-col items-center p-6 border-2 rounded-3xl cursor-pointer transition-all hover:bg-gray-50 text-center"
-                 [ngClass]="paymentMethod === 'om_momo' ? 'border-primary-500 bg-primary-500/5 ring-4 ring-primary-500/10' : 'border-gray-200'">
-            <input type="radio" name="payment" [(ngModel)]="paymentMethod" value="om_momo" class="sr-only">
-            <div class="flex gap-2 mb-4 h-12 items-center justify-center">
-              <img src="assets/design/om_logo.png" alt="Orange Money" class="h-10 object-contain rounded-lg">
-              <img src="assets/design/momo_logo.png" alt="MTN MoMo" class="h-10 object-contain rounded-lg">
-            </div>
-            <p class="font-black text-black uppercase tracking-tight text-sm">Mobile Money</p>
-            <p class="text-[10px] text-gray-500 font-medium mt-2 leading-tight">Orange Money & MTN MoMo.</p>
-            <div class="mt-4 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all"
-                 [ngClass]="paymentMethod === 'om_momo' ? 'border-primary-500 bg-primary-500' : 'border-gray-300'">
-              <svg *ngIf="paymentMethod === 'om_momo'" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-            </div>
-          </label>
-
-          <!-- Carte Bancaire -->
-          <label class="relative flex flex-col items-center p-6 border-2 rounded-3xl cursor-pointer transition-all hover:bg-gray-50 text-center"
-                 [ngClass]="paymentMethod === 'card' ? 'border-primary-500 bg-primary-500/5 ring-4 ring-primary-500/10' : 'border-gray-200'">
-            <input type="radio" name="payment" [(ngModel)]="paymentMethod" value="card" class="sr-only">
-            <div class="flex gap-2 mb-4 h-12 items-center justify-center">
-              <img src="assets/design/visa-master_logo.png" alt="Carte Bancaire" class="h-12 object-contain">
-            </div>
-            <p class="font-black text-black uppercase tracking-tight text-sm">Carte Bancaire</p>
-            <p class="text-[10px] text-gray-500 font-medium mt-2 leading-tight">Visa, Mastercard sécurisé par SSL.</p>
-            <div class="mt-4 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all"
-                 [ngClass]="paymentMethod === 'card' ? 'border-primary-500 bg-primary-500' : 'border-gray-300'">
-              <svg *ngIf="paymentMethod === 'card'" class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-            </div>
-          </label>
-        </div>
-
-        <!-- Sub-options for OM/MoMo -->
-        <div *ngIf="paymentMethod === 'om_momo'" class="mb-10 p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-[2rem] border border-gray-200 shadow-sm animate-in fade-in slide-in-from-top-4 duration-300">
-           <div class="text-center mb-6">
-             <h3 class="text-lg font-black uppercase tracking-tight text-black">Sélectionnez votre opérateur</h3>
-           </div>
-           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-             <!-- Orange Money -->
-             <button (click)="momoProvider = 'orange'" class="relative overflow-hidden flex flex-col items-center p-6 rounded-2xl border-2 transition-all"
-                     [ngClass]="momoProvider === 'orange' ? 'border-[#FF6600] bg-[#FF6600]/5 ring-4 ring-[#FF6600]/20' : 'bg-white border-gray-200 hover:border-[#FF6600]/50 hover:bg-[#FF6600]/5'">
-               <div *ngIf="momoProvider === 'orange'" class="absolute top-3 right-3 w-5 h-5 bg-[#FF6600] rounded-full flex items-center justify-center text-white">
-                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-               </div>
-               <div class="h-16 flex items-center justify-center mb-4">
-                  <img src="assets/design/om_logo.png" alt="Orange Money" class="max-h-full object-contain drop-shadow-sm">
-               </div>
-               <span class="font-black text-black uppercase tracking-tight">Orange Money</span>
-             </button>
-             
-             <!-- MTN MoMo -->
-             <button (click)="momoProvider = 'mtn'" class="relative overflow-hidden flex flex-col items-center p-6 rounded-2xl border-2 transition-all"
-                     [ngClass]="momoProvider === 'mtn' ? 'border-[#FFCC00] bg-[#FFCC00]/5 ring-4 ring-[#FFCC00]/20' : 'bg-white border-gray-200 hover:border-[#FFCC00]/50 hover:bg-[#FFCC00]/5'">
-               <div *ngIf="momoProvider === 'mtn'" class="absolute top-3 right-3 w-5 h-5 bg-[#FFCC00] rounded-full flex items-center justify-center text-black">
-                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-               </div>
-               <div class="h-16 flex items-center justify-center mb-4">
-                  <img src="assets/design/momo_logo.png" alt="MTN Mobile Money" class="max-h-full object-contain drop-shadow-sm">
-               </div>
-               <span class="font-black text-black uppercase tracking-tight">MTN MoMo</span>
-             </button>
-           </div>
-           
-           <div class="mt-8 flex items-start gap-4 p-5 bg-blue-50/70 rounded-2xl border border-blue-100">
-             <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center flex-shrink-0">
-               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-             </div>
-             <p class="text-xs text-blue-900 leading-relaxed font-medium mt-0.5">
-               <span class="font-bold">Gardez votre téléphone à portée de main !</span><br>
-               Une fenêtre sécurisée s'ouvrira pour vous demander votre numéro, puis vous recevrez une demande de confirmation (code secret) directement sur votre mobile.
-             </p>
-           </div>
+        <!-- Le moyen de paiement se choisit sur la page SasPay -->
+        <div *ngIf="payable > 0" class="mb-10 p-6 sm:p-8 border-2 border-primary-500 bg-primary-500/5 rounded-[2rem]">
+          <div class="flex flex-wrap items-center gap-4 mb-5">
+            <img src="assets/design/om_logo.png" alt="Orange Money" class="h-10 object-contain rounded-lg">
+            <img src="assets/design/momo_logo.png" alt="MTN MoMo" class="h-10 object-contain rounded-lg">
+            <img src="assets/design/visa-master_logo.png" alt="Visa et Mastercard" class="h-10 object-contain">
+          </div>
+          <h3 class="font-black text-black uppercase tracking-tight text-sm mb-2">Paiement sécurisé avec SasPay</h3>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Vous choisirez votre moyen de paiement sur la page suivante. Avec Mobile Money, gardez votre téléphone
+            à portée de main : vous y confirmerez le paiement avec votre code secret.
+          </p>
+          <p class="text-sm text-gray-600 leading-relaxed mt-2">
+            Selon l'opérateur, des frais de paiement peuvent s'ajouter.
+          </p>
         </div>
 
         <!-- Parrainage & avoir -->
@@ -279,7 +220,7 @@
           </button>
           <button (click)="validateOrder()" [disabled]="isLoading"
                   class="flex-1 px-12 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-primary-700 transition-all shadow-xl disabled:bg-gray-300">
-            {{ isLoading ? 'Traitement...' : payable <= 0 ? 'Valider ma commande' : paymentMethod === 'card' ? 'Payer par Carte Bancaire' : 'Payer avec ' + (momoProvider === 'orange' ? 'Orange Money' : 'MTN MoMo') }}
+            {{ isLoading ? 'Traitement...' : payable <= 0 ? 'Valider ma commande' : 'Payer ' + payable.toLocaleString('fr-FR') + ' FCFA' }}
           </button>
         </div>
       </div>
@@ -297,7 +238,7 @@
           <a routerLink="/products" class="px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-primary-700 transition-all shadow-xl">
             Continuer mes achats
           </a>
-          <a routerLink="/profile" class="px-10 py-5 bg-white text-black border-2 border-black font-black rounded-2xl uppercase tracking-widest hover:bg-gray-50 transition-all">
+          <a routerLink="/auth/profile" class="px-10 py-5 bg-white text-black border-2 border-black font-black rounded-2xl uppercase tracking-widest hover:bg-gray-50 transition-all">
             Suivre ma commande
           </a>
         </div>

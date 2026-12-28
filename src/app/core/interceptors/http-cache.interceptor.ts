@@ -10,6 +10,11 @@ export const httpCacheInterceptor: HttpInterceptorFn = (req, next) => {
         return next(req);
     }
 
+    // L'état d'un paiement se relit toutes les quelques secondes : une réponse gardée masquerait la confirmation.
+    if (req.url.includes('/payments/')) {
+        return next(req);
+    }
+
     const cached = cache.get(req.urlWithParams);
     if (cached && Date.now() < cached.expiry) {
         return of(cached.response.clone());
