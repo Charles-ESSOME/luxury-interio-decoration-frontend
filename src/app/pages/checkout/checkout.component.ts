@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { RouterModule, Router } from '@angular/router';
@@ -12,9 +12,6 @@ import { OrdersService, CreateOrderDto } from '../../core/services/orders.servic
 import { PaymentsService } from '../../core/services/payments.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ReferralsService, ReferralCodeCheck } from '../../core/services/referrals.service';
-import { environment } from '../../../environments/environment';
-
-declare var FlutterwaveCheckout: any;
 
 @Component({
   selector: 'app-checkout',
@@ -74,8 +71,8 @@ export class CheckoutComponent implements OnInit {
     return this.cartTotal - this.creditApplied;
   }
 
-  paymentMethod = 'om_momo'; // 'om_momo' | 'card'
-  momoProvider = 'orange'; // 'orange' | 'mtn'
+  /** Commande déjà enregistrée dont la page de paiement n'a pas pu s'ouvrir : on la reprend telle quelle. */
+  private pendingOrderId: string | null = null;
 
   constructor(
     private store: Store,
@@ -231,14 +228,27 @@ export class CheckoutComponent implements OnInit {
 
   prevStep() {
     if (this.currentStep > 1) {
+      // L'adresse peut changer : la prochaine validation créera une nouvelle commande.
+      this.pendingOrderId = null;
       this.currentStep--;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
+  /** Retour arrière depuis SasPay : le navigateur peut rendre la page figée sur « Traitement... ». */
+  @HostListener('window:pageshow', ['$event'])
+  onPageShow(event: PageTransitionEvent) {
+    if (event.persisted) this.isLoading = false;
+  }
+
   validateOrder() {
-    if (this.shippingForm.invalid) return;
-    
+    if (this.shippingForm.invalid || this.isLoading) return;
+
+    if (this.pendingOrderId) {
+      this.openPaymentPage(this.pendingOrderId);
+      return;
+    }
+
     this.isLoading = true;
     this.orderError = '';
 
@@ -269,7 +279,7 @@ export class CheckoutComponent implements OnInit {
           shippingFee: 0,
           discount: 0,
           totalAmount: total,
-          paymentMethod: this.paymentMethod,
+          paymentMethod: 'saspay',
           notes: this.shippingForm.value.notes || undefined,
           referralCode: this.referralCheck?.valid ? this.referralCode.trim() : undefined,
           creditToUse: this.creditApplied || undefined
@@ -292,66 +302,8 @@ export class CheckoutComponent implements OnInit {
               return;
             }
 
-            // Step 2: Open Flutterwave Inline Modal
-            // Map payment method to Flutterwave payment_options
-            const paymentOptions = this.paymentMethod === 'om_momo' ? 'mobilemoneyxaf' : 'card';
-            const orderId = order._id;
-            const txRef = `DL-${orderId}-${Date.now()}`;
-            
-            FlutterwaveCheckout({
-              public_key: environment?.flutterwavePublicKey,
-              tx_ref: txRef,
-              amount: amountToPay,
-              currency: 'XAF',
-              payment_options: paymentOptions,
-              meta: {
-                order_id: orderId,
-                momo_provider: this.paymentMethod === 'om_momo' ? this.momoProvider : null,
-              },
-              customer: {
-                email: this.shippingForm.value.email!,
-                phone_number: this.shippingForm.value.phone!,
-                name: `${this.shippingForm.value.firstName} ${this.shippingForm.value.lastName}`,
-              },
-              customizations: {
-                title: 'LUNÉA',
-                description: `Paiement - Commande #${orderId.slice(-6)}`,
-                logo: `${window.location.origin}/assets/design/logo_lunea.jpg`,
-              },
-              callback: (response: any) => {
-                const txId = response?.transaction_id || response?.id;
-                if (!txId) {
-                  this.isLoading = false;
-                  this.orderError = "Transaction invalide. Veuillez réessayer.";
-                  return;
-                }
-
-                // Confirm server-side: verify transaction + mark order paid if successful.
-                this.paymentsService.confirmFlutterwavePayment(orderId, txId.toString()).subscribe({
-                  next: (res) => {
-                    if (res?.verification?.status === 'successful') {
-                      this.store.dispatch(clearCart());
-                    }
-                    this.router.navigate(['/checkout/verify'], {
-                      queryParams: {
-                        order_id: orderId,
-                        transaction_id: txId,
-                        status: res?.verification?.status,
-                        tx_ref: res?.verification?.txRef,
-                      }
-                    });
-                  },
-                  error: () => {
-                    this.isLoading = false;
-                    this.orderError = "Erreur lors de la confirmation du paiement. Contactez le support avec votre ID de commande.";
-                  }
-                });
-              },
-              onclose: () => {
-                this.isLoading = false;
-                // Just close the modal, allow the user to try again
-              }
-            });
+            this.pendingOrderId = order._id;
+            this.openPaymentPage(order._id);
           },
           error: (err) => {
             this.isLoading = false;
@@ -360,6 +312,26 @@ export class CheckoutComponent implements OnInit {
           }
         });
       });
+    });
+  }
+
+  /** Envoie le client sur la page SasPay ; il revient sur /checkout/verify une fois le paiement réussi. */
+  private openPaymentPage(orderId: string) {
+    this.isLoading = true;
+    this.orderError = '';
+    this.paymentsService.startCheckout(orderId).subscribe({
+      next: (res) => {
+        if (res.checkoutUrl && res.status !== 'paid') {
+          window.location.href = res.checkoutUrl;
+        } else {
+          this.router.navigate(['/checkout/verify'], { queryParams: { order_id: orderId } });
+        }
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.orderError = "Votre commande est enregistrée, mais la page de paiement ne s'est pas ouverte. Réessayez dans un instant.";
+        console.error('Payment Error:', err);
+      }
     });
   }
 }

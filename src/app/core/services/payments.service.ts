@@ -3,68 +3,37 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
-export interface FlutterwaveInitRequest {
+export type PaymentState = 'paid' | 'pending' | 'failed' | 'expired' | 'none';
+
+export interface CheckoutStart {
+    status: PaymentState;
+    /** Page de paiement SasPay ; absente si la commande est déjà payée. */
+    checkoutUrl?: string;
+}
+
+export interface OrderPaymentStatus {
     orderId: string;
-    amount: number;
-    currency?: string;
-    customerEmail: string;
-    customerName: string;
-    customerPhone: string;
-    paymentMethod: string;
-    momoProvider?: string;
-    description?: string;
-}
-
-export interface FlutterwaveInitResponse {
-    status: string;
-    paymentLink: string;
-    txRef: string;
-}
-
-export interface FlutterwaveVerifyResponse {
-    status: string;
-    txRef: string;
+    status: PaymentState;
     amount: number;
     currency: string;
-    paymentType: string;
-    orderId: string;
-    customerEmail: string;
-}
-
-export interface FlutterwaveConfirmResponse {
-    verification: FlutterwaveVerifyResponse;
-    order: any;
+    reference?: string;
 }
 
 @Injectable({
     providedIn: 'root'
 })
 export class PaymentsService {
-    private apiUrl = `${environment.apiUrl}/payments`;
+    private apiUrl = `${environment.apiUrl}/payments/saspay/orders`;
 
     constructor(private http: HttpClient) {}
 
-    // ── Flutterwave ─────────────────────────────────────────────────────────────
-
-    initializeFlutterwavePayment(data: FlutterwaveInitRequest): Observable<FlutterwaveInitResponse> {
-        return this.http.post<FlutterwaveInitResponse>(`${this.apiUrl}/flutterwave/initialize`, data);
+    /** Ouvre la page de paiement d'une commande, ou retrouve celle déjà ouverte. */
+    startCheckout(orderId: string): Observable<CheckoutStart> {
+        return this.http.post<CheckoutStart>(`${this.apiUrl}/${encodeURIComponent(orderId)}/checkout`, {});
     }
 
-    verifyFlutterwavePayment(transactionId: string): Observable<FlutterwaveVerifyResponse> {
-        return this.http.get<FlutterwaveVerifyResponse>(`${this.apiUrl}/flutterwave/verify/${transactionId}`);
-    }
-
-    confirmFlutterwavePayment(orderId: string, transactionId: string): Observable<FlutterwaveConfirmResponse> {
-        return this.http.post<FlutterwaveConfirmResponse>(`${this.apiUrl}/flutterwave/confirm`, { orderId, transactionId });
-    }
-
-    // ── Legacy (kept for compatibility) ─────────────────────────────────────────
-
-    createPaymentIntent(amount: number, currency: string = 'xaf'): Observable<{ clientSecret: string; id: string }> {
-        return this.http.post<{ clientSecret: string; id: string }>(`${this.apiUrl}/create-intent`, { amount, currency });
-    }
-
-    createMobilePayment(amount: number, description: string, orderId: string): Observable<{ token: string; url: string }> {
-        return this.http.post<{ token: string; url: string }>(`${this.apiUrl}/create-mobile-payment`, { amount, description, orderId });
+    /** État réel du paiement, relu par le serveur auprès de SasPay. */
+    getStatus(orderId: string): Observable<OrderPaymentStatus> {
+        return this.http.get<OrderPaymentStatus>(`${this.apiUrl}/${encodeURIComponent(orderId)}/status`);
     }
 }
