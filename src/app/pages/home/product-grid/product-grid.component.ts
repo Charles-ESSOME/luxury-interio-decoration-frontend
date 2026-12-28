@@ -5,6 +5,7 @@ import { Store } from '@ngrx/store';
 import { ProductsService, Product, PaginatedProducts } from '../../../core/services/products.service';
 import { CategoriesService, Category } from '../../../core/services/categories.service';
 import { addToCart } from '../../../core/store/cart/cart.actions';
+import { needsOptions, primaryImage, toCartProduct } from '../../../core/store/cart/cart-product';
 import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
@@ -17,7 +18,7 @@ import { ToastService } from '../../../core/services/toast.service';
       <!-- Section Title -->
       <div class="flex items-center justify-between mb-6">
         <h2 class="text-xl md:text-2xl font-bold text-secondary-900" style="font-family: 'Cormorant Garamond', serif;">
-          Nos <span class="text-primary-500">Produits</span>
+          Nos idées <span class="text-primary-500">cadeaux</span>
         </h2>
         <a routerLink="/products" class="text-xs font-bold text-secondary-400 hover:text-primary-500 transition-colors uppercase tracking-widest flex items-center gap-1" style="font-family: 'Montserrat', sans-serif;">
           Tout voir
@@ -67,7 +68,7 @@ import { ToastService } from '../../../core/services/toast.service';
               <span *ngIf="product.isFeatured"
                     class="absolute top-2 right-2 bg-primary-500 text-white text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full"
                     style="font-family: 'Montserrat', sans-serif;">
-                Vedette
+                Coup de cœur
               </span>
             </div>
           </a>
@@ -78,8 +79,8 @@ import { ToastService } from '../../../core/services/toast.service';
               <h3 class="text-xs md:text-sm font-semibold text-secondary-900 truncate mb-0.5" style="font-family: 'Montserrat', sans-serif;">{{product.name}}</h3>
               <p class="text-[10px] text-secondary-400 mb-0.5 font-medium" style="font-family: 'Montserrat', sans-serif;">LUNÉA</p>
 
-              <!-- Stars -->
-              <div class="flex text-gold-500 text-[10px] mb-1">
+              <!-- Stars : seulement s'il y a des avis -->
+              <div *ngIf="product.reviewsCount > 0" class="flex text-gold-500 text-[10px] mb-1">
                 <ng-container *ngFor="let s of [1,2,3,4,5]">
                   <span [class.text-gray-300]="s > product.averageRating">★</span>
                 </ng-container>
@@ -99,7 +100,7 @@ import { ToastService } from '../../../core/services/toast.service';
               <button (click)="onAddToCart($event, product)"
                       class="w-full bg-primary-500 text-white font-semibold py-2 rounded-lg text-xs hover:bg-primary-600 transition-colors"
                       style="font-family: 'Montserrat', sans-serif;">
-                Ajouter au panier
+                {{ needsOptions(product) ? 'Choisir' : 'Ajouter au panier' }}
               </button>
             </div>
            </a>
@@ -142,6 +143,9 @@ export class ProductGridComponent implements OnInit {
   showAll = false;
   readonly initialCount = 8;
 
+  readonly getPrimaryImage = primaryImage;
+  readonly needsOptions = needsOptions;
+
   constructor(
     private productsService: ProductsService,
     private categoriesService: CategoriesService,
@@ -151,7 +155,7 @@ export class ProductGridComponent implements OnInit {
 
   ngOnInit() {
     this.categoriesService.getAll().subscribe({
-      next: (cats) => { this.categories = cats; },
+      next: (cats) => { this.categories = cats.filter(c => c.isActive !== false); },
       error: () => { }
     });
     this.loadProducts();
@@ -184,11 +188,6 @@ export class ProductGridComponent implements OnInit {
     return this.showAll ? this.allProducts : this.allProducts.slice(0, this.initialCount);
   }
 
-  getPrimaryImage(product: Product): string {
-    const primary = product.images.find(img => img.isPrimary);
-    return primary?.url ?? product.images[0]?.url ?? 'assets/design/placeholder.png';
-  }
-
   getColors(product: Product): string[] {
     return [...new Set(
       product.variants.map(v => v.attributes?.color).filter(Boolean) as string[]
@@ -199,24 +198,17 @@ export class ProductGridComponent implements OnInit {
     if (product.variants.length === 0) {
       return `${(product.price ?? 0).toLocaleString('fr-FR')} FCFA`;
     }
-    const min = Math.min(...product.variants.map(v => v.price));
-    return `Dès ${min.toLocaleString('fr-FR')} FCFA`;
+    const prices = product.variants.map(v => v.price);
+    const min = Math.min(...prices);
+    return `${Math.max(...prices) > min ? 'Dès ' : ''}${min.toLocaleString('fr-FR')} FCFA`;
   }
 
   onAddToCart(event: Event, product: Product) {
+    // Taille ou texte à choisir : le clic suit le lien vers la fiche.
+    if (needsOptions(product)) return;
     event.preventDefault();
     event.stopPropagation();
-    const firstVariant = product.variants && product.variants.length > 0 ? product.variants[0] : null;
-    const variantLabel = firstVariant ? `${firstVariant.attributes?.color}${firstVariant.attributes?.size ? ' - ' + firstVariant.attributes?.size : ''}` : undefined;
-
-    const cartProduct = {
-      id: product._id,
-      name: product.name,
-      price: product.price ?? firstVariant?.price ?? 0,
-      image: this.getPrimaryImage(product),
-      variant: variantLabel
-    };
-    this.store.dispatch(addToCart({ product: cartProduct, quantity: 1 }));
+    this.store.dispatch(addToCart({ product: toCartProduct(product), quantity: 1 }));
     this.toast.success('Ajouté au panier', product.name);
   }
 }

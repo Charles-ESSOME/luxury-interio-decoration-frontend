@@ -1,13 +1,27 @@
 <!-- product-list.component.html -->
 <div class="max-w-7xl mx-auto px-4 lg:px-8 py-8">
 
+    <!-- Bandeau d'une occasion -->
+    <div *ngIf="occasion" class="relative rounded-2xl overflow-hidden mb-8 h-56 md:h-72">
+        <img [src]="occasion.image" [alt]="occasion.title" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-900/95 via-primary-900/75 to-primary-900/30 md:via-primary-900/60 md:to-transparent"></div>
+        <div class="absolute inset-0 flex flex-col justify-center px-6 md:px-12 max-w-2xl">
+            <p class="text-gold-300 text-xs md:text-sm font-semibold uppercase tracking-widest mb-2">{{ occasion.title }}</p>
+            <h1 *ngIf="!selectedProductSlug; else occasionTitle" class="text-3xl md:text-5xl font-heading font-bold text-white leading-tight">{{ occasion.slogan }}</h1>
+            <ng-template #occasionTitle>
+                <p class="text-3xl md:text-5xl font-heading font-bold text-white leading-tight">{{ occasion.slogan }}</p>
+            </ng-template>
+            <p class="hidden sm:block text-gray-200 text-sm mt-3">{{ occasion.description }}</p>
+        </div>
+    </div>
+
     <!-- Titre : la fiche produit ouverte par-dessus la liste porte le sien -->
-    <div class="mb-6">
-        <h1 *ngIf="!selectedProductSlug; else listTitle" class="text-3xl md:text-4xl font-heading font-bold text-secondary-900">{{ category?.name || "Catalogue de décoration d'intérieur" }}</h1>
+    <div *ngIf="!occasion" class="mb-6">
+        <h1 *ngIf="!selectedProductSlug; else listTitle" class="text-3xl md:text-4xl font-heading font-bold text-secondary-900">{{ category?.name || "Tous nos cadeaux" }}</h1>
         <ng-template #listTitle>
-            <p class="text-3xl md:text-4xl font-heading font-bold text-secondary-900">{{ category?.name || "Catalogue de décoration d'intérieur" }}</p>
+            <p class="text-3xl md:text-4xl font-heading font-bold text-secondary-900">{{ category?.name || "Tous nos cadeaux" }}</p>
         </ng-template>
-        <p *ngIf="category?.description" class="text-sm text-secondary-500 mt-2 max-w-2xl">{{ category?.description }}</p>
+        <p class="text-sm text-secondary-500 mt-2 max-w-2xl">{{ category?.description || "Coffrets, parfums, tableaux personnalisés et petites douceurs : choisissez selon l'occasion, la catégorie ou votre budget." }}</p>
     </div>
 
     <!-- Breadcrumbs & Toolbar -->
@@ -89,7 +103,7 @@
                     <ul class="space-y-2 text-sm">
                         <li>
                             <a routerLink="/products" class="block text-secondary-600 hover:text-primary-500 font-semibold transition-colors"
-                                [class.text-primary-600]="!category">Tout voir</a>
+                                [class.text-primary-600]="!category && !occasion">Tout voir</a>
                         </li>
                         <li *ngFor="let cat of categories">
                             <a [routerLink]="['/categories', cat.slug]" class="block text-secondary-600 hover:text-primary-500 transition-colors"
@@ -99,41 +113,28 @@
                     </ul>
                 </div>
 
-                <!-- Style Filter -->
+                <!-- Occasions -->
                 <div>
-                    <h3 class="font-bold text-secondary-900 text-sm uppercase tracking-wider mb-3" style="font-family: 'Montserrat', sans-serif;">Style</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <button *ngFor="let style of styles"
-                                (click)="toggleStyle(style)"
-                                class="text-xs px-3 py-1.5 rounded-full border transition-colors"
-                                [ngClass]="selectedStyle === style ? 'bg-primary-500 text-white border-primary-500' : 'border-gray-200 text-secondary-600 hover:border-primary-300'">
-                            {{style}}
-                        </button>
-                    </div>
+                    <h3 class="font-bold text-secondary-900 text-sm uppercase tracking-wider mb-3" style="font-family: 'Montserrat', sans-serif;">Occasions</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li *ngFor="let item of occasions">
+                            <a [routerLink]="['/occasions', item.slug]" class="block text-secondary-600 hover:text-primary-500 transition-colors"
+                                [class.font-bold]="occasion?.slug === item.slug"
+                                [class.text-primary-600]="occasion?.slug === item.slug">{{ item.label }}</a>
+                        </li>
+                    </ul>
                 </div>
 
-                <!-- Matière Filter -->
+                <!-- Budget -->
                 <div>
-                    <h3 class="font-bold text-secondary-900 text-sm uppercase tracking-wider mb-3" style="font-family: 'Montserrat', sans-serif;">Matière</h3>
+                    <h3 class="font-bold text-secondary-900 text-sm uppercase tracking-wider mb-3" style="font-family: 'Montserrat', sans-serif;">Budget</h3>
                     <div class="flex flex-wrap gap-2">
-                        <button *ngFor="let mat of materials"
-                                (click)="toggleMaterial(mat)"
+                        <button *ngFor="let budget of budgets"
+                                (click)="toggleBudget(budget)"
+                                [attr.aria-pressed]="selectedBudget === budget"
                                 class="text-xs px-3 py-1.5 rounded-full border transition-colors"
-                                [ngClass]="selectedMaterial === mat ? 'bg-primary-500 text-white border-primary-500' : 'border-gray-200 text-secondary-600 hover:border-primary-300'">
-                            {{mat}}
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Couleur Filter -->
-                <div>
-                    <h3 class="font-bold text-secondary-900 text-sm uppercase tracking-wider mb-3" style="font-family: 'Montserrat', sans-serif;">Couleur</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <button *ngFor="let color of colors"
-                                (click)="toggleColor(color)"
-                                class="text-xs px-3 py-1.5 rounded-full border transition-colors"
-                                [ngClass]="selectedColor === color ? 'bg-primary-500 text-white border-primary-500' : 'border-gray-200 text-secondary-600 hover:border-primary-300'">
-                            {{color}}
+                                [ngClass]="selectedBudget === budget ? 'bg-primary-500 text-white border-primary-500' : 'border-gray-200 text-secondary-600 hover:border-primary-300'">
+                            {{ budget.label }}
                         </button>
                     </div>
                 </div>
@@ -190,7 +191,7 @@
                                 <h3 class="font-bold text-sm text-secondary-900 leading-snug mt-1 mb-1 line-clamp-2">
                                     <a [href]="'/products/' + product.slug" (click)="openProduct(product.slug, $event)">{{product.name}}</a></h3>
                                 <!-- Stars -->
-                                <div class="flex text-gold-500 text-xs mb-2">
+                                <div *ngIf="product.reviewsCount > 0" class="flex text-gold-500 text-xs mb-2">
                                     <ng-container *ngFor="let s of [1,2,3,4,5]">
                                         <span [class.text-gray-300]="s > product.averageRating">★</span>
                                     </ng-container>
@@ -198,12 +199,12 @@
                                 <p class="font-extrabold text-secondary-900 mb-4">{{ formatPrice(product) }}</p>
                                 <!-- Action buttons -->
                                 <div class="flex items-center justify-between gap-2">
-                                    <button (click)="addToCart($event, product)" title="Ajouter au panier"
+                                    <button (click)="addToCart($event, product)" [title]="needsOptions(product) ? 'Choisir les options' : 'Ajouter au panier'"
                                         class="flex-1 flex justify-center items-center bg-secondary-800 text-white py-2 px-2 rounded hover:bg-secondary-700 transition-colors">
                                         <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
                                         </svg>
-                                        <span class="hidden sm:inline-block text-xs font-semibold ml-1">Ajouter</span>
+                                        <span class="hidden sm:inline-block text-xs font-semibold ml-1">{{ needsOptions(product) ? 'Choisir' : 'Ajouter' }}</span>
                                     </button>
                                     
                                     <button (click)="openProduct(product.slug, $event)" title="Voir le produit"
@@ -233,7 +234,7 @@
                             <div class="flex-1 p-5 flex flex-col justify-center">
                                 <span class="text-[10px] uppercase text-secondary-400 font-semibold tracking-wider">LUNÉA</span>
                                 <h3 class="text-lg font-bold text-secondary-900 leading-snug mt-1 mb-1"><a [href]="'/products/' + product.slug" (click)="openProduct(product.slug, $event)">{{product.name}}</a></h3>
-                                <div class="flex text-gold-500 text-xs mb-2">
+                                <div *ngIf="product.reviewsCount > 0" class="flex text-gold-500 text-xs mb-2">
                                     <ng-container *ngFor="let s of [1,2,3,4,5]">
                                         <span [class.text-gray-300]="s > product.averageRating">★</span>
                                     </ng-container>
@@ -243,7 +244,7 @@
                                 <div class="flex space-x-3 w-max">
                                     <button (click)="addToCart($event, product)"
                                         class="bg-primary-500 text-white text-xs font-semibold py-2 px-6 rounded hover:bg-primary-600 transition-colors">
-                                        Ajouter au panier
+                                        {{ needsOptions(product) ? 'Choisir les options' : 'Ajouter au panier' }}
                                     </button>
                                 </div>
                             </div>

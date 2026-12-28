@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { selectCartTotalCount } from '../../core/store/cart/cart.selectors';
 import { Observable } from 'rxjs';
+import { OCCASIONS } from '../../core/config/occasions';
+import { CategoriesService, Category } from '../../core/services/categories.service';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
@@ -97,10 +99,16 @@ import { AuthService } from '../../core/services/auth.service';
           <hr class="my-3 border-gray-100">
           <!-- Catalogue categories -->
           <p class="px-6 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Catégories</p>
-          <a *ngFor="let cat of catalogCategories" [routerLink]="cat.path"
+          <a *ngFor="let cat of catalogCategories" [routerLink]="['/categories', cat.slug]"
              class="block px-8 py-2.5 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700 transition-colors"
              (click)="mobileMenuOpen = false">
-            {{cat.label}}
+            {{cat.name}}
+          </a>
+          <p class="px-6 py-2 mt-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Occasions</p>
+          <a *ngFor="let occasion of occasions" [routerLink]="['/occasions', occasion.slug]"
+             class="block px-8 py-2.5 text-sm text-gray-600 hover:bg-primary-50 hover:text-primary-700 transition-colors"
+             (click)="mobileMenuOpen = false">
+            {{occasion.label}}
           </a>
         </div>
       </nav>
@@ -125,7 +133,7 @@ import { AuthService } from '../../core/services/auth.service';
     }
   `]
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   mobileMenuOpen = false;
   cartCount$: Observable<number>;
   isLoggedIn$: Observable<boolean>;
@@ -133,28 +141,29 @@ export class HeaderComponent {
 
   navLinks = [
     { label: 'Accueil', path: '/', exact: true },
-    { label: 'Catalogue', path: '/products', exact: false },
+    { label: 'Boutique', path: '/products', exact: false },
+    { label: 'Coffrets', path: '/categories/coffrets-cadeaux', exact: false },
+    { label: 'Personnalisés', path: '/categories/tableaux-personnalises', exact: false },
     { label: 'Inspirations', path: '/gallery', exact: false },
     { label: 'A Propos', path: '/about', exact: false },
     { label: 'Blog', path: '/blog', exact: false },
-    { label: 'Nous Contacter', path: '/contact', exact: false },
+    { label: 'Contact', path: '/contact', exact: false },
   ];
 
-  catalogCategories = [
-    { label: 'Tableaux Décoratifs', path: '/products' },
-    { label: 'Miroirs', path: '/products' },
-    { label: 'Horloges Murales', path: '/products' },
-    { label: 'Photos Décoratives', path: '/products' },
-    { label: 'Accessoires Déco', path: '/products' },
-    { label: 'Pots de Fleurs', path: '/products' },
-    { label: 'Tableaux d\'Art', path: '/products' },
-    { label: 'Décoration Murale', path: '/products' },
-  ];
+  readonly occasions = OCCASIONS;
+  catalogCategories: Category[] = [];
 
-  constructor(private store: Store, private authService: AuthService) {
+  constructor(private store: Store, private authService: AuthService, private categoriesService: CategoriesService) {
     this.cartCount$ = this.store.select(selectCartTotalCount);
     this.isLoggedIn$ = this.authService.isLoggedIn$;
     this.user$ = this.authService.user$;
+  }
+
+  ngOnInit() {
+    this.categoriesService.getAll().subscribe({
+      next: (cats) => { this.catalogCategories = cats.filter(c => c.isActive !== false); },
+      error: () => { /* le lien Boutique reste disponible */ }
+    });
   }
 
 }

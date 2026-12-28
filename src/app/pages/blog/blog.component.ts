@@ -18,7 +18,7 @@ import { SeoService } from '../../core/services/seo.service';
            </h1>
            <p class="text-sm font-bold text-gray-500 mt-2 italic flex items-center gap-1 uppercase tracking-widest">
              <span class="w-1.5 h-1.5 bg-primary-800 rounded-full block"></span>
-             Conseils, Routine et Tendances Déco
+             Conseils et idées cadeaux
            </p>
         </div>
       </section>
@@ -40,7 +40,7 @@ import { SeoService } from '../../core/services/seo.service';
         <section *ngIf="featuredPost" class="max-w-7xl mx-auto px-6 mb-20 group cursor-pointer" [routerLink]="['/blog', featuredPost.slug]">
           <div class="bg-white rounded-[30px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col lg:flex-row relative">
             <div class="w-full lg:w-[60%] h-[400px] lg:h-[500px] overflow-hidden bg-gray-100">
-               <img [src]="featuredPost.mainImage || 'https://images.unsplash.com/photo-1595152434543-c824ce28fcd2?auto=format&fit=crop&w=1200&q=80'" 
+               <img [src]="featuredPost.mainImage || 'assets/gifts/accueil.jpg'" 
                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" [alt]="featuredPost.title">
             </div>
             <div class="w-full lg:w-[40%] p-10 flex flex-col justify-center gap-6">
@@ -77,7 +77,7 @@ import { SeoService } from '../../core/services/seo.service';
             <!-- Post Cards -->
             <div *ngFor="let post of gridPosts" class="bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col cursor-pointer h-full border border-gray-100" [routerLink]="['/blog', post.slug]">
                <div class="h-64 overflow-hidden relative bg-gray-100 shrink-0">
-                  <img [src]="post.mainImage || 'https://images.unsplash.com/photo-1541533232361-949179d67761?auto=format&fit=crop&w=600&q=80'" 
+                  <img [src]="post.mainImage || 'assets/gifts/anniversaire.jpg'" 
                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" [alt]="post.title">
                   <span *ngIf="post.tags?.length" class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-black text-[9px] font-black px-3 py-1.5 rounded-md uppercase border border-black/5">
                     {{ post.tags[0] }}

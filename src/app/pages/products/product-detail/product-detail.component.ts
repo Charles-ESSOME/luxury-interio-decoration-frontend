@@ -5,6 +5,8 @@ import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { addToCart } from '../../../core/store/cart/cart.actions';
+import { primaryImage, toCartProduct } from '../../../core/store/cart/cart-product';
+import { OCCASIONS, Occasion } from '../../../core/config/occasions';
 import { ProductsService, Product } from '../../../core/services/products.service';
 import { ReviewsService, Review } from '../../../core/services/reviews.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -35,6 +37,10 @@ export class ProductDetailComponent implements OnInit {
   selectedColor = '';
   selectedSize = '';
   quantity = 1;
+
+  /** Texte à faire figurer sur l'article, obligatoire s'il est personnalisable. */
+  personalization = '';
+  personalizationMissing = false;
 
   // Reviews
   reviews: Review[] = [];
@@ -90,6 +96,8 @@ export class ProductDetailComponent implements OnInit {
     this.productsService.getBySlug(this.slug!).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (product) => {
         this.product = product;
+        this.personalization = '';
+        this.personalizationMissing = false;
         this.updateSeo(product);
         this.isLoading = false;
         
@@ -145,13 +153,11 @@ export class ProductDetailComponent implements OnInit {
   }
 
   getPrimaryImage(): string {
-    if (!this.product) return 'assets/design/placeholder.png';
-    const primary = this.product.images.find(img => img.isPrimary);
-    return primary?.url ?? this.product.images[0]?.url ?? 'assets/design/placeholder.png';
+    return this.product ? primaryImage(this.product) : '';
   }
 
   getDisplayImage(): string {
-    if (!this.product || this.product.images.length === 0) return 'assets/design/placeholder.png';
+    if (!this.product) return '';
     return this.product.images[this.selectedImageIndex]?.url ?? this.getPrimaryImage();
   }
 
@@ -164,43 +170,45 @@ export class ProductDetailComponent implements OnInit {
     }, 150); // wait for fade out
   }
 
+  /** Variante correspondant à la sélection en cours. */
+  private get selectedVariant(): Product['variants'][number] | undefined {
+    return this.product?.variants?.find(v =>
+      (this.uniqueColors.length === 0 || v.attributes?.color === this.selectedColor) &&
+      (this.uniqueSizes.length === 0 || v.attributes?.size === this.selectedSize)
+    );
+  }
+
   get currentPrice(): string {
     if (!this.product) return '';
-    
-    // S'il y a des variantes, essayer de trouver la correspondance exacte
-    if (this.product.variants && this.product.variants.length > 0) {
-      const match = this.product.variants.find(v => 
-        (this.uniqueColors.length === 0 || v.attributes?.color === this.selectedColor) &&
-        (this.uniqueSizes.length === 0 || v.attributes?.size === this.selectedSize)
-      );
-      
-      if (match) {
-        return `${match.price.toLocaleString('fr-FR')} FCFA`;
-      }
-      
-      // Sinon, afficher la fourchette de prix
-      const MathMin = Math.min(...this.product.variants.map(v => v.price));
-      const MathMax = Math.max(...this.product.variants.map(v => v.price));
-      
-      if (MathMin === MathMax) {
-        return `${MathMin.toLocaleString('fr-FR')} FCFA`;
-      }
-      return `${MathMin.toLocaleString('fr-FR')} - ${MathMax.toLocaleString('fr-FR')} FCFA`;
-    }
-    
-    // Pas de variantes
-    return `${(this.product.price ?? 0).toLocaleString('fr-FR')} FCFA`;
+    const variants = this.product.variants ?? [];
+    if (variants.length === 0) return `${(this.product.price ?? 0).toLocaleString('fr-FR')} FCFA`;
+    if (this.selectedVariant) return `${this.selectedVariant.price.toLocaleString('fr-FR')} FCFA`;
+
+    // Combinaison inexistante : afficher la fourchette de prix
+    const min = Math.min(...variants.map(v => v.price));
+    const max = Math.max(...variants.map(v => v.price));
+    return min === max
+      ? `${min.toLocaleString('fr-FR')} FCFA`
+      : `${min.toLocaleString('fr-FR')} - ${max.toLocaleString('fr-FR')} FCFA`;
   }
 
   get currentStock(): number {
     if (!this.product) return 0;
-    if (!this.product.variants || this.product.variants.length === 0) return this.product.stock || 0;
-    
-    const match = this.product.variants.find(v => 
-        (this.uniqueColors.length === 0 || v.attributes?.color === this.selectedColor) &&
-        (this.uniqueSizes.length === 0 || v.attributes?.size === this.selectedSize)
-    );
-    return match ? (match.stock || 0) : 0;
+    if (!this.product.variants?.length) return this.product.stock || 0;
+    return this.selectedVariant?.stock || 0;
+  }
+
+  /** « Pointure », « Contenance » ou « Format » selon les valeurs proposées. */
+  get sizeLabel(): string {
+    const sizes = this.uniqueSizes;
+    if (sizes.every(s => /^\d+$/.test(s))) return 'Pointure';
+    if (sizes.every(s => /\d\s*ml$/i.test(s))) return 'Contenance';
+    if (sizes.every(s => /cm$/i.test(s))) return 'Format';
+    return 'Taille';
+  }
+
+  get productOccasions(): Occasion[] {
+    return OCCASIONS.filter(o => this.product?.occasions?.includes(o.slug));
   }
 
   setQuantity(diff: number) {
@@ -212,42 +220,24 @@ export class ProductDetailComponent implements OnInit {
     this.reviewForm.rating = stars;
   }
 
-  addToCart(event?: Event) {
+  /** Renvoie false si le texte à personnaliser manque encore. */
+  addToCart(event?: Event): boolean {
     if (event) event.stopPropagation();
-    if (!this.product) return;
-    
-    let price = this.product.price ?? 0;
-    let variantDetails = '';
-    
-    if (this.product.variants && this.product.variants.length > 0) {
-      const match = this.product.variants.find(v => 
-        (this.uniqueColors.length === 0 || v.attributes?.color === this.selectedColor) &&
-        (this.uniqueSizes.length === 0 || v.attributes?.size === this.selectedSize)
-      );
-      
-      if (match) {
-        price = match.price;
-        variantDetails = `${this.selectedColor}${this.selectedSize ? ' - ' + this.selectedSize : ''}`;
-      } else {
-        price = this.product.variants[0].price; // fallback
-      }
-    }
+    if (!this.product) return false;
 
-    const cartProduct = {
-      id: this.product._id,
-      name: this.product.name,
-      price: price,
-      image: this.getPrimaryImage(),
-      variant: variantDetails || undefined
-    };
-    this.store.dispatch(addToCart({ product: cartProduct, quantity: this.quantity }));
+    this.personalizationMissing = !!this.product.isPersonalizable && !this.personalization.trim();
+    if (this.personalizationMissing) return false;
+
+    this.store.dispatch(addToCart({
+      product: toCartProduct(this.product, this.selectedVariant, this.product.isPersonalizable ? this.personalization : undefined),
+      quantity: this.quantity,
+    }));
     this.toast.success('Ajouté au panier', `${this.quantity}x ${this.product.name}`);
+    return true;
   }
 
   buyNow(event?: Event) {
-    if (event) event.stopPropagation();
-    this.addToCart(event);
-    this.router.navigate(['/cart']);
+    if (this.addToCart(event)) this.router.navigate(['/cart']);
   }
 
   submitReview() {

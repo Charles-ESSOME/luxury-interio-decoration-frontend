@@ -8,6 +8,7 @@ export interface OrderItem {
     variantId?: string;
     productName: string;
     variantLabel?: string;
+    personalization?: string;
     qty: number;
     unitPrice: number;
 }

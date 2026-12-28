@@ -28,7 +28,7 @@
             <div class="flex flex-col md:flex-row justify-between items-start gap-2 md:gap-4">
               <div class="min-w-0 flex-1">
                 <h3 class="text-base lg:text-lg font-black text-black group-hover:text-primary-500 transition-colors truncate">
-                  <a [routerLink]="['/products', item.product.id]">{{ item.product.name }}</a>
+                  <a [routerLink]="['/products', item.product.slug]">{{ item.product.name }}</a>
                 </h3>
                 <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">LUNÉA</p>
                 
@@ -38,6 +38,9 @@
                     {{ item.product.variant }}
                   </span>
                 </div>
+                <p *ngIf="item.product.personalization" class="mt-2 text-xs text-gray-500 break-words">
+                  Personnalisation : <span class="font-semibold text-black">{{ item.product.personalization }}</span>
+                </p>
               </div>
               
               <p class="text-base lg:text-lg font-black text-black whitespace-nowrap">{{ item.product.price.toLocaleString('fr-FR') }} FCFA</p>
@@ -58,7 +61,7 @@
               </div>
 
               <!-- Remove -->
-              <button (click)="removeItem(item.product.id, item.product.variant)" 
+              <button (click)="removeItem(item)" 
                       class="flex items-center gap-1.5 text-[10px] font-bold text-gray-400 hover:text-red-500 transition-colors uppercase tracking-widest group/del">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
@@ -132,10 +135,10 @@
         </svg>
       </div>
       <h3 class="text-3xl font-black text-black uppercase tracking-tight mb-4">Votre panier est vide</h3>
-      <p class="text-gray-500 mb-10 max-w-sm mx-auto font-medium">Il semblerait que vous n'ayez pas encore craqué pour nos magnifiques produits.</p>
+      <p class="text-gray-500 mb-10 max-w-sm mx-auto font-medium">Il semblerait que vous n'ayez pas encore trouvé le cadeau idéal. Laissez-vous inspirer !</p>
       <a routerLink="/products" 
          class="inline-flex items-center px-10 py-5 bg-primary-500 text-white font-black rounded-2xl uppercase tracking-widest hover:bg-primary-700 transition-all shadow-xl hover:shadow-2xl active:scale-95">
-        Découvrir la boutique
+        Trouver un cadeau
       </a>
     </div>
   </ng-template>

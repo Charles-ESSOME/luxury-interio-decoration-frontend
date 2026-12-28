@@ -183,13 +183,13 @@ export class ProfileComponent implements OnInit {
   }
 
   get whatsappShareUrl(): string {
-    const text = `Découvre cette boutique de décoration d'intérieur haut de gamme. Avec mon lien tu es parrainé(e) : ${this.referralLink}`;
+    const text = `Découvre LUNÉA, la boutique de coffrets et cadeaux pour toutes les occasions. Avec mon lien tu es parrainé(e) : ${this.referralLink}`;
     return `https://wa.me/?text=${encodeURIComponent(text)}`;
   }
 
   get mailShareUrl(): string {
     const subject = encodeURIComponent('Une invitation pour toi');
-    const body = encodeURIComponent(`Je te recommande cette boutique de décoration d'intérieur. Passe ta commande avec mon lien : ${this.referralLink}`);
+    const body = encodeURIComponent(`Je te recommande LUNÉA, une boutique de coffrets et cadeaux. Passe ta commande avec mon lien : ${this.referralLink}`);
     return `mailto:?subject=${subject}&body=${body}`;
   }
 

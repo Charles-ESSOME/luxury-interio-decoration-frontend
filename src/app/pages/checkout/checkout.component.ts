@@ -249,7 +249,9 @@ export class CheckoutComponent implements OnInit {
           items: items.map(item => ({
             productId: item.product.id,
             productName: item.product.name,
+            variantId: item.product.variantId,
             variantLabel: item.product.variant,
+            personalization: item.product.personalization,
             qty: item.quantity,
             unitPrice: item.product.price
           })),

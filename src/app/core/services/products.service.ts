@@ -21,6 +21,8 @@ export interface Product {
     seoTitle?: string;
     seoDescription?: string;
     tags: string[];
+    occasions?: string[];
+    isPersonalizable?: boolean;
     isFeatured: boolean;
     isActive: boolean;
     reviewsCount: number;
@@ -42,6 +44,7 @@ export interface ProductQuery {
     page?: number;
     limit?: number;
     category?: string;
+    occasion?: string;
     minPrice?: number;
     maxPrice?: number;
     search?: string;
@@ -64,6 +67,7 @@ export class ProductsService {
         if (query.page) params = params.set('page', query.page.toString());
         if (query.limit) params = params.set('limit', query.limit.toString());
         if (query.category) params = params.set('category', query.category);
+        if (query.occasion) params = params.set('occasion', query.occasion);
         if (query.minPrice !== undefined) params = params.set('minPrice', query.minPrice.toString());
         if (query.maxPrice !== undefined) params = params.set('maxPrice', query.maxPrice.toString());
         if (query.search) params = params.set('search', query.search);

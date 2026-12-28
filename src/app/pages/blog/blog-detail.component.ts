@@ -76,7 +76,7 @@ import { articleLd, breadcrumbLd } from '../../core/services/structured-data';
         <footer class="mt-20 pt-10 border-t border-gray-200">
           <div class="bg-white p-8 rounded-3xl shadow-sm text-center">
             <h3 class="font-heading font-black text-xl uppercase mb-2">Cet article vous a plu ?</h3>
-            <p class="text-gray-500 text-sm mb-6">Découvrez nos produits ou prenez rendez-vous pour donner vie à votre style.</p>
+            <p class="text-gray-500 text-sm mb-6">Découvrez nos cadeaux ou demandez-nous conseil pour votre prochain événement.</p>
             <div class="flex flex-wrap justify-center gap-4">
               <a routerLink="/products" class="bg-primary-500 text-white px-8 py-3 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary-700 hover:text-white transition-all shadow-md">
                 Voir la boutique

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { OCCASIONS } from '../../core/config/occasions';
 import { CategoriesService, Category } from '../../core/services/categories.service';
 
 @Component({
@@ -12,14 +13,11 @@ import { CategoriesService, Category } from '../../core/services/categories.serv
       <div class="max-w-7xl mx-auto px-4 lg:px-8 py-12">
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
 
-          <!-- Boutique -->
+          <!-- Occasions -->
           <div>
-            <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-gold-400" style="font-family: 'Montserrat', sans-serif;">Boutique</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-gold-400" style="font-family: 'Montserrat', sans-serif;">Occasions</h3>
             <ul class="space-y-2">
-              <li><a routerLink="/products" class="footer-link">Catalogue</a></li>
-              <li><a routerLink="/products" class="footer-link">Nouveautés</a></li>
-              <li><a routerLink="/products" class="footer-link">Meilleures Ventes</a></li>
-              <li><a routerLink="/products" class="footer-link">Promotions</a></li>
+              <li *ngFor="let occasion of occasions"><a [routerLink]="['/occasions', occasion.slug]" class="footer-link">{{ occasion.label }}</a></li>
             </ul>
           </div>
 
@@ -28,7 +26,7 @@ import { CategoriesService, Category } from '../../core/services/categories.serv
             <h3 class="text-sm font-bold uppercase tracking-wider mb-4 text-gold-400" style="font-family: 'Montserrat', sans-serif;">Catégories</h3>
             <ul class="space-y-2">
               <li *ngFor="let cat of categories"><a [routerLink]="['/categories', cat.slug]" class="footer-link">{{ cat.name }}</a></li>
-              <li><a routerLink="/products" class="footer-link">Toutes les catégories</a></li>
+              <li><a routerLink="/products" class="footer-link">Toute la boutique</a></li>
             </ul>
           </div>
 
@@ -39,7 +37,7 @@ import { CategoriesService, Category } from '../../core/services/categories.serv
               <li><a routerLink="/about" class="footer-link">Notre Histoire</a></li>
               <li><a routerLink="/blog" class="footer-link">Blog & Inspirations</a></li>
               <li><a routerLink="/contact" class="footer-link">Nous Contacter</a></li>
-              <li><a routerLink="/gallery" class="footer-link">Galerie Inspirations</a></li>
+              <li><a routerLink="/gallery" class="footer-link">Galerie d'inspirations</a></li>
             </ul>
           </div>
 
@@ -56,7 +54,7 @@ import { CategoriesService, Category } from '../../core/services/categories.serv
       <!-- Bottom bar -->
       <div class="border-t border-gold-500/30">
         <div class="max-w-7xl mx-auto px-4 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400">
-          <p>&copy; 2026 LUNÉA — Boutique de Décoration. Tous droits réservés.</p>
+          <p>&copy; 2026 LUNÉA — Coffrets et cadeaux. Tous droits réservés.</p>
           <div class="flex space-x-4 mt-2 md:mt-0">
             <a href="#" class="hover:text-gold-400 transition-colors">Instagram</a>
             <a href="#" class="hover:text-gold-400 transition-colors">Facebook</a>
@@ -73,7 +71,8 @@ import { CategoriesService, Category } from '../../core/services/categories.serv
   `]
 })
 export class FooterComponent implements OnInit {
-  private readonly maxCategories = 6;
+  private readonly maxCategories = 8;
+  readonly occasions = OCCASIONS;
   categories: Category[] = [];
 
   constructor(private categoriesService: CategoriesService) {}
