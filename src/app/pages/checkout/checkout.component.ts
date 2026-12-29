@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { RouterModule, Router } from '@angular/router';
@@ -9,7 +9,8 @@ import { CartItem } from '../../core/store/cart/cart.reducer';
 import { selectCartItems, selectCartTotalPrice } from '../../core/store/cart/cart.selectors';
 import { clearCart } from '../../core/store/cart/cart.actions';
 import { OrdersService, CreateOrderDto } from '../../core/services/orders.service';
-import { PaymentsService } from '../../core/services/payments.service';
+import { PaymentChoice, PaymentsService, paymentErrorMessage } from '../../core/services/payments.service';
+import { PaymentChoiceComponent } from './payment-choice/payment-choice.component';
 import { AuthService } from '../../core/services/auth.service';
 import { ReferralsService, ReferralCodeCheck } from '../../core/services/referrals.service';
 
@@ -20,7 +21,8 @@ import { ReferralsService, ReferralCodeCheck } from '../../core/services/referra
     CommonModule,
     RouterModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    PaymentChoiceComponent
   ],
   templateUrl: './checkout.component.html',
   styleUrls: ['./checkout.component.scss']
@@ -71,7 +73,9 @@ export class CheckoutComponent implements OnInit {
     return this.cartTotal - this.creditApplied;
   }
 
-  /** Commande déjà enregistrée dont la page de paiement n'a pas pu s'ouvrir : on la reprend telle quelle. */
+  @ViewChild(PaymentChoiceComponent) private paymentChoice?: PaymentChoiceComponent;
+
+  /** Commande déjà enregistrée mais pas encore réglée : on la reprend telle quelle. */
   private pendingOrderId: string | null = null;
 
   constructor(
@@ -244,8 +248,12 @@ export class CheckoutComponent implements OnInit {
   validateOrder() {
     if (this.shippingForm.invalid || this.isLoading) return;
 
-    if (this.pendingOrderId) {
-      this.openPaymentPage(this.pendingOrderId);
+    // Pas de moyen de paiement à choisir quand l'avoir couvre tout.
+    const choice = this.paymentChoice?.submit() ?? null;
+    if (!choice && this.payable > 0) return;
+
+    if (this.pendingOrderId && choice) {
+      this.pay(this.pendingOrderId, choice);
       return;
     }
 
@@ -303,7 +311,14 @@ export class CheckoutComponent implements OnInit {
             }
 
             this.pendingOrderId = order._id;
-            this.openPaymentPage(order._id);
+            if (choice) {
+              this.pay(order._id, choice);
+            } else {
+              // L'avoir a baissé entre-temps : il reste un montant à régler.
+              this.useCredit = false;
+              this.isLoading = false;
+              this.orderError = 'Votre avoir ne couvre plus toute la commande. Choisissez un moyen de paiement pour le reste.';
+            }
           },
           error: (err) => {
             this.isLoading = false;
@@ -315,22 +330,27 @@ export class CheckoutComponent implements OnInit {
     });
   }
 
-  /** Envoie le client sur la page SasPay ; il revient sur /checkout/verify une fois le paiement réussi. */
-  private openPaymentPage(orderId: string) {
+  /** Lance le paiement, puis attend la confirmation sur /checkout/verify. */
+  private pay(orderId: string, choice: PaymentChoice) {
     this.isLoading = true;
     this.orderError = '';
-    this.paymentsService.startCheckout(orderId).subscribe({
+    this.paymentsService.start(orderId, choice).subscribe({
       next: (res) => {
         if (res.checkoutUrl && res.status !== 'paid') {
           window.location.href = res.checkoutUrl;
+        } else if (res.status === 'failed') {
+          this.isLoading = false;
+          this.orderError = 'Le paiement a été refusé. Vérifiez le numéro, l\'opérateur et le solde, puis réessayez.';
         } else {
-          this.router.navigate(['/checkout/verify'], { queryParams: { order_id: orderId } });
+          this.router.navigate(['/checkout/verify'], {
+            queryParams: { order_id: orderId },
+            state: { phone: choice.method === 'other' ? '' : choice.phone }
+          });
         }
       },
       error: (err) => {
         this.isLoading = false;
-        this.orderError = "Votre commande est enregistrée, mais la page de paiement ne s'est pas ouverte. Réessayez dans un instant.";
-        console.error('Payment Error:', err);
+        this.orderError = paymentErrorMessage(err);
       }
     });
   }

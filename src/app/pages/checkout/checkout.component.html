@@ -161,24 +161,9 @@
       <!-- STEP 2: PAYMENT -->
       <div *ngIf="currentStep === 2" class="animate-in fade-in slide-in-from-bottom-4 duration-500">
         <h1 class="text-3xl font-black text-black uppercase tracking-tight mb-3">Mode de Paiement</h1>
-        <p class="text-gray-500 font-medium mb-8">Réglez votre commande en ligne, par Mobile Money ou par carte.</p>
+        <p class="text-gray-500 font-medium mb-8">Choisissez comment régler votre commande.</p>
 
-        <!-- Le moyen de paiement se choisit sur la page SasPay -->
-        <div *ngIf="payable > 0" class="mb-10 p-6 sm:p-8 border-2 border-primary-500 bg-primary-500/5 rounded-[2rem]">
-          <div class="flex flex-wrap items-center gap-4 mb-5">
-            <img src="assets/design/om_logo.png" alt="Orange Money" class="h-10 object-contain rounded-lg">
-            <img src="assets/design/momo_logo.png" alt="MTN MoMo" class="h-10 object-contain rounded-lg">
-            <img src="assets/design/visa-master_logo.png" alt="Visa et Mastercard" class="h-10 object-contain">
-          </div>
-          <h3 class="font-black text-black uppercase tracking-tight text-sm mb-2">Paiement sécurisé avec SasPay</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">
-            Vous choisirez votre moyen de paiement sur la page suivante. Avec Mobile Money, gardez votre téléphone
-            à portée de main : vous y confirmerez le paiement avec votre code secret.
-          </p>
-          <p class="text-sm text-gray-600 leading-relaxed mt-2">
-            Selon l'opérateur, des frais de paiement peuvent s'ajouter.
-          </p>
-        </div>
+        <app-payment-choice *ngIf="payable > 0" class="block mb-10" [amount]="payable" [defaultPhone]="shippingForm.value.phone"></app-payment-choice>
 
         <!-- Parrainage & avoir -->
         <div class="mb-10 p-6 bg-gray-50 rounded-[2rem] border border-gray-200">
