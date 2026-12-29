@@ -141,13 +141,15 @@ export class CheckoutVerifyComponent implements OnInit, OnDestroy {
     this.polling?.unsubscribe();
   }
 
-  /** Interroge le serveur jusqu'à une réponse définitive, puis laisse la main après environ 45 secondes. */
+  /** Interroge le serveur jusqu'à une réponse définitive, puis laisse la main après POLL_ATTEMPTS essais. */
   startPolling() {
     this.polling?.unsubscribe();
     this.retryError = '';
     this.isChoosing = false;
     this.paymentStatus = 'unknown';
     this.isLoading = !!this.orderId;
+    // Sans cela, le défilement de la page de paiement est gardé et le menu cache le titre.
+    if (typeof window !== 'undefined') window.scrollTo(0, 0);
     if (!this.orderId) return;
 
     this.polling = timer(0, POLL_INTERVAL_MS).pipe(
