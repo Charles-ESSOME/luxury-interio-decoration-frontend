@@ -15,6 +15,8 @@ export interface ReferralCodeCheck {
 }
 
 export interface ReferralSpace {
+  /** Parrain du client : appliqué automatiquement à ses commandes. */
+  referrer?: { firstName: string; code: string } | null;
   code: string;
   active: boolean;
   settings: { enabled: boolean; bonusPercent: number; trackingDays: number };
@@ -67,6 +69,12 @@ export class ReferralsService {
 
   clearStored() {
     if (isPlatformBrowser(this.platformId)) localStorage.removeItem(STORAGE_KEY);
+  }
+
+  /** Départ vers Google : le code suit, car Google peut ramener le client sur une autre adresse du site. */
+  googleAuthUrl(): string {
+    const code = this.storedCode();
+    return `${environment.apiUrl}/auth/google${code ? `?ref=${encodeURIComponent(code)}` : ''}`;
   }
 
   shareLink(code: string): string {

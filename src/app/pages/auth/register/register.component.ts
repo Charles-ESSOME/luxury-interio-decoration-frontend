@@ -4,7 +4,6 @@ import { RouterModule, Router } from '@angular/router';
 import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
 import { ReferralsService } from '../../../core/services/referrals.service';
-import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-register',
@@ -76,6 +75,6 @@ export class RegisterComponent {
 
   registerWithGoogle() {
     // Même parcours que sur la page de connexion : le backend crée le compte au premier passage
-    window.location.href = `${environment.apiUrl}/auth/google`;
+    window.location.href = this.referralsService.googleAuthUrl();
   }
 }

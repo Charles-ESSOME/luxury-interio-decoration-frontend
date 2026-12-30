@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
-import { environment } from '../../../../environments/environment';
+import { ReferralsService } from '../../../core/services/referrals.service';
 
 @Component({
   selector: 'app-login',
@@ -31,6 +31,7 @@ export class LoginComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
+    private referralsService: ReferralsService,
     private router: Router,
     private route: ActivatedRoute
   ) { }
@@ -67,6 +68,6 @@ export class LoginComponent implements OnInit {
 
   loginWithGoogle() {
     // Redirection vers le flux OAuth2 Google du backend
-    window.location.href = `${environment.apiUrl}/auth/google`;
+    window.location.href = this.referralsService.googleAuthUrl();
   }
 }
