@@ -96,6 +96,11 @@ import { AuthService } from '../../core/services/auth.service';
              (click)="mobileMenuOpen = false">
             {{link.label}}
           </a>
+          <a routerLink="/auth/profile" [queryParams]="{ tab: 'parrainage' }"
+             class="block px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+             (click)="mobileMenuOpen = false">
+            Parrainer un proche
+          </a>
           <hr class="my-3 border-gray-100">
           <!-- Catalogue categories -->
           <p class="px-6 py-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Catégories</p>

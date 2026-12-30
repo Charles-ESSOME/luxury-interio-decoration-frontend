@@ -63,7 +63,7 @@ export class RegisterComponent {
         next: () => {
           this.referralsService.clearStored();
           this.isLoading = false;
-          this.router.navigate(['/profile']);
+          this.router.navigate(['/auth/profile']);
         },
         error: (err) => {
           this.isLoading = false;
