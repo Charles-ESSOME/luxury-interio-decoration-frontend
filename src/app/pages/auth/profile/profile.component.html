@@ -56,6 +56,19 @@
 
       <!-- Tab Content Area -->
       <div class="w-full lg:w-3/4 bg-white rounded-[20px] p-6 sm:p-10 shadow-sm min-h-[400px]">
+
+        <!-- Rappel du code, visible sans chercher l'onglet Parrainage -->
+        <div *ngIf="referral?.settings?.enabled && referral?.active && currentTab !== 'parrainage'"
+             class="mb-8 p-4 bg-primary-50 rounded-2xl flex flex-wrap items-center gap-x-4 gap-y-3">
+          <p class="text-sm text-gray-600">Parrainez vos proches avec le code
+            <span class="font-mono font-black text-black tracking-wider">{{ referral!.code }}</span></p>
+          <div class="flex gap-2 sm:ml-auto">
+            <button type="button" (click)="copyReferral('link')" class="px-4 py-2 bg-primary-500 text-white rounded-lg text-xs font-bold">
+              {{ copied === 'link' ? 'Lien copié' : 'Copier mon lien' }}
+            </button>
+            <button type="button" (click)="setTab('parrainage')" class="px-4 py-2 border border-primary-500 text-primary-500 rounded-lg text-xs font-bold">Voir mes filleuls</button>
+          </div>
+        </div>
         
         <!-- Tab: Commandes -->
         <div *ngIf="currentTab === 'commandes'" class="animate-fade-in">
@@ -208,14 +221,15 @@
               <p class="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">Votre code</p>
               <div class="flex flex-wrap items-center gap-3 mb-4">
                 <span class="font-mono text-2xl font-black tracking-wider">{{ referral.code }}</span>
-                <button type="button" (click)="copyReferral(referral.code)" class="px-4 py-2 bg-primary-800 text-white rounded-lg text-xs font-black uppercase tracking-widest">Copier le code</button>
+                <button type="button" (click)="copyReferral('code')" class="px-4 py-2 bg-primary-800 text-white rounded-lg text-xs font-black uppercase tracking-widest">{{ copied === 'code' ? 'Copié !' : 'Copier le code' }}</button>
               </div>
               <p class="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">Votre lien</p>
               <div class="flex flex-wrap items-center gap-3">
                 <span class="text-sm text-gray-600 break-all">{{ referralLink }}</span>
-                <button type="button" (click)="copyReferral(referralLink)" class="px-4 py-2 bg-primary-500 text-white rounded-lg text-xs font-black uppercase tracking-widest">
-                  {{ linkCopied ? 'Copié !' : 'Copier le lien' }}
+                <button type="button" (click)="copyReferral('link')" class="px-4 py-2 bg-primary-500 text-white rounded-lg text-xs font-black uppercase tracking-widest">
+                  {{ copied === 'link' ? 'Copié !' : 'Copier le lien' }}
                 </button>
+                <button *ngIf="canNativeShare" type="button" (click)="shareReferral()" class="px-4 py-2 border-2 border-black rounded-lg text-xs font-black uppercase tracking-widest">Partager</button>
                 <a [href]="whatsappShareUrl" target="_blank" rel="noopener" class="px-4 py-2 border-2 border-black rounded-lg text-xs font-black uppercase tracking-widest">WhatsApp</a>
                 <a [href]="mailShareUrl" class="px-4 py-2 border-2 border-black rounded-lg text-xs font-black uppercase tracking-widest">E-mail</a>
               </div>
@@ -242,7 +256,16 @@
             </div>
 
             <h3 class="text-lg font-black mb-3">Mes filleuls</h3>
-            <p *ngIf="!referral.referrals.length" class="text-gray-400 mb-10">Aucune commande parrainée pour l'instant. Partagez votre lien pour commencer.</p>
+            <p *ngIf="!referral.linkedAccounts?.length" class="text-gray-400 mb-10">Aucun compte rattaché pour l'instant. Partagez votre lien pour commencer.</p>
+            <ul *ngIf="referral.linkedAccounts?.length" class="mb-10 divide-y divide-gray-100 text-sm">
+              <li *ngFor="let f of referral.linkedAccounts" class="py-3 flex flex-wrap justify-between gap-2">
+                <span class="font-bold">{{ f.name }}</span>
+                <span class="text-gray-500">Rattaché le {{ f.date | date:'dd/MM/yyyy' }} · {{ f.hasOrdered ? 'a commandé' : 'pas encore de commande' }}</span>
+              </li>
+            </ul>
+
+            <h3 class="text-lg font-black mb-3">Commandes parrainées</h3>
+            <p *ngIf="!referral.referrals.length" class="text-gray-400 mb-10">Aucune commande parrainée pour l'instant.</p>
             <div *ngIf="referral.referrals.length" class="overflow-x-auto mb-10">
               <table class="w-full text-left text-sm">
                 <thead class="text-xs uppercase tracking-widest text-gray-400">

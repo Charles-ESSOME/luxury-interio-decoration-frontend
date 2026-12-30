@@ -9,6 +9,9 @@ export interface ReferralCodeCheck {
   message?: string;
   referrerFirstName?: string;
   bonusPercent?: number;
+  trackingDays?: number;
+  /** Vrai si le compte connecté est rattaché au parrain côté serveur. */
+  linked?: boolean;
 }
 
 export interface ReferralSpace {
@@ -17,6 +20,7 @@ export interface ReferralSpace {
   settings: { enabled: boolean; bonusPercent: number; trackingDays: number };
   creditBalance: number;
   totals: { referees: number; orders: number; pending: number; validated: number };
+  linkedAccounts?: { id: string; name: string; date: string; hasOrdered: boolean }[];
   referrals: { id: string; date: string; refereeName: string; orderAmount: number; bonusAmount: number; status: 'pending' | 'validated' | 'cancelled' }[];
   transactions: { id: string; date: string; type: string; amount: number; balanceAfter: number; note?: string }[];
 }
