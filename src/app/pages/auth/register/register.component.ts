@@ -72,4 +72,9 @@ export class RegisterComponent {
       });
     }
   }
+
+  registerWithGoogle() {
+    // Même parcours que sur la page de connexion : le backend crée le compte au premier passage
+    window.location.href = this.referralsService.googleAuthUrl();
+  }
 }

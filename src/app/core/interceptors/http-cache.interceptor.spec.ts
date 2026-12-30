@@ -17,4 +17,8 @@ describe('httpCacheInterceptor', () => {
   it('relit toujours l\'état d\'un paiement', () => {
     expect(callTwice('/api/payments/saspay/orders/1/status')).toBe(2);
   });
+
+  it('ne garde jamais les données personnelles d\'un client', () => {
+    for (const url of ['/api/auth/me', '/api/orders/me', '/api/referrals/me']) expect(callTwice(url)).toBe(2);
+  });
 });

@@ -60,6 +60,8 @@ export class CheckoutComponent implements OnInit {
   referralCode = '';
   referralCheck: ReferralCodeCheck | null = null;
   isCheckingReferral = false;
+  /** Parrain déjà rattaché au compte : rien à saisir, le serveur l'applique à la commande. */
+  myReferrer: { firstName: string; code: string } | null = null;
   creditBalance = 0;
   useCredit = false;
   cartTotal = 0;
@@ -127,7 +129,10 @@ export class CheckoutComponent implements OnInit {
     // Solde d'avoir du client connecté.
     if (this.isLoggedIn) {
       this.referralsService.getMySpace().subscribe({
-        next: (space) => (this.creditBalance = space.creditBalance || 0),
+        next: (space) => {
+          this.creditBalance = space.creditBalance || 0;
+          this.myReferrer = space.referrer ?? null;
+        },
         error: () => (this.creditBalance = 0)
       });
     }
