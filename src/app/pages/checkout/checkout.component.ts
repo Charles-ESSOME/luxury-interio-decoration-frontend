@@ -144,7 +144,7 @@ export class CheckoutComponent implements OnInit {
       next: (res) => {
         this.referralCheck = res;
         this.isCheckingReferral = false;
-        if (res.valid) this.referralsService.store(code);
+        if (res.valid) this.referralsService.store(code, res.trackingDays);
       },
       error: () => {
         this.referralCheck = { valid: false, message: 'Vérification impossible pour le moment. Votre commande reste possible.' };

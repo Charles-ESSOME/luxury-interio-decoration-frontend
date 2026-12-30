@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, Router } from '@angular/router';
+import { ActivatedRoute, RouterModule, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService, UserProfile } from '../../../core/services/auth.service';
 import { OrdersService, Order } from '../../../core/services/orders.service';
@@ -37,7 +37,8 @@ export class ProfileComponent implements OnInit {
   referral: ReferralSpace | null = null;
   isLoadingReferral = false;
   referralError = '';
-  linkCopied = false;
+  copied: 'code' | 'link' | null = null;
+  readonly canNativeShare = typeof navigator !== 'undefined' && !!navigator.share;
   readonly referralStatusLabel: Record<string, string> = { pending: 'En attente', validated: 'Validé', cancelled: 'Annulé' };
   readonly creditTypeLabel: Record<string, string> = {
     referral_bonus: 'Bonus de parrainage',
@@ -75,7 +76,8 @@ export class ProfileComponent implements OnInit {
     private referralsService: ReferralsService,
     private toastService: ToastService,
     private fb: FormBuilder,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   toggleEditProfile() {
@@ -145,9 +147,16 @@ export class ProfileComponent implements OnInit {
 
     // Redirect if not logged in
     if (!this.authService.isLoggedIn) {
-      this.router.navigate(['/login']);
+      this.router.navigate(['/auth/login'], { queryParams: { returnUrl: this.router.url } });
       return;
     }
+
+    // Lien direct vers un onglet, par exemple /auth/profile?tab=parrainage
+    this.route.queryParamMap.subscribe(params => {
+      const tab = params.get('tab');
+      if (tab && ['commandes', 'rdv', 'parrainage', 'profil'].includes(tab)) this.currentTab = tab;
+    });
+    this.loadReferral();
 
     this.loadProfile();
     this.loadOrders();
@@ -156,7 +165,7 @@ export class ProfileComponent implements OnInit {
 
   setTab(tabName: string) {
     this.currentTab = tabName;
-    if (tabName === 'parrainage' && !this.referral) this.loadReferral();
+    if (tabName === 'parrainage' && !this.referral && !this.isLoadingReferral) this.loadReferral();
   }
 
   loadReferral() {
@@ -175,16 +184,29 @@ export class ProfileComponent implements OnInit {
     return this.referral ? this.referralsService.shareLink(this.referral.code) : '';
   }
 
-  copyReferral(text: string) {
-    navigator.clipboard?.writeText(text).then(() => {
-      this.linkCopied = true;
-      setTimeout(() => (this.linkCopied = false), 2000);
-    });
+  async copyReferral(what: 'code' | 'link') {
+    const text = what === 'code' ? this.referral!.code : this.referralLink;
+    try {
+      await navigator.clipboard.writeText(text);
+      this.copied = what;
+      setTimeout(() => (this.copied = null), 2000);
+    } catch {
+      this.toastService.error('Copie impossible', `Copiez ce texte à la main : ${text}`);
+    }
+  }
+
+  /** Menu de partage du téléphone (SMS, Messenger, statut...). */
+  shareReferral() {
+    navigator.share({ title: 'LUNÉA', text: this.shareText, url: this.referralLink })
+      .catch(() => { /* partage fermé par le client */ });
+  }
+
+  private get shareText(): string {
+    return 'Découvre LUNÉA, la boutique de coffrets et cadeaux pour toutes les occasions. Avec mon lien tu es parrainé(e) :';
   }
 
   get whatsappShareUrl(): string {
-    const text = `Découvre LUNÉA, la boutique de coffrets et cadeaux pour toutes les occasions. Avec mon lien tu es parrainé(e) : ${this.referralLink}`;
-    return `https://wa.me/?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/?text=${encodeURIComponent(`${this.shareText} ${this.referralLink}`)}`;
   }
 
   get mailShareUrl(): string {

@@ -38,6 +38,7 @@ import { CategoriesService, Category } from '../../core/services/categories.serv
               <li><a routerLink="/blog" class="footer-link">Blog & Inspirations</a></li>
               <li><a routerLink="/contact" class="footer-link">Nous Contacter</a></li>
               <li><a routerLink="/gallery" class="footer-link">Galerie d'inspirations</a></li>
+              <li><a routerLink="/auth/profile" [queryParams]="{ tab: 'parrainage' }" class="footer-link">Parrainer un proche</a></li>
             </ul>
           </div>
 
